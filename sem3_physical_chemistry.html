@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sem 3 Physical Chemistry — Complete Exam Answers</title>
+  <meta name="theme-color" content="#047857" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Study Hub" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/png" href="./icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+  <link rel="stylesheet" href="./tailwind.css">
+  <style>
+    @font-face {
+      font-family: 'Inter';
+      font-style: normal;
+      font-weight: 400 800;
+      font-display: swap;
+      src: url('./inter-latin.woff2') format('woff2');
+    }
+    * { box-sizing: border-box; font-family: 'Inter', 'Noto Sans Gujarati', system-ui, -apple-system, sans-serif; }
+    html { scroll-behavior: smooth; }
+    html.dark { background-color: #0b1120; }
+    body { margin: 0; transition: background-color 0.2s ease, color 0.2s ease; -webkit-tap-highlight-color: transparent; overscroll-behavior-y: none; }
+    .dark body { background-color: #0b1120; color: #e2e8f0; }
+    .hide-scrollbar::-webkit-scrollbar { display: none; }
+    .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .note-prose { font-size: var(--note-scale, 15px); line-height: 1.72; }
+    .q-card {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      overflow: hidden;
+    }
+    .dark .q-card { background: #0f172a; border-color: #1e293b; }
+    .q-head {
+      background: #1e40af;
+      color: #fff;
+      padding: 10px 14px;
+    }
+    .q-head.short { background: #b45309; }
+    .q-badge {
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      opacity: 0.9;
+    }
+    .eq-box {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin: 10px 0;
+      color: #1e3a8a;
+      font-weight: 700;
+      text-align: center;
+      overflow-x: auto;
+    }
+    .dark .eq-box { background: rgba(30, 58, 138, 0.35); border-color: rgba(96, 165, 250, 0.38); color: #bfdbfe; }
+    .eq-soft {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid #2563eb;
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin: 10px 0;
+      overflow-x: auto;
+    }
+    .dark .eq-soft { background: rgba(30, 41, 59, 0.72); border-color: #334155; border-left-color: #60a5fa; }
+    table.study-table { width: 100%; border-collapse: collapse; font-size: 0.88em; }
+    table.study-table th { background: #1e3a8a; color: #fff; text-align: left; padding: 9px 10px; font-weight: 700; }
+    table.study-table td { padding: 8px 10px; border-bottom: 1px solid #e2e8f0; vertical-align: top; }
+    .dark table.study-table td { border-bottom-color: #334155; }
+    table.study-table tr:nth-child(even) td { background: #f8fafc; }
+    .dark table.study-table tr:nth-child(even) td { background: rgba(30, 41, 59, 0.5); }
+    table.study-table tr:last-child td { border-bottom: none; }
+    .unit-anchor { scroll-margin-top: 118px; }
+    svg text { font-family: 'Inter', 'Noto Sans Gujarati', system-ui, sans-serif; }
+    .dark svg .axis-line { stroke: #94a3b8; }
+    .dark svg .axis-text { fill: #cbd5e1; }
+    .dark svg .grid-line { stroke: #334155; }
+    .dark svg .chart-bg { fill: #0f172a; stroke: #334155; }
+    .dark svg .legend-bg { fill: #1e293b; stroke: #334155; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen antialiased">
+  <header class="sticky top-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-3xl mx-auto px-3 sm:px-5 h-14 flex items-center justify-between gap-2">
+      <button id="backHomeBtn" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-100 transition shrink-0">← Sem 3</button>
+      <div class="min-w-0 text-center">
+        <div class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white truncate">BS23MJ3CH2 · Physical Chem</div>
+        <div class="text-[10px] text-slate-500 dark:text-slate-400 truncate">Complete Exam Answers · Gujarati + English</div>
+      </div>
+      <div class="flex items-center gap-1 shrink-0">
+        <button id="fontMinusBtn" class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-bold">A-</button>
+        <button id="fontPlusBtn" class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-bold">A+</button>
+        <button id="themeBtn" class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-sm flex items-center justify-center"><span id="themeIcon">🌙</span></button>
+      </div>
+    </div>
+    <div class="max-w-3xl mx-auto px-3 sm:px-5 pb-2 flex items-center gap-1.5 overflow-x-auto hide-scrollbar">
+      <a href="#toc" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 whitespace-nowrap">Overview</a>
+      <a href="#u1" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-blue-100 dark:bg-blue-950/70 text-blue-800 dark:text-blue-300 whitespace-nowrap">Unit 1 · Thermo</a>
+      <a href="#u2" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-indigo-100 dark:bg-indigo-950/70 text-indigo-800 dark:text-indigo-300 whitespace-nowrap">Unit 2 · Solutions</a>
+      <a href="#u3" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-sky-100 dark:bg-sky-950/70 text-sky-800 dark:text-sky-300 whitespace-nowrap">Unit 3 · Adsorption</a>
+      <a href="#u4" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-violet-100 dark:bg-violet-950/70 text-violet-800 dark:text-violet-300 whitespace-nowrap">Unit 4 · Electrochem</a>
+      <a href="#short-q" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-100 dark:bg-amber-950/70 text-amber-800 dark:text-amber-300 whitespace-nowrap">Short (3 Marks)</a>
+    </div>
+  </header>
+
+  <main class="max-w-3xl mx-auto px-4 sm:px-5 py-5 pb-16 space-y-5 note-prose">
+    <section class="rounded-2xl p-5 sm:p-6 text-white shadow-sm bg-gradient-to-br from-blue-700 via-indigo-800 to-slate-900">
+      <div class="text-[10px] sm:text-[11px] font-bold uppercase tracking-widest text-blue-100/90 mb-2">B.Sc. Semester 3 · BS23MJ3CH2 · CNPF Dabhoi (SGGU)</div>
+      <h1 class="text-2xl sm:text-3xl font-extrabold leading-tight">Physical Chemistry — Complete Exam Answers</h1>
+      <p class="text-xs sm:text-sm text-blue-50/90 mt-2 leading-relaxed">13 full 5-mark answers + 2 short 3-mark questions (Gujarati + English) covering every unit and topic from your 27-page notebook.</p>
+    </section>
+
+    <section id="toc" class="unit-anchor bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4">
+      <div class="text-xs font-extrabold uppercase tracking-wider text-blue-700 dark:text-blue-400 mb-2">Contents — All 4 Units</div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-sm">
+        <a href="#u1" class="hover:underline">1. ત્રીજો નિયમ અને નિરપેક્ષ એન્ટ્રોપી S<sub>T</sub> (U1)</a>
+        <a href="#u1q2" class="hover:underline">2. નિરપેક્ષ શૂન્ય તાપમાનની અપ્રાપ્યતા (U1)</a>
+        <a href="#u1q4" class="hover:underline">3. હેસનો નિયમ (Hess’s Law) અને ઉદાહરણ (U1)</a>
+        <a href="#u2" class="hover:underline">4. હેન્રીનો નિયમ, ઉપયોગો અને મર્યાદાઓ (U2)</a>
+        <a href="#u2q2" class="hover:underline">5. રાઉલ્ટનો નિયમ અને બાષ્પદબાણ ઘટાડો (U2)</a>
+        <a href="#u2q3" class="hover:underline">6. ઠારબિંદુ અવનયન (ΔT<sub>f</sub>) અને અણુભાર (U2)</a>
+        <a href="#u2q4" class="hover:underline">7. અભિસરણ દબાણ (π = CRT) તારવણી (U2)</a>
+        <a href="#u3" class="hover:underline">9. ભૌતિક vs રાસાયણિક અધિશોષણ (U3)</a>
+        <a href="#u3q2" class="hover:underline">10. ફ્રુન્ડલીચ અધિશોષણ સમતાપી (U3)</a>
+        <a href="#u3q4" class="hover:underline">11. લેંગમ્યુર અધિશોષણ સમતાપી (U3)</a>
+        <a href="#u4" class="hover:underline">12. EMF માટે નર્ન્સ્ટ સમીકરણ (U4)</a>
+        <a href="#u4q2" class="hover:underline">13. સંદર્ભ વિદ્યુતધ્રુવો: કેલોમેલ અને SHE (U4)</a>
+        <a href="#u4q3" class="hover:underline">14. સાંદ્રતા કોષ: વિનિમય, વાયુ અને Zn(Hg) (U4)</a>
+        <a href="#short-q" class="hover:underline">+ Short (3 Marks): Q-15 સર્જન ઉષ્મા · Q-16 પરિબળો</a>
+      </div>
+    </section>
+
+    <!-- UNIT 1 -->
+    <article id="u1" class="unit-anchor q-card">
+      <div class="q-head">
+        <div class="q-badge">Unit 1 · Q-1 · 5 Marks</div>
+        <h2 class="font-bold text-base mt-0.5">ઉષ્માગતિશાસ્ત્રના ત્રીજા નિયમ પરથી ઘન પદાર્થની નિરપેક્ષ એન્ટ્રોપી (S<sub>T</sub>) શોધવાનું સૂત્ર તારવો.</h2>
+      </div>
+      <div class="p-4 space-y-2.5">
+        <h3 class="font-bold text-blue-800 dark:text-blue-300">1. ત્રીજા નિયમનું વિધાન</h3>
+        <p>“દરેક પદાર્થને ચોક્કસ એન્ટ્રોપી હોય છે અને તે નિરપેક્ષ શૂન્ય તાપમાને (0 K) શૂન્યની નજીક જવા પ્રયત્ન કરે છે. સંપૂર્ણ શુદ્ધ સ્ફટિકમય ઘન પદાર્થની એન્ટ્રોપી 0 K તાપમાને શૂન્ય હોય છે (<strong>S<sub>0</sub> = 0</strong>).”</p>
+        <h3 class="font-bold text-blue-800 dark:text-blue-300">2. નિરપેક્ષ એન્ટ્રોપીની તારવણી</h3>
+        <p>ઉષ્માગતિશાસ્ત્રના બીજા નિયમ મુજબ પ્રતિવર્તી પ્રક્રિયા માટે: dS = dq<sub>rev</sub> / T. અચળ દબાણે ઉષ્માક્ષમતાની વ્યાખ્યા પરથી: C<sub>p</sub> = (dq<sub>rev</sub> / dT)<sub>P</sub> ⇒ dq<sub>rev</sub> = C<sub>p</sub> dT.</p>
+        <div class="eq-box">dS = (C<sub>p</sub> / T) dT &nbsp;⇒&nbsp; ∫<sub>S<sub>0</sub></sub><sup>S<sub>T</sub></sup> dS = ∫<sub>0</sub><sup>T</sup> (C<sub>p</sub> / T) dT &nbsp;⇒&nbsp; S<sub>T</sub> − S<sub>0</sub> = ∫<sub>0</sub><sup>T</sup> C<sub>p</sub> d(ln T)</div>
+        <p>જો C<sub>p</sub> અચળ હોય અને S<sub>0</sub> = 0 લઈએ તો: <strong>S<sub>T</sub> = 2.303 C<sub>p</sub> log T</strong>. પરંતુ 20 K થી નીચા તાપમાને C<sub>p</sub> માપવું મુશ્કેલ છે, તેથી ડિબાઈના T<sup>3</sup> નિયમ (Debye’s T<sup>3</sup> Law) મુજબ C<sub>p</sub> = aT<sup>3</sup> લેવાય છે:</p>
+        <div class="eq-box">dS = (aT<sup>3</sup> / T) dT = aT<sup>2</sup> dT &nbsp;⇒&nbsp; S<sub>T</sub> = ∫<sub>0</sub><sup>T</sup> aT<sup>2</sup> dT = aT<sup>3</sup> / 3 = C<sub>p</sub> / 3</div>
+        <p>વધુ સચોટ મૂલ્ય માટે C<sub>p</sub> → log T ના આલેખની નીચેના ક્ષેત્રફળની ગણતરી કરી નિરપેક્ષ એન્ટ્રોપી S<sub>T</sub> મેળવવામાં આવે છે.</p>
+      </div>
+    </article>
+
+    <article id="u1q2" class="unit-anchor q-card">
+      <div class="q-head">
+        <div class="q-badge">Unit 1 · Q-2 · 5 Marks</div>
+        <h2 class="font-bold text-base mt-0.5">નિરપેક્ષ શૂન્ય તાપમાન (0 K) ની અપ્રાપ્યતાનો સિદ્ધાંત સમજાવો.</h2>
+      </div>
+      <div class="p-4 space-y-2.5">
+        <h3 class="font-bold text-blue-800 dark:text-blue-300">1. કાર્નોટ એન્જિન અને રેફ્રિજરેટરના આધારે સાબિતી</h3>
+        <p>T<sub>1</sub> તાપમાન ધરાવતા સ્ત્રોત અને T<sub>2</sub> તાપમાન ધરાવતા ઠંડા પાત્ર (sink) વચ્ચે કાર્ય કરતા પ્રતિવર્તી કાર્નોટ એન્જિનની કાર્યક્ષમતા:</p>
+        <div class="eq-box">η = W / Q<sub>1</sub> = (T<sub>1</sub> − T<sub>2</sub>) / T<sub>1</sub> = (Q<sub>1</sub> − Q<sub>2</sub>) / Q<sub>1</sub> &nbsp;⇒&nbsp; Q<sub>1</sub> / T<sub>1</sub> = Q<sub>2</sub> / T<sub>2</sub></div>
+        <p>જ્યારે આ જ એન્જિનને ઊલટી દિશામાં (રેફ્રિજરેટર તરીકે) ચલાવવામાં આવે ત્યારે ઠંડા પાત્રમાંથી Q<sub>2</sub> ઉષ્મા શોષીને W કાર્ય કરવું પડે છે:</p>
+        <div class="eq-box">−W / Q<sub>2</sub> = (T<sub>1</sub> − T<sub>2</sub>) / T<sub>2</sub> &nbsp;⇒&nbsp; −W = Q<sub>2</sub> · (T<sub>1</sub> − T<sub>2</sub>) / T<sub>2</sub></div>
+        <h3 class="font-bold text-blue-800 dark:text-blue-300">2. તારણ</h3>
+        <p>ઉપરોક્ત સમીકરણ પરથી સ્પષ્ટ થાય છે કે જેમ-જેમ ઠંડા પાત્રનું તાપમાન T<sub>2</sub> ઘટાડવામાં આવે છે તેમ-તેમ −W નું મૂલ્ય વધે છે. જો T<sub>2</sub> → 0 K કરવામાં આવે, તો <strong>W → ∞</strong> (અનંત કાર્ય) જરૂરી બને છે, જે વ્યવહારમાં અશક્ય છે. આમ કોઈ પણ સીમિત પ્રક્રિયા દ્વારા નિરપેક્ષ શૂન્ય તાપમાન (0 K) પ્રાપ્ત કરી શકાતું નથી.</p>
+      </div>
+    </article>
+
+    <article id="u1q4" class="unit-anchor q-card">
+      <div class="q-head">
+        <div class="q-badge">Unit 1 · Q-4 · 5 Marks</div>
+        <h2 class="font-bold text-base mt-0.5">હેસનો સ્થિર ઉષ્મા સંકલનનો નિયમ (Hess’s Law) ઉદાહરણ સહિત સમજાવો.</h2>
+      </div>
+      <div class="p-4 space-y-2.5">
+        <h3 class="font-bold text-blue-800 dark:text-blue-300">1. નિયમનું વિધાન (1840, G. H. Hess)</h3>
+        <p>“જો કોઈ રાસાયણિક પ્રક્રિયા એક જ તબક્કામાં કરવામાં આવે અથવા જુદા-જુદા તબક્કાઓમાં કરવામાં આવે, તો બંને કિસ્સામાં થતો કુલ એન્થાલ્પી ફેરફાર (ΔH) હંમેશાં સમાન જ રહે છે.”</p>
+        <h3 class="font-bold text-blue-800 dark:text-blue-300">2. ઉદાહરણ: કાર્બનમાંથી CO<sub>2</sub> ની બનાવટ</h3>
+        <ul class="list-disc pl-5 space-y-1">
+          <li><strong>પદ્ધતિ–1 (એક તબક્કો):</strong> C(s) + O<sub>2</sub>(g) → CO<sub>2</sub>(g) &nbsp;&nbsp; <strong>ΔH° = −393.5 kJ mol<sup>−1</sup></strong></li>
+          <li><strong>પદ્ધતિ–2 (બે તબક્કા):</strong><br />
+            (a) C(s) + ½O<sub>2</sub>(g) → CO(g) &nbsp;&nbsp; ΔH<sub>1</sub>° = −110.54 kJ mol<sup>−1</sup><br />
+            (b) CO(g) + ½O<sub>2</sub>(g) → CO<sub>2</sub>(g) &nbsp;&nbsp; ΔH<sub>2</sub>° = −282.96 kJ mol<sup>−1</sup>
+          </li>
+        </ul>
+        <div class="eq-box">ΔH<sub>1</sub>° + ΔH<sub>2</sub>° = (−110.54) + (−282.96) = −393.5 kJ mol<sup>−1</sup> = ΔH°</div>
+        <p>સામાન્ય ચક્ર: જો A → B સીધો માર્ગ (ΔH<sub>T</sub>) અને A → C → D → B આડકતરો માર્ગ હોય, તો ΔH<sub>T</sub> = ΔH<sub>T1</sub> + ΔH<sub>T2</sub> + ΔH<sub>T3</sub>. આ નિયમની મદદથી પ્રયોગશાળામાં સીધી રીતે ન માપી શકાય તેવી પ્રક્રિયાઓની સર્જન ઉષ્મા શોધી શકાય છે.</p>
+      </div>
+    </article>
+
+    <!-- UNIT 2 -->
+    <article id="u2" class="unit-anchor q-card">
+      <div class="q-head">
+        <div class="q-badge">Unit 2 · Q-1 · 5 Marks</div>
+        <h2 class="font-bold text-base mt-0.5">હેન્રીનો નિયમ (Henry’s Law) સમજાવી તેના તારણો, ઉપયોગો અને મર્યાદાઓ જણાવો.</h2>
+      </div>
+      <div class="p-4 space-y-2.5">
+        <h3 class="font-bold text-blue-800 dark:text-blue-300">1. નિયમ અને સમીકરણ</h3>
+        <p>“અચળ તાપમાને આપેલ પ્રવાહીમાં ઓગળતા વાયુનો જથ્થો (મોલ અંશ x<sub>2</sub>) તે પ્રવાહીની સપાટી પર રહેલા વાયુના આંશિક દબાણ (P) ના સમપ્રમાણમાં હોય છે.”</p>
+        <div class="eq-box">x<sub>2</sub> ∝ P &nbsp;⇒&nbsp; x<sub>2</sub> = K<sub>H</sub> · P &nbsp;&nbsp; (K<sub>H</sub> = હેન્રી અચળાંક)</div>
+        <ul class="list-disc pl-5 space-y-1">
+          <li><strong>તારણો:</strong> (1) જેમ K<sub>H</sub> વધુ તેમ વાયુની દ્રાવ્યતા ઓછી. (2) તાપમાન વધતાં K<sub>H</sub> વધે છે, તેથી વાયુની દ્રાવ્યતા ઘટે છે.</li>
+          <li><strong>ઉપયોગો:</strong> (1) સોડા/ઠંડા પીણાંમાં ઊંચા દબાણે CO<sub>2</sub> ઓગાળવો. (2) ઊંડા દરિયામાં મરજીવા (Scuba Divers) માટે બેન્ડ્સ રોકવા O<sub>2</sub> + N<sub>2</sub> + He નું મિશ્રણ વપરાય છે. (3) ફેફસાંમાં ઓક્સિજન અને CO<sub>2</sub> ની આપ-લે.</li>
+          <li><strong>મર્યાદાઓ:</strong> આ નિયમ માત્ર (1) ઊંચા તાપમાને અને નીચા દબાણે (આદર્શ વર્તણૂક), (2) અલ્પ દ્રાવ્ય વાયુઓ માટે, અને (3) વાયુ દ્રાવક સાથે રાસાયણિક પ્રક્રિયા ન કરે ત્યારે જ લાગુ પડે છે.</li>
+        </ul>
+      </div>
+    </article>
+
+    <article id="u2q2" class="unit-anchor q-card">
+      <div class="q-head">
+        <div class="q-badge">Unit 2 · Q-2 · 5 Marks</div>
+        <h2 class="font-bold text-base mt-0.5">રાઉલ્ટનો નિયમ (Raoult’s Law) સમજાવી બાષ્પદબાણમાં સાપેક્ષ ઘટાડાનું સૂત્ર તારવો.</h2>
+      </div>
+      <div class="p-4 space-y-2.5">
+        <h3 class="font-bold text-blue-800 dark:text-blue-300">1. નિયમનું વિધાન</h3>
+        <p>અબાષ્પશીલ દ્રાવ્ય ધરાવતા દ્રાવણનું બાષ્પદબાણ (P) શુદ્ધ દ્રાવકના બાષ્પદબાણ (P<sub>1</sub>°) અને દ્રાવકના મોલ અંશ (x<sub>1</sub>) ના ગુણાકાર બરાબર હોય છે:</p>
+        <div class="eq-box">P = P<sub>1</sub>° · x<sub>1</sub> = P<sub>1</sub>° (1 − x<sub>2</sub>) &nbsp;&nbsp; (∵ x<sub>1</sub> + x<sub>2</sub> = 1)</div>
+        <h3 class="font-bold text-blue-800 dark:text-blue-300">2. બાષ્પદબાણમાં સાપેક્ષ ઘટાડાની તારવણી</h3>
+        <div class="eq-box">ΔP = P<sub>1</sub>° − P = P<sub>1</sub>° x<sub>2</sub> &nbsp;⇒&nbsp; (P<sub>1</sub>° − P) / P<sub>1</sub>° = x<sub>2</sub></div>
+        <p>અતિમંદ દ્રાવણ માટે n<sub>1</sub> ≫ n<sub>2</sub> હોવાથી, x<sub>2</sub> = n<sub>2</sub> / (n<sub>1</sub> + n<sub>2</sub>) ≈ n<sub>2</sub> / n<sub>1</sub>:</p>
+        <div class="eq-box">(P<sub>1</sub>° − P) / P<sub>1</sub>° = n<sub>2</sub> / n<sub>1</sub> &nbsp;⇒&nbsp; બાષ્પદબાણનો સાપેક્ષ ઘટાડો દ્રાવ્યના મોલ અંશ બરાબર હોય છે.</div>
+      </div>
+    </article>
+
+    <article id="u2q3" class="unit-anchor q-card">
+      <div class="q-head">
+        <div class="q-badge">Unit 2 · Q-3 · 5 Marks</div>
+        <h2 class="font-bold text-base mt-0.5">ઠારબિંદુ અવનયન (ΔT<sub>f</sub> = T<sub>0</sub> − T) માટે થર્મોડાયનેમિક તારવણી અને દ્રાવ્યનો અણુભાર સમજાવો.</h2>
+      </div>
+      <div class="p-4 space-y-2.5">
+        <p>શુદ્ધ દ્રાવકમાં અબાષ્પશીલ દ્રાવ્ય ઉમેરતાં તેનું બાષ્પદબાણ ઘટે છે, તેથી તે નીચા તાપમાને (T &lt; T<sub>0</sub>) ઠરે છે. આ ઘટાડાને <strong>ઠારબિંદુ અવનયન (ΔT<sub>f</sub> = T<sub>0</sub> − T)</strong> કહે છે.</p>
+        <h3 class="font-bold text-blue-800 dark:text-blue-300">થર્મોડાયનેમિક તારવણી</h3>
+        <p>સંતુલને ઘન દ્રાવક અને દ્રાવણની રાસાયણિક સ્થિતિજ સમાન હોય છે: μ<sub>1</sub>°(s) = μ<sub>1</sub>°(l) + RT ln x<sub>1</sub>.</p>
+        <div class="eq-box">ln x<sub>1</sub> = −ΔG<sub>fus</sub> / RT &nbsp;⇒&nbsp; ગિબ્સ–હેલ્મહોલ્ટ્ઝ સમીકરણથી: d(ln x<sub>1</sub>)/dT = ΔH<sub>fus</sub> / RT<sup>2</sup></div>
+        <p>T<sub>0</sub> થી T સુધી સંકલન કરી ln x<sub>1</sub> = ln(1 − x<sub>2</sub>) ≈ −x<sub>2</sub> અને T · T<sub>0</sub> ≈ T<sub>0</sub><sup>2</sup> મૂકતાં:</p>
+        <div class="eq-box">x<sub>2</sub> = (ΔH<sub>fus</sub> / R) · (ΔT<sub>f</sub> / T<sub>0</sub><sup>2</sup>) &nbsp;⇒&nbsp; ΔT<sub>f</sub> = (R T<sub>0</sub><sup>2</sup> M<sub>1</sub> / ΔH<sub>fus</sub>) · m<sub>2</sub> = K<sub>f</sub> · m<sub>2</sub></div>
+
+        <!-- Figure 1: Freezing Point Depression -->
+        <div class="pt-2">
+          <svg viewBox="0 0 460 250" class="w-full max-w-lg mx-auto block" role="img" aria-label="Freezing Point Depression Graph">
+            <rect x="0" y="0" width="460" height="250" rx="10" fill="#ffffff" stroke="#e2e8f0" class="chart-bg" />
+            <text x="230" y="20" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a" class="axis-text">Freezing Point Depression (Vapour Pressure vs Temperature)</text>
+            <!-- Grid -->
+            <line x1="60" y1="50" x2="430" y2="50" stroke="#f1f5f9" class="grid-line" />
+            <line x1="60" y1="90" x2="430" y2="90" stroke="#f1f5f9" class="grid-line" />
+            <line x1="60" y1="130" x2="430" y2="130" stroke="#f1f5f9" class="grid-line" />
+            <line x1="60" y1="170" x2="430" y2="170" stroke="#f1f5f9" class="grid-line" />
+            <!-- Axes -->
+            <line x1="60" y1="35" x2="60" y2="210" stroke="#334155" stroke-width="1.5" class="axis-line" />
+            <line x1="60" y1="210" x2="430" y2="210" stroke="#334155" stroke-width="1.5" class="axis-line" />
+            <!-- Y labels -->
+            <text x="52" y="213" text-anchor="end" font-size="10" fill="#475569" class="axis-text">0.0</text>
+            <text x="52" y="173" text-anchor="end" font-size="10" fill="#475569" class="axis-text">0.5</text>
+            <text x="52" y="133" text-anchor="end" font-size="10" fill="#475569" class="axis-text">1.0</text>
+            <text x="52" y="93" text-anchor="end" font-size="10" fill="#475569" class="axis-text">1.5</text>
+            <text x="52" y="53" text-anchor="end" font-size="10" fill="#475569" class="axis-text">2.0</text>
+            <text x="18" y="125" text-anchor="middle" font-size="10" font-weight="600" fill="#334155" transform="rotate(-90 18 125)" class="axis-text">Vapour Pressure (P)</text>
+            <!-- X labels -->
+            <text x="60" y="226" text-anchor="middle" font-size="10" fill="#475569" class="axis-text">266</text>
+            <text x="134" y="226" text-anchor="middle" font-size="10" fill="#475569" class="axis-text">268</text>
+            <text x="208" y="226" text-anchor="middle" font-size="10" fill="#475569" class="axis-text">270</text>
+            <text x="282" y="226" text-anchor="middle" font-size="10" fill="#475569" class="axis-text">272</text>
+            <text x="356" y="226" text-anchor="middle" font-size="10" fill="#475569" class="axis-text">274</text>
+            <text x="430" y="226" text-anchor="middle" font-size="10" fill="#475569" class="axis-text">276</text>
+            <text x="245" y="242" text-anchor="middle" font-size="10" font-weight="600" fill="#334155" class="axis-text">Temperature (K)</text>
+            <!-- Solid solvent curve (steep) -->
+            <path d="M 105 210 Q 210 175 326 95" fill="none" stroke="#1e293b" stroke-width="2.2" class="axis-line" />
+            <!-- Pure liquid solvent curve -->
+            <path d="M 326 95 Q 375 70 430 48" fill="none" stroke="#0f766e" stroke-width="2.4" />
+            <!-- Solution curve -->
+            <path d="M 268 131 Q 345 100 430 74" fill="none" stroke="#2563eb" stroke-width="2.4" />
+            <!-- Dashed drop lines -->
+            <line x1="268" y1="131" x2="268" y2="210" stroke="#2563eb" stroke-width="1.2" stroke-dasharray="4,3" />
+            <line x1="326" y1="95" x2="326" y2="210" stroke="#0f766e" stroke-width="1.2" stroke-dasharray="4,3" />
+            <circle cx="268" cy="131" r="3.5" fill="#2563eb" />
+            <circle cx="326" cy="95" r="3.5" fill="#0f766e" />
+            <!-- ΔTf arrow -->
+            <line x1="270" y1="194" x2="324" y2="194" stroke="#dc2626" stroke-width="1.6" />
+            <polygon points="270,194 276,191 276,197" fill="#dc2626" />
+            <polygon points="324,194 318,191 318,197" fill="#dc2626" />
+            <text x="297" y="188" text-anchor="middle" font-size="9.5" font-weight="700" fill="#dc2626">ΔTf = T0 − T</text>
+            <text x="256" y="205" text-anchor="middle" font-size="9.5" font-weight="700" fill="#2563eb">T</text>
+            <text x="339" y="205" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f766e">T0</text>
+            <!-- Legend -->
+            <rect x="68" y="40" width="132" height="50" rx="6" fill="#f8fafc" stroke="#e2e8f0" class="legend-bg" />
+            <line x1="76" y1="53" x2="94" y2="53" stroke="#0f766e" stroke-width="2.2" />
+            <text x="99" y="56" font-size="9" fill="#334155" class="axis-text">Pure Liquid Solvent</text>
+            <line x1="76" y1="67" x2="94" y2="67" stroke="#2563eb" stroke-width="2.2" />
+            <text x="99" y="70" font-size="9" fill="#334155" class="axis-text">Solution</text>
+            <line x1="76" y1="81" x2="94" y2="81" stroke="#1e293b" stroke-width="2.2" class="axis-line" />
+            <text x="99" y="84" font-size="9" fill="#334155" class="axis-text">Solid Solvent</text>
+          </svg>
+          <p class="text-[11px] text-center text-slate-500 dark:text-slate-400 mt-1.5">Figure 1: શુદ્ધ દ્રાવક (T<sub>0</sub>) અને દ્રાવણ (T) ના બાષ્પદબાણ વિરુદ્ધ તાપમાન વક્રો પરથી ઠારબિંદુ અવનયન (ΔT<sub>f</sub> = T<sub>0</sub> − T).</p>
+        </div>
+      </div>
+    </article>
+
+    <article id="u2q4" class="unit-anchor q-card">
+      <div class="q-head">
+        <div class="q-badge">Unit 2 · Q-4 · 5 Marks</div>
+        <h2 class="font-bold text-base mt-0.5">અભિસરણ દબાણ (π) ની વ્યાખ્યા આપી π = CRT સમીકરણની થર્મોડાયનેમિક તારવણી કરો.</h2>
+      </div>
+      <div class="p-4 space-y-2.5">
+        <p><strong>અભિસરણ દબાણ (π):</strong> અર્ધપારગમ્ય પટલ (SPM) દ્વારા શુદ્ધ દ્રાવકને દ્રાવણમાં પ્રવેશતા અટકાવવા માટે દ્રાવણ પર લગાડવામાં આવતું લઘુતમ વધારાનું દબાણ.</p>
+        <h3 class="font-bold text-blue-800 dark:text-blue-300">તારવણી</h3>
+        <p>સંતુલને: μ<sub>1</sub>*(T, P) = μ<sub>1</sub>(T, P + π) = μ<sub>1</sub>*(T, P + π) + RT ln x<sub>1</sub>.</p>
+        <div class="eq-box">∫<sub>P</sub><sup>P+π</sup> V<sub>1</sub>* dP = −RT ln x<sub>1</sub> &nbsp;⇒&nbsp; V<sub>1</sub>* · π = −RT ln(1 − x<sub>2</sub>) ≈ RT x<sub>2</sub></div>
+        <p>અતિમંદ દ્રાવણ માટે x<sub>2</sub> ≈ n<sub>2</sub> / n<sub>1</sub> અને કુલ કદ V ≈ n<sub>1</sub> V<sub>1</sub>* મૂકતાં:</p>
+        <div class="eq-box">π · V = n<sub>2</sub> RT &nbsp;⇒&nbsp; π = (n<sub>2</sub> / V) RT = CRT</div>
+      </div>
+    </article>
+
+    <!-- UNIT 3 -->
+    <article id="u3" class="unit-anchor q-card">
+      <div class="q-head">
+        <div class="q-badge">Unit 3 · Q-1 · 5 Marks</div>
+        <h2 class="font-bold text-base mt-0.5">ભૌતિક અધિશોષણ (Physisorption) અને રાસાયણિક અધિશોષણ (Chemisorption) વચ્ચેનો તફાવત સમજાવો.</h2>
+      </div>
+      <div class="p-0 overflow-x-auto">
+        <table class="study-table">
+          <thead>
+            <tr><th>મુદ્દો</th><th>ભૌતિક અધિશોષણ (Physisorption)</th><th>રાસાયણિક અધિશોષણ (Chemisorption)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="font-semibold">બળનો પ્રકાર</td><td>નિર્બળ વાન-ડર-વાલ્સ બળો</td><td>પ્રબળ રાસાયણિક બંધ</td></tr>
+            <tr><td class="font-semibold">અધિશોષણ ઉષ્મા</td><td>ઓછી (~20–40 kJ mol<sup>−1</sup>)</td><td>વધુ (~80–240 kJ mol<sup>−1</sup>)</td></tr>
+            <tr><td class="font-semibold">પસંદગીશીલતા</td><td>બિન-પસંદગીશીલ (લગભગ બધા વાયુઓ)</td><td>અત્યંત પસંદગીશીલ (વિશિષ્ટ વાયુ–સપાટી)</td></tr>
+            <tr><td class="font-semibold">સ્તરની સંખ્યા</td><td>બહુ-આણ્વીય (Multilayer)</td><td>એક-આણ્વીય (Monolayer)</td></tr>
+            <tr><td class="font-semibold">પ્રતિવર્તીતા</td><td>પ્રતિવર્તી (Reversible)</td><td>અપ્રતિવર્તી (Irreversible)</td></tr>
+            <tr><td class="font-semibold">તાપમાનની અસર</td><td>તાપમાન વધતાં ઘટે છે</td><td>પહેલાં વધે છે, પછી ઘટે છે</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </article>
+
+    <article id="u3q2" class="unit-anchor q-card">
+      <div class="q-head">
+        <div class="q-badge">Unit 3 · Q-2 · 5 Marks</div>
+        <h2 class="font-bold text-base mt-0.5">ફ્રુન્ડલીચ અધિશોષણ સમતાપી (Freundlich Adsorption Isotherm) સમીકરણ અને આલેખ સાથે સમજાવો.</h2>
+      </div>
+      <div class="p-4 space-y-2.5">
+        <p>1909 માં ફ્રુન્ડલીચે અચળ તાપમાને ઘન અધિશોષકના એકમ દળ (m) પર અધિશોષિત થતા વાયુના જથ્થા (x) અને દબાણ (P) વચ્ચેનો પ્રાયોગિક સંબંધ આપ્યો:</p>
+        <div class="eq-box">x / m = k · P<sup>1/n</sup> &nbsp;⇒&nbsp; log<sub>10</sub>(x / m) = log<sub>10</sub> k + (1 / n) log<sub>10</sub> P &nbsp; (અથવા સાંદ્રતા C માટે)</div>
+        <p><strong>આલેખ:</strong> log(x/m) વિરુદ્ધ log P નો આલેખ સીધી રેખા મળે છે, જેનો ઢાળ (tan θ) = <strong>1/n</strong> અને આંતરછેદ = <strong>log k</strong> હોય છે.</p>
+        <p><strong>મર્યાદાઓ:</strong> (1) તે માત્ર પ્રાયોગિક સમીકરણ છે (સૈદ્ધાંતિક આધાર નથી). (2) ઊંચા દબાણે તે નિષ્ફળ જાય છે. (3) k અને n ના મૂલ્યો તાપમાન પર આધાર રાખે છે.</p>
+      </div>
+    </article>
+
+    <article id="u3q4" class="unit-anchor q-card">
+      <div class="q-head">
+        <div class="q-badge">Unit 3 · Q-4 · 5 Marks</div>
+        <h2 class="font-bold text-base mt-0.5">લેંગમ્યુર અધિશોષણ સમતાપી (Langmuir Adsorption Isotherm) ની તારવણી અને ખાસ કિસ્સા સમજાવો.</h2>
+      </div>
+      <div class="p-4 space-y-2.5">
+        <h3 class="font-bold text-blue-800 dark:text-blue-300">1. ધારણાઓ અને તારવણી (1916)</h3>
+        <p>ઘન સપાટી પર N એકસરખા સક્રિય કેન્દ્રો છે અને અધિશોષણ માત્ર એક-આણ્વીય (Monolayer) છે. ધારો કે θ ભાગ વાયુથી ઢંકાયેલો છે અને (1 − θ) ભાગ ખાલી છે:</p>
+        <div class="eq-box">અધિશોષણ દર = k<sub>a</sub> P<sub>A</sub> N (1 − θ) &nbsp;|&nbsp; વિશોષણ દર = k<sub>d</sub> N θ</div>
+        <p>સંતુલને બંને દર સમાન થાય છે (K = k<sub>a</sub> / k<sub>d</sub>):</p>
+        <div class="eq-box">K P<sub>A</sub> (1 − θ) = θ &nbsp;⇒&nbsp; θ = K P<sub>A</sub> / (1 + K P<sub>A</sub>) &nbsp;⇒&nbsp; x / m = K<sub>1</sub> K P<sub>A</sub> / (1 + K P<sub>A</sub>)</div>
+        <div class="eq-soft text-center font-bold">રેખીય સ્વરૂપ: P / (x/m) = P / K<sub>1</sub> + 1 / (K<sub>1</sub> K)</div>
+        <h3 class="font-bold text-blue-800 dark:text-blue-300">2. ખાસ કિસ્સા</h3>
+        <ul class="list-disc pl-5 space-y-1">
+          <li><strong>નીચા દબાણે (K P<sub>A</sub> ≪ 1):</strong> 1 + K P<sub>A</sub> ≈ 1 ⇒ <strong>θ = K P<sub>A</sub></strong> (પ્રથમ ક્રમનું અધિશોષણ).</li>
+          <li><strong>ઊંચા દબાણે (K P<sub>A</sub> ≫ 1):</strong> 1 + K P<sub>A</sub> ≈ K P<sub>A</sub> ⇒ <strong>θ ≈ 1</strong> (સપાટી સંપૂર્ણ ઢંકાયેલી; શૂન્ય ક્રમ).</li>
+        </ul>
+
+        <!-- Figure 2: Freundlich & Langmuir -->
+        <div class="pt-2">
+          <svg viewBox="0 0 500 215" class="w-full max-w-xl mx-auto block" role="img" aria-label="Freundlich and Langmuir Adsorption Graphs">
+            <rect x="0" y="0" width="500" height="215" rx="10" fill="#ffffff" stroke="#e2e8f0" class="chart-bg" />
+            <!-- Left: Freundlich -->
+            <text x="135" y="20" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a" class="axis-text">Freundlich Log Plot</text>
+            <line x1="48" y1="30" x2="48" y2="178" stroke="#334155" stroke-width="1.3" class="axis-line" />
+            <line x1="48" y1="178" x2="228" y2="178" stroke="#334155" stroke-width="1.3" class="axis-line" />
+            <line x1="48" y1="148" x2="225" y2="42" stroke="#0f766e" stroke-width="2.4" />
+            <text x="120" y="88" font-size="9.5" font-weight="700" fill="#0f766e" transform="rotate(-30 120 88)">Slope = 1/n</text>
+            <circle cx="48" cy="148" r="3" fill="#dc2626" />
+            <text x="56" y="160" font-size="8.8" font-weight="600" fill="#dc2626">Intercept = log k</text>
+            <text x="138" y="198" text-anchor="middle" font-size="9.5" font-weight="600" fill="#334155" class="axis-text">log P</text>
+            <text x="18" y="106" text-anchor="middle" font-size="9.5" font-weight="600" fill="#334155" transform="rotate(-90 18 106)" class="axis-text">log (x/m)</text>
+            <text x="42" y="151" text-anchor="end" font-size="8.5" fill="#64748b" class="axis-text">0.4</text>
+            <text x="42" y="102" text-anchor="end" font-size="8.5" fill="#64748b" class="axis-text">1.0</text>
+            <text x="42" y="54" text-anchor="end" font-size="8.5" fill="#64748b" class="axis-text">1.4</text>
+            <text x="48" y="190" text-anchor="middle" font-size="8.5" fill="#64748b" class="axis-text">0.0</text>
+            <text x="138" y="190" text-anchor="middle" font-size="8.5" fill="#64748b" class="axis-text">1.0</text>
+            <text x="225" y="190" text-anchor="middle" font-size="8.5" fill="#64748b" class="axis-text">2.0</text>
+
+            <!-- Right: Langmuir -->
+            <text x="380" y="20" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a" class="axis-text">Langmuir Isotherm</text>
+            <line x1="286" y1="30" x2="286" y2="178" stroke="#334155" stroke-width="1.3" class="axis-line" />
+            <line x1="286" y1="178" x2="476" y2="178" stroke="#334155" stroke-width="1.3" class="axis-line" />
+            <!-- Saturation line -->
+            <line x1="286" y1="48" x2="476" y2="48" stroke="#64748b" stroke-width="1.2" stroke-dasharray="4,3" />
+            <!-- Low P tangent -->
+            <line x1="286" y1="178" x2="346" y2="48" stroke="#d97706" stroke-width="1.4" stroke-dasharray="3,2" />
+            <!-- Curve -->
+            <path d="M 286 178 C 304 106, 338 69, 476 59" fill="none" stroke="#2563eb" stroke-width="2.4" />
+            <text x="381" y="198" text-anchor="middle" font-size="9.5" font-weight="600" fill="#334155" class="axis-text">Pressure (P)</text>
+            <text x="260" y="106" text-anchor="middle" font-size="9.5" font-weight="600" fill="#334155" transform="rotate(-90 260 106)" class="axis-text">Surface Coverage (θ)</text>
+            <text x="280" y="180" text-anchor="end" font-size="8.5" fill="#64748b" class="axis-text">0.0</text>
+            <text x="280" y="114" text-anchor="end" font-size="8.5" fill="#64748b" class="axis-text">0.5</text>
+            <text x="280" y="51" text-anchor="end" font-size="8.5" fill="#64748b" class="axis-text">1.0</text>
+            <text x="286" y="190" text-anchor="middle" font-size="8.5" fill="#64748b" class="axis-text">0</text>
+            <text x="381" y="190" text-anchor="middle" font-size="8.5" fill="#64748b" class="axis-text">15</text>
+            <text x="476" y="190" text-anchor="middle" font-size="8.5" fill="#64748b" class="axis-text">35</text>
+            <!-- Legend -->
+            <rect x="358" y="116" width="114" height="50" rx="5" fill="#f8fafc" stroke="#e2e8f0" class="legend-bg" />
+            <line x1="364" y1="128" x2="379" y2="128" stroke="#2563eb" stroke-width="2" />
+            <text x="383" y="131" font-size="8.2" fill="#334155" class="axis-text">θ = KP/(1+KP)</text>
+            <line x1="364" y1="142" x2="379" y2="142" stroke="#64748b" stroke-width="1.3" stroke-dasharray="3,2" />
+            <text x="383" y="145" font-size="8.2" fill="#334155" class="axis-text">Saturation (θ→1)</text>
+            <line x1="364" y1="156" x2="379" y2="156" stroke="#d97706" stroke-width="1.4" stroke-dasharray="2,2" />
+            <text x="383" y="159" font-size="8.2" fill="#334155" class="axis-text">Low P: θ = KP</text>
+          </svg>
+          <p class="text-[11px] text-center text-slate-500 dark:text-slate-400 mt-1.5">Figure 2: (ડાબે) ફ્રુન્ડલીચ log(x/m) vs log P રેખીય આલેખ અને (જમણે) લેંગમ્યુર અધિશોષણ સમતાપી (θ vs P).</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- UNIT 4 -->
+    <article id="u4" class="unit-anchor q-card">
+      <div class="q-head">
+        <div class="q-badge">Unit 4 · Q-1 · 5 Marks</div>
+        <h2 class="font-bold text-base mt-0.5">EMF માટે નર્ન્સ્ટ સમીકરણ (Nernst Equation) તારવો અને તેના વિવિધ વિદ્યુતધ્રુવ રૂપો લખો.</h2>
+      </div>
+      <div class="p-4 space-y-2.5">
+        <h3 class="font-bold text-blue-800 dark:text-blue-300">1. તારવણી</h3>
+        <p>સામાન્ય પ્રક્રિયા aA + bB ⇌ pP + qQ માટે મુક્ત ઊર્જા ફેરફાર: ΔG = ΔG° + RT ln Q. વિદ્યુતકાર્ય મુજબ ΔG = −nFE અને ΔG° = −nFE° મૂકતાં:</p>
+        <div class="eq-box">−nFE = −nFE° + RT ln Q &nbsp;⇒&nbsp; E = E° − (RT / nF) ln Q</div>
+        <h3 class="font-bold text-blue-800 dark:text-blue-300">2. વિવિધ વિદ્યુતધ્રુવો માટે</h3>
+        <ul class="list-disc pl-5 space-y-1">
+          <li><strong>ધાતુ ઓક્સિડેશન (M ⇌ M<sup>+n</sup> + ne<sup>−</sup>):</strong> E = E° − (RT / nF) ln a<sub>M<sup>+n</sup></sub></li>
+          <li><strong>ધાતુ રિડક્શન (M<sup>+n</sup> + ne<sup>−</sup> ⇌ M):</strong> E = E° − (RT / nF) ln (1 / a<sub>M<sup>+n</sup></sub>) = E° + (RT / nF) ln a<sub>M<sup>+n</sup></sub></li>
+          <li><strong>ક્લોરિન વાયુ વિદ્યુતધ્રુવ (Cl<sub>2</sub>(g) + 2e<sup>−</sup> ⇌ 2Cl<sup>−</sup>):</strong> E = E° − (RT / 2F) ln (a<sub>Cl<sup>−</sup></sub><sup>2</sup> / P<sub>Cl<sub>2</sub></sub>)</li>
+        </ul>
+      </div>
+    </article>
+
+    <article id="u4q2" class="unit-anchor q-card">
+      <div class="q-head">
+        <div class="q-badge">Unit 4 · Q-2 · 5 Marks</div>
+        <h2 class="font-bold text-base mt-0.5">સંદર્ભ વિદ્યુતધ્રુવ એટલે શું? કેલોમેલ વિદ્યુતધ્રુવ અને પ્રમાણિત હાઇડ્રોજન વિદ્યુતધ્રુવ (SHE) સમજાવો.</h2>
+      </div>
+      <div class="p-4 space-y-2.5">
+        <ul class="list-disc pl-5 space-y-2">
+          <li><strong>કેલોમેલ વિદ્યુતધ્રુવ (Calomel Electrode):</strong> શુદ્ધ Hg ના તળિયે Hg<sub>2</sub>Cl<sub>2</sub> (કેલોમેલ) ની પેસ્ટ અને ઉપર નિશ્ચિત સાંદ્રતાનું KCl દ્રાવણ ભરી Pt તાર દ્વારા સંપર્ક રખાય છે: <strong>Hg | Hg<sub>2</sub>Cl<sub>2</sub>(s) | KCl(aq)</strong>.<br />
+            <em>રિડક્શન પોટેન્શિયલ (25 °C):</em> 0.1 M KCl = <strong>0.334 V</strong> · 1.0 M KCl = <strong>0.280 V</strong> · સંતૃપ્ત KCl = <strong>0.242 V</strong>.</li>
+          <li><strong>પ્રમાણિત હાઇડ્રોજન વિદ્યુતધ્રુવ (SHE):</strong> Pt બ્લેકનું પડ ચડાવેલી Pt પ્લેટ 1 M H<sup>+</sup> દ્રાવણમાં 25 °C તાપમાને 1 atm H<sub>2</sub> વાયુ સાથે સંપર્કમાં હોય છે. તેનો પોટેન્શિયલ સ્વેચ્છાએ E°<sub>½H<sub>2</sub>/H<sup>+</sup></sub> = 0.0 V લેવામાં આવે છે.</li>
+        </ul>
+        <div class="eq-box">½H<sub>2</sub>(g, 1 atm) ⇌ H<sup>+</sup>(aq, 1 M) + e<sup>−</sup> &nbsp;&nbsp; (E° = 0.00 V)</div>
+      </div>
+    </article>
+
+    <article id="u4q3" class="unit-anchor q-card">
+      <div class="q-head">
+        <div class="q-badge">Unit 4 · Q-3 &amp; Q-4 · 5 Marks</div>
+        <h2 class="font-bold text-base mt-0.5">સાંદ્રતા કોષ: વિનિમય સહિતનો કોષ, વાયુ સાંદ્રતા કોષ અને ઝિંક સરસ (Amalgam) કોષના EMF સૂત્રો લખો.</h2>
+      </div>
+      <div class="p-4 space-y-2.5">
+        <p><strong>વિનિમય સહિતનો સાંદ્રતા કોષ (With Transport):</strong> Pt, H<sub>2</sub>(g) | HCl(a<sub>1</sub>) | HCl(a<sub>2</sub>) | H<sub>2</sub>(g), Pt</p>
+        <div class="eq-box">E = t<sub>−</sub> · (2RT / F) ln (a<sub>±(2)</sub> / a<sub>±(1)</sub>) &nbsp; (t<sub>−</sub> = Cl<sup>−</sup> નો વહનાંક, t<sub>+</sub> + t<sub>−</sub> = 1)</div>
+        <p><strong>વાયુ સાંદ્રતા કોષ (Gas Concentration Cell):</strong> Pt | H<sub>2</sub>(P<sub>1</sub>) | HCl | H<sub>2</sub>(P<sub>2</sub>) | Pt (P<sub>1</sub> &gt; P<sub>2</sub>). 298 K એ E°<sub>cell</sub> = 0 V:</p>
+        <div class="eq-box">E<sub>cell</sub> = (RT / 2F) ln (P<sub>1</sub> / P<sub>2</sub>) = 0.0295 log (P<sub>1</sub> / P<sub>2</sub>)</div>
+        <p><strong>ઝિંક સરસ (Amalgam) કોષ:</strong> Zn(Hg)(a<sub>1</sub>) | ZnSO<sub>4</sub>(aq) | Zn(Hg)(a<sub>2</sub>) (a<sub>1</sub> &gt; a<sub>2</sub>). 298 K એ:</p>
+        <div class="eq-box">E<sub>cell</sub> = (RT / 2F) ln (a<sub>1</sub> / a<sub>2</sub>) = 0.0295 log (a<sub>1</sub> / a<sub>2</sub>)</div>
+      </div>
+    </article>
+
+    <!-- SHORT QUESTIONS -->
+    <div id="short-q" class="unit-anchor pt-2">
+      <div class="text-sm font-extrabold text-amber-700 dark:text-amber-400">Additional Short Questions (3 Marks) — Complete Notebook Coverage</div>
+    </div>
+
+    <article class="q-card">
+      <div class="q-head short">
+        <div class="q-badge">Unit 1 · Q-3 · 3 Marks</div>
+        <h2 class="font-bold text-base mt-0.5">સર્જન ઉષ્મા (ΔH<sub>f</sub>° — Standard Enthalpy of Formation) ઉદાહરણો સહિત સમજાવો.</h2>
+      </div>
+      <div class="p-4 space-y-2">
+        <p>પ્રમાણિત સ્થિતિમાં (298 K, 1 atm) તેના ઘટક તત્વોમાંથી 1 મોલ સંયોજન બનતી વખતે થતા એન્થાલ્પી ફેરફારને <strong>સર્જન ઉષ્મા (ΔH<sub>f</sub>°)</strong> કહે છે.</p>
+        <div class="eq-soft text-sm space-y-1">
+          <div>C(s) + O<sub>2</sub>(g) → CO<sub>2</sub>(g) &nbsp;&nbsp; <strong>ΔH<sub>f</sub>° = −393.5 kJ mol<sup>−1</sup></strong></div>
+          <div>H<sub>2</sub>(g) + I<sub>2</sub>(s) → 2HI(g) &nbsp;&nbsp; ΔH° = +52 kJ ⇒ 1 mol HI માટે <strong>ΔH<sub>f</sub>° = +26 kJ mol<sup>−1</sup></strong></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="q-card">
+      <div class="q-head short">
+        <div class="q-badge">Unit 3 · Q-3 · 3 Marks</div>
+        <h2 class="font-bold text-base mt-0.5">અધિશોષણ પર અસર કરતા મુખ્ય પરિબળો જણાવો.</h2>
+      </div>
+      <div class="p-4">
+        <ul class="list-disc pl-5 space-y-1.5">
+          <li><strong>વાયુનો સ્વભાવ:</strong> વધુ ક્રાંતિક તાપમાન (T<sub>c</sub>) ધરાવતા સરળતાથી પ્રવાહીકૃત થતા વાયુઓ (NH<sub>3</sub>, SO<sub>2</sub>, HCl) વધુ અધિશોષાય છે.</li>
+          <li><strong>સપાટીનું ક્ષેત્રફળ:</strong> અધિશોષક જેટલો બારીક/છીદ્રિષ્ઠ (activated charcoal) હોય તેમ ક્ષેત્રફળ વધે અને અધિશોષણ વધે.</li>
+          <li><strong>દબાણ:</strong> અચળ તાપમાને દબાણ વધતાં અધિશોષણ (x/m) વધે છે અને ઊંચા દબાણે સંતૃપ્ત થાય છે.</li>
+          <li><strong>તાપમાન:</strong> ભૌતિક અધિશોષણ ઉષ્માક્ષેપક હોવાથી તાપમાન વધતાં (T<sub>1</sub> &lt; T<sub>2</sub> &lt; T<sub>3</sub>) અધિશોષણ ઘટે છે.</li>
+        </ul>
+      </div>
+    </article>
+  </main>
+
+  <script>
+    const THEME_KEY = 'daxesh_bsc_study_theme';
+    const FONT_KEY = 'daxesh_studyhub_note_font';
+    const isAndroidApp = typeof window.StudyHubAndroid === 'object' && window.StudyHubAndroid !== null;
+    function syncAndroidTheme(isDark) {
+      if (isAndroidApp && typeof window.StudyHubAndroid.setTheme === 'function') {
+        try { window.StudyHubAndroid.setTheme(!!isDark); } catch (e) {}
+      }
+    }
+    function initTheme() {
+      let isDark = false;
+      try {
+        if (localStorage.getItem(THEME_KEY) === 'dark') {
+          document.documentElement.classList.add('dark');
+          document.getElementById('themeIcon').textContent = '☀️';
+          isDark = true;
+        }
+      } catch (e) {}
+      syncAndroidTheme(isDark);
+    }
+    document.getElementById('themeBtn').addEventListener('click', () => {
+      const isDark = document.documentElement.classList.toggle('dark');
+      document.getElementById('themeIcon').textContent = isDark ? '☀️' : '🌙';
+      try { localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light'); } catch (e) {}
+      syncAndroidTheme(isDark);
+    });
+    let fontSize = 15;
+    try { const s = parseInt(localStorage.getItem(FONT_KEY) || '15', 10); if (s >= 12 && s <= 22) fontSize = s; } catch (e) {}
+    function applyFontSize() {
+      document.documentElement.style.setProperty('--note-scale', fontSize + 'px');
+      try { localStorage.setItem(FONT_KEY, String(fontSize)); } catch (e) {}
+    }
+    document.getElementById('fontMinusBtn').addEventListener('click', () => { fontSize = Math.max(12, fontSize - 1); applyFontSize(); });
+    document.getElementById('fontPlusBtn').addEventListener('click', () => { fontSize = Math.min(22, fontSize + 1); applyFontSize(); });
+    function goBack() { location.href = './index.html#sem3'; }
+    document.getElementById('backHomeBtn').addEventListener('click', goBack);
+    window.__studyHubHandleBack = function() { goBack(); return true; };
+    initTheme();
+    applyFontSize();
+  </script>
+</body>
+</html>

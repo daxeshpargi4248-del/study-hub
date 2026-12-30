@@ -1,0 +1,1543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>B.Sc. Study Hub — Sem 1 to Sem 6</title>
+  <meta name="theme-color" content="#047857" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Study Hub" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/png" href="./icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+  <link rel="stylesheet" href="./tailwind.css">
+  <style>
+    @font-face {
+      font-family: 'Inter';
+      font-style: normal;
+      font-weight: 400 800;
+      font-display: swap;
+      src: url('./inter-latin.woff2') format('woff2');
+    }
+  </style>
+  <style>
+    * { box-sizing: border-box; font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    html.dark { background-color: #0b1120; }
+    body { transition: background-color 0.2s ease, color 0.2s ease; -webkit-tap-highlight-color: transparent; overscroll-behavior-y: none; }
+    .dark body { background-color: #0b1120; color: #e2e8f0; }
+    .card-hover { transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease; }
+    .card-hover:hover { transform: translateY(-2px); box-shadow: 0 10px 24px -8px rgba(15, 23, 42, 0.12); }
+    .dark .card-hover:hover { box-shadow: 0 10px 24px -8px rgba(0, 0, 0, 0.45); }
+    .modal-backdrop { background: rgba(15, 23, 42, 0.55); backdrop-filter: blur(4px); }
+    .hide-scrollbar::-webkit-scrollbar { display: none; }
+    .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen antialiased">
+
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-30 bg-white/90 dark:bg-slate-900/90 backdrop-blur border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <button id="homeBtn" class="flex items-center gap-2.5 text-left group min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-600 to-teal-700 text-white flex items-center justify-center font-bold text-base shadow-sm shrink-0">
+          BS
+        </div>
+        <div class="min-w-0">
+          <div class="font-bold text-sm sm:text-base leading-tight text-slate-900 dark:text-white truncate">Study Hub</div>
+          <div class="text-[11px] text-slate-500 dark:text-slate-400 truncate">B.Sc. Chemistry &amp; Botany · CNPF Dabhoi</div>
+        </div>
+      </button>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="backupBtn" title="Export / Import Backup" class="px-2.5 py-1.5 rounded-lg text-xs font-medium bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition">
+          Backup
+        </button>
+        <button id="themeBtn" title="Toggle Dark Mode" class="w-9 h-9 rounded-lg flex items-center justify-center bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition text-sm">
+          <span id="themeIcon">🌙</span>
+        </button>
+        <button id="openAddBtn" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition whitespace-nowrap">
+          + Add
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- HOME VIEW: Semester Grid -->
+    <section id="homeView">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+        <div>
+          <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">Your Semesters</h1>
+          <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">Tap any semester to open its notes, decks, and question papers.</p>
+        </div>
+        <div class="flex items-center gap-3">
+          <div class="px-3.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-center min-w-[84px]">
+            <div id="statTotal" class="text-lg font-bold text-slate-900 dark:text-white leading-tight">0</div>
+            <div class="text-[11px] text-slate-500 dark:text-slate-400">Items</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Global Quick Search -->
+      <div class="relative mb-6">
+        <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm">🔍</span>
+        <input id="globalSearch" type="text" placeholder="Search anything across all semesters (e.g. Phytoremediation, Acid Value, Lucas Test)..."
+          class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/40 focus:border-emerald-500" />
+      </div>
+
+      <!-- Search Results Panel (shown only when searching globally) -->
+      <div id="globalResultsWrap" class="hidden mb-8">
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="text-sm font-semibold text-slate-700 dark:text-slate-300" id="globalResultsTitle">Search Results</h2>
+          <button id="clearGlobalSearch" class="text-xs font-medium text-emerald-600 dark:text-emerald-400 hover:underline">Clear search</button>
+        </div>
+        <div id="globalResultsList" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+      </div>
+
+      <!-- Semester Cards Grid -->
+      <div id="semesterGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- SEMESTER DETAIL VIEW -->
+    <section id="semView" class="hidden">
+      <div class="mb-5">
+        <button id="backBtn" class="inline-flex items-center gap-1.5 text-sm font-medium text-emerald-700 dark:text-emerald-400 hover:underline mb-3">
+          ← All Semesters
+        </button>
+
+        <div id="semBanner" class="rounded-2xl p-5 sm:p-6 text-white shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <div id="semBadge" class="inline-block text-[11px] font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-white/20 mb-2">Semester</div>
+            <h1 id="semTitle" class="text-2xl sm:text-3xl font-extrabold leading-tight">Semester</h1>
+            <p id="semDesc" class="text-sm text-white/90 mt-1"></p>
+          </div>
+          <div class="bg-white/15 backdrop-blur rounded-xl px-4 py-3 text-center sm:min-w-[110px] shrink-0">
+            <div id="semItemCount" class="text-xl font-extrabold">0</div>
+            <div id="semItemLabel" class="text-[11px] text-white/85">Items</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Controls Bar -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+        <div id="filterChips" class="flex items-center gap-1.5 overflow-x-auto hide-scrollbar pb-1"></div>
+        <div class="relative sm:w-64 shrink-0">
+          <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs">🔍</span>
+          <input id="semSearch" type="text" placeholder="Filter in this semester..."
+            class="w-full pl-8 pr-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/40 focus:border-emerald-500" />
+        </div>
+      </div>
+
+      <!-- Items List -->
+      <div id="itemsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
+      <div id="emptyState" class="hidden text-center py-14 px-4 bg-white dark:bg-slate-900 rounded-2xl border border-dashed border-slate-300 dark:border-slate-700">
+        <div class="text-3xl mb-2">📂</div>
+        <div class="font-semibold text-slate-800 dark:text-slate-200">No study items here yet</div>
+        <p class="text-sm text-slate-500 dark:text-slate-400 mt-1 mb-4">Tap <strong>+ Add</strong> to store notes, PDF names, Drive links, or quick summaries.</p>
+        <button id="emptyAddBtn" class="px-4 py-2 rounded-lg text-sm font-semibold bg-emerald-600 hover:bg-emerald-700 text-white transition">+ Add First Item</button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ADD / EDIT ITEM MODAL -->
+  <div id="itemModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white dark:bg-slate-900 w-full sm:max-w-lg rounded-t-2xl sm:rounded-2xl shadow-xl border border-slate-200 dark:border-slate-800 overflow-hidden max-h-[92vh] flex flex-col">
+      <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+        <h2 id="modalTitle" class="font-bold text-base text-slate-900 dark:text-white">Add Study Item</h2>
+        <button id="closeItemModal" class="w-8 h-8 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center text-slate-500">✕</button>
+      </div>
+      <form id="itemForm" class="p-5 space-y-3.5 overflow-y-auto">
+        <input type="hidden" id="editItemId" />
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Semester / Section</label>
+            <select id="fSem" required class="w-full px-3 py-2 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/40"></select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Type</label>
+            <select id="fType" required class="w-full px-3 py-2 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/40">
+              <option value="PDF Notes">PDF Notes</option>
+              <option value="PPT Deck">PPT Deck</option>
+              <option value="Question Paper">Question Paper</option>
+              <option value="Lab STP">Lab STP</option>
+              <option value="Link">Link</option>
+              <option value="Quick Note">Quick Note</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Title</label>
+          <input id="fTitle" required type="text" placeholder="e.g., Unit 2 Ionic Equilibrium Cheat Sheet"
+            class="w-full px-3 py-2 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/40" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Subject Tag</label>
+          <input id="fSubject" type="text" placeholder="e.g., Chemistry, Botany, Physics, SEC"
+            class="w-full px-3 py-2 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/40" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">URL / Link (optional)</label>
+          <input id="fUrl" type="url" placeholder="https://drive.google.com/..."
+            class="w-full px-3 py-2 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/40" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Attach PDF / File from Device (optional)</label>
+          <div class="rounded-xl border border-dashed border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 p-3 space-y-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <label for="fFile" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white cursor-pointer transition">
+                📎 Choose PDF / File
+              </label>
+              <input id="fFile" type="file" accept="application/pdf,.pdf,image/*,.pptx,.ppt,.docx,.doc,.txt" class="hidden" />
+              <span class="text-[11px] text-slate-500 dark:text-slate-400">Saved locally in this browser</span>
+            </div>
+            <div id="fFileInfo" class="hidden flex items-center justify-between gap-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg px-2.5 py-1.5">
+              <span id="fFileName" class="text-xs font-medium text-slate-700 dark:text-slate-200 truncate"></span>
+              <button type="button" id="fFileClear" class="text-[11px] font-semibold text-rose-600 dark:text-rose-400 hover:underline shrink-0">Remove</button>
+            </div>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Short Notes / Formulas / File Name</label>
+          <textarea id="fNote" rows="4" placeholder="Paste key formulas, chapters, file name, or exam tips..."
+            class="w-full px-3 py-2 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/40"></textarea>
+        </div>
+        <div class="pt-2 flex items-center justify-end gap-2">
+          <button type="button" id="cancelItemModal" class="px-4 py-2 rounded-lg text-sm font-medium bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200">Cancel</button>
+          <button type="submit" class="px-4 py-2 rounded-lg text-sm font-semibold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm">Save Item</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- READER / PREVIEW MODAL -->
+  <div id="readModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white dark:bg-slate-900 w-full sm:max-w-2xl rounded-t-2xl sm:rounded-2xl shadow-xl border border-slate-200 dark:border-slate-800 overflow-hidden max-h-[90vh] flex flex-col">
+      <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-start justify-between gap-3">
+        <div class="min-w-0">
+          <div id="rMeta" class="text-[11px] font-semibold uppercase tracking-wide text-emerald-600 dark:text-emerald-400 mb-0.5"></div>
+          <h2 id="rTitle" class="font-bold text-lg text-slate-900 dark:text-white leading-snug"></h2>
+        </div>
+        <button id="closeReadModal" class="w-8 h-8 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center text-slate-500 shrink-0">✕</button>
+      </div>
+      <div class="p-5 overflow-y-auto space-y-4">
+        <div id="rNote" class="text-sm leading-relaxed text-slate-700 dark:text-slate-200 whitespace-pre-wrap bg-slate-50 dark:bg-slate-800/70 rounded-xl p-4 border border-slate-200 dark:border-slate-700"></div>
+        <div id="rFileWrap" class="hidden rounded-xl border border-emerald-200 dark:border-emerald-800/70 bg-emerald-50/70 dark:bg-emerald-950/30 p-3.5 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <div class="text-[10px] font-bold uppercase tracking-wide text-emerald-700 dark:text-emerald-400">Attached File</div>
+              <div id="rFileName" class="text-xs font-semibold text-slate-800 dark:text-slate-100 truncate"></div>
+            </div>
+            <span id="rFileSize" class="text-[11px] font-medium text-slate-500 dark:text-slate-400 shrink-0"></span>
+          </div>
+          <div id="rFileMissing" class="hidden text-xs text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/60 rounded-lg px-2.5 py-2">
+            This file isn’t stored on this browser yet. Tap <strong>Edit</strong> below to attach it here.
+          </div>
+          <div id="rFileActions" class="flex flex-wrap gap-2">
+            <button type="button" id="rOpenFileBtn"
+              class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition">
+              Open PDF / File ↗
+            </button>
+            <button type="button" id="rPreviewToggleBtn"
+              class="hidden inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 border border-slate-200 dark:border-slate-700 text-xs font-semibold transition">
+              Preview Here
+            </button>
+            <a id="rDownloadFileBtn" href="#" download
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 text-xs font-medium transition">
+              Download ↓
+            </a>
+          </div>
+          <div id="rPreviewWrap" class="hidden pt-1">
+            <iframe id="rPreviewFrame" title="PDF Preview" class="hidden w-full h-[52vh] rounded-lg border border-slate-200 dark:border-slate-700 bg-white"></iframe>
+            <img id="rPreviewImg" alt="Attached Preview" class="hidden max-h-[52vh] mx-auto rounded-lg border border-slate-200 dark:border-slate-700 object-contain" />
+            <p id="rPreviewHint" class="text-[11px] text-slate-500 dark:text-slate-400 mt-1.5">Tip: On some phones, <strong>Open PDF / File ↗</strong> displays PDFs better than inline preview.</p>
+          </div>
+        </div>
+        <div id="rNoFileHint" class="hidden rounded-xl border border-dashed border-slate-300 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/40 p-3 flex items-center justify-between gap-3">
+          <span class="text-xs text-slate-600 dark:text-slate-400">No PDF or link attached yet. Attach your file so it opens right from here.</span>
+          <button type="button" id="rQuickAttachBtn" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white shrink-0">
+            Attach PDF
+          </button>
+        </div>
+        <div id="rLinkWrap" class="hidden">
+          <a id="rLink" href="#" target="_blank" rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold transition">
+            Open Link ↗
+          </a>
+        </div>
+      </div>
+      <div class="px-5 py-3 bg-slate-50 dark:bg-slate-800/60 border-t border-slate-200 dark:border-slate-800 flex items-center justify-end gap-2">
+        <button id="rEditBtn" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-200/80 hover:bg-slate-300 dark:bg-slate-700 dark:hover:bg-slate-600 text-slate-800 dark:text-slate-100">Edit</button>
+        <button id="rDeleteBtn" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-rose-100 hover:bg-rose-200 dark:bg-rose-950 dark:hover:bg-rose-900 text-rose-700 dark:text-rose-300">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- DELETE CONFIRM MODAL -->
+  <div id="deleteModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 w-full max-w-sm rounded-2xl shadow-xl border border-slate-200 dark:border-slate-800 p-5">
+      <h3 class="font-bold text-base text-slate-900 dark:text-white">Delete this item?</h3>
+      <p id="deleteMsg" class="text-sm text-slate-600 dark:text-slate-400 mt-1 mb-5"></p>
+      <div class="flex justify-end gap-2">
+        <button id="cancelDeleteBtn" class="px-4 py-2 rounded-lg text-sm font-medium bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700">Cancel</button>
+        <button id="confirmDeleteBtn" class="px-4 py-2 rounded-lg text-sm font-semibold bg-rose-600 hover:bg-rose-700 text-white">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- BACKUP MODAL -->
+  <div id="backupModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 w-full max-w-md rounded-2xl shadow-xl border border-slate-200 dark:border-slate-800 p-5">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="font-bold text-base text-slate-900 dark:text-white">Backup &amp; Restore</h3>
+        <button id="closeBackupModal" class="w-8 h-8 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center text-slate-500">✕</button>
+      </div>
+      <p class="text-xs text-slate-600 dark:text-slate-400 mb-4">Your notes and links save automatically in this browser. Export a JSON copy anytime to move them between devices. Attached PDF files stay saved locally on this device/browser.</p>
+      <div class="flex flex-wrap gap-2 mb-4">
+        <button id="exportJsonBtn" class="px-3.5 py-2 rounded-lg text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white">Download Backup (.json)</button>
+        <label class="px-3.5 py-2 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 cursor-pointer">
+          Import Backup
+          <input id="importJsonInput" type="file" accept="application/json" class="hidden" />
+        </label>
+        <button id="resetDataBtn" class="px-3.5 py-2 rounded-lg text-xs font-medium text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40">Reset Defaults</button>
+      </div>
+      <div id="backupStatus" class="text-xs text-emerald-600 dark:text-emerald-400 min-h-[18px]"></div>
+
+      <div id="updateSection" class="mt-4 pt-4 border-t border-slate-200 dark:border-slate-800 space-y-2.5">
+        <div class="flex items-center justify-between gap-2">
+          <h4 class="font-bold text-sm text-slate-900 dark:text-white">App Updates</h4>
+          <span id="appVersionBadge" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">v1.0.0</span>
+        </div>
+        <div>
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <label class="block text-[11px] font-medium text-slate-500 dark:text-slate-400">GitHub Update Manifest URL (version.json)</label>
+            <span class="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-300">🔒 Locked</span>
+          </div>
+          <input id="updateUrlInput" type="url" readonly disabled aria-readonly="true"
+            class="w-full px-3 py-2 rounded-lg bg-slate-100 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-xs text-slate-500 dark:text-slate-400 cursor-not-allowed select-none" />
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" id="checkUpdateBtn" class="px-3.5 py-2 rounded-lg text-xs font-semibold bg-blue-600 hover:bg-blue-700 text-white transition">Check for Update</button>
+        </div>
+        <div id="updateCheckStatus" class="text-xs text-slate-500 dark:text-slate-400 min-h-[16px]"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- UPDATE AVAILABLE MODAL -->
+  <div id="updateModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 w-full max-w-sm rounded-2xl shadow-xl border border-slate-200 dark:border-slate-800 p-5">
+      <div class="flex items-start justify-between gap-2 mb-2">
+        <div>
+          <span class="inline-block text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-300 mb-1.5">Update Available</span>
+          <h3 id="updTitle" class="font-bold text-base text-slate-900 dark:text-white">New version ready</h3>
+        </div>
+        <button id="closeUpdateModal" class="w-8 h-8 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center text-slate-500">✕</button>
+      </div>
+      <p id="updNotes" class="text-xs text-slate-600 dark:text-slate-300 whitespace-pre-wrap bg-slate-50 dark:bg-slate-800/70 rounded-xl p-3 border border-slate-200 dark:border-slate-700 mb-4"></p>
+      <div id="updProgressWrap" class="hidden mb-4">
+        <div class="flex items-center justify-between text-[11px] font-medium text-slate-600 dark:text-slate-300 mb-1">
+          <span id="updProgressLabel">Downloading update...</span>
+          <span id="updProgressPct">0%</span>
+        </div>
+        <div class="w-full h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+          <div id="updProgressBar" class="h-full bg-emerald-600 rounded-full transition-all duration-150" style="width:0%"></div>
+        </div>
+      </div>
+      <div id="updError" class="hidden text-xs text-rose-600 dark:text-rose-400 mb-3"></div>
+      <div class="flex justify-end gap-2">
+        <button id="laterUpdateBtn" class="px-4 py-2 rounded-lg text-sm font-medium bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200">Later</button>
+        <button id="installUpdateBtn" class="px-4 py-2 rounded-lg text-sm font-semibold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm">Update Now</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-semibold shadow-lg"></div>
+
+  <script>
+    const STORAGE_KEY = 'daxesh_bsc_study_hub_v1';
+    const THEME_KEY = 'daxesh_bsc_study_theme';
+    const FILE_DB_NAME = 'StudyHubFilesDB';
+    const FILE_STORE = 'files';
+
+    function openFileDB() {
+      return new Promise((resolve, reject) => {
+        if (!window.indexedDB) {
+          reject(new Error('File storage not supported in this browser'));
+          return;
+        }
+        const req = indexedDB.open(FILE_DB_NAME, 1);
+        req.onupgradeneeded = () => {
+          const db = req.result;
+          if (!db.objectStoreNames.contains(FILE_STORE)) {
+            db.createObjectStore(FILE_STORE);
+          }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error || new Error('Could not open file storage'));
+      });
+    }
+
+    async function idbPutFile(id, blob) {
+      const db = await openFileDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(FILE_STORE, 'readwrite');
+        tx.objectStore(FILE_STORE).put(blob, id);
+        tx.oncomplete = () => { db.close(); resolve(); };
+        tx.onerror = () => { db.close(); reject(tx.error || new Error('Failed to save file')); };
+      });
+    }
+
+    async function idbGetFile(id) {
+      const db = await openFileDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(FILE_STORE, 'readonly');
+        const req = tx.objectStore(FILE_STORE).get(id);
+        req.onsuccess = () => { db.close(); resolve(req.result || null); };
+        req.onerror = () => { db.close(); reject(req.error || new Error('Failed to read file')); };
+      });
+    }
+
+    async function idbDeleteFile(id) {
+      try {
+        const db = await openFileDB();
+        await new Promise((resolve, reject) => {
+          const tx = db.transaction(FILE_STORE, 'readwrite');
+          tx.objectStore(FILE_STORE).delete(id);
+          tx.oncomplete = () => { db.close(); resolve(); };
+          tx.onerror = () => { db.close(); reject(tx.error); };
+        });
+      } catch (e) { /* ignore */ }
+    }
+
+    async function idbClearAllFiles() {
+      try {
+        const db = await openFileDB();
+        await new Promise((resolve, reject) => {
+          const tx = db.transaction(FILE_STORE, 'readwrite');
+          tx.objectStore(FILE_STORE).clear();
+          tx.oncomplete = () => { db.close(); resolve(); };
+          tx.onerror = () => { db.close(); reject(tx.error); };
+        });
+      } catch (e) { /* ignore */ }
+    }
+
+    function formatBytes(bytes) {
+      if (!bytes || bytes <= 0) return '';
+      if (bytes < 1024) return bytes + ' B';
+      if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+      return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
+    }
+
+    const isAndroidApp = typeof window.StudyHubAndroid === 'object' && window.StudyHubAndroid !== null;
+
+    function blobToBase64(blob) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const res = String(reader.result || '');
+          const idx = res.indexOf(',');
+          resolve(idx >= 0 ? res.slice(idx + 1) : res);
+        };
+        reader.onerror = () => reject(reader.error || new Error('Read failed'));
+        reader.readAsDataURL(blob);
+      });
+    }
+
+    function syncAndroidTheme(isDark) {
+      if (isAndroidApp && typeof window.StudyHubAndroid.setTheme === 'function') {
+        try { window.StudyHubAndroid.setTheme(!!isDark); } catch (e) {}
+      }
+    }
+
+    let pendingFile = null;
+    let removeExistingFile = false;
+    let activeBlob = null;
+    let activeBlobUrl = null;
+    let activeBlobMeta = null;
+
+    function revokeActiveBlob() {
+      if (activeBlobUrl) {
+        URL.revokeObjectURL(activeBlobUrl);
+        activeBlobUrl = null;
+      }
+      activeBlob = null;
+      activeBlobMeta = null;
+      const frame = document.getElementById('rPreviewFrame');
+      const img = document.getElementById('rPreviewImg');
+      if (frame) { frame.src = 'about:blank'; frame.classList.add('hidden'); }
+      if (img) { img.removeAttribute('src'); img.classList.add('hidden'); }
+      const wrap = document.getElementById('rPreviewWrap');
+      if (wrap) wrap.classList.add('hidden');
+      const toggleBtn = document.getElementById('rPreviewToggleBtn');
+      if (toggleBtn) toggleBtn.textContent = 'Preview Here';
+    }
+
+    const SEMESTERS = [
+      { id: 'sem1', code: 'SEM 1', name: 'Semester 1', desc: 'Foundation Chemistry, Botany & electives', grad: 'from-slate-600 to-slate-800', accent: 'slate' },
+      { id: 'sem2', code: 'SEM 2', name: 'Semester 2', desc: 'English notes, Digital Electronics & Instrumentation papers', grad: 'from-teal-600 to-cyan-800', accent: 'teal' },
+      { id: 'sem3', code: 'SEM 3', name: 'Semester 3', desc: 'Organic (BS23MJ3CH1) & Physical (BS23MJ3CH2) notes & papers', grad: 'from-blue-600 to-indigo-800', accent: 'blue' },
+      { id: 'sem4', code: 'SEM 4', name: 'Semester 4', desc: 'Analytical Chemistry (BS23MJ4CH2) notes & 5-mark answers', grad: 'from-violet-600 to-purple-800', accent: 'violet' },
+      { id: 'sem5', code: 'SEM 5', name: 'Semester 5', desc: 'Core Chemistry, Botany & practical notes', grad: 'from-amber-600 to-orange-700', accent: 'amber' },
+      { id: 'sem6', code: 'SEM 6', name: 'Semester 6', desc: 'Physical & Organic Chemistry notes', grad: 'from-emerald-600 to-green-900', accent: 'emerald' },
+      { id: 'lab',  code: 'LAB',   name: 'Internship & QC Lab', desc: 'Vital Care Pvt. Ltd. STPs & practical procedures', grad: 'from-rose-600 to-pink-800', accent: 'rose' }
+    ];
+
+    const DEFAULT_ITEMS = [
+      // Sem 2
+      {
+        id: 's2-4', sem: 'sem2', type: 'PDF Notes', subject: 'English',
+        title: 'Sem-2 English — Unit 1 Notes & Grammar',
+        url: '',
+        builtInPage: './sem2_english.html',
+        note: 'Built-in full offline notes (7 pages) from your 8-page notebook:\n\n• Living or Dead? (Rabindranath Tagore) — Summary + 10 Q&As\n• The Letter (Dhumketu) — Summary + 9 Q&As\n• Short Story: The Honest Woodcutter\n• WH-Questions (One-Sentence Responses)\n• Grammar: Modal Auxiliaries (1–30) & Tenses (1–14)',
+        done: false
+      },
+      {
+        id: 's2-qp1', sem: 'sem2', type: 'Question Paper', subject: 'Digital Electronics',
+        title: 'BS23MD2PH1 — Digital Electronics (Mar 2026)',
+        url: '',
+        builtInPage: './sem2_qp_digital_electronics.html',
+        note: 'Paper Code: JA-442017-G | Time: 1 Hour | Total Marks: 25\n\nFull offline exam paper:\n• Q1: NAND Gate, AND/OR/NOT Symbols & Logic circuit, De’Morgan’s 1st Theorem, SOP Method\n• Q2: Decimal↔Binary (156.23), Hexadecimal (65,535), base conversions (378₁₀, 34.63₈, 11101000.11010110₂, 3E2.1A₁₆)\n• Q3: Short answers (NAND equivalent, Nibble, ASCII, Odometer 00FF, Grey Code 101011)',
+        done: false
+      },
+      {
+        id: 's2-qp2', sem: 'sem2', type: 'Question Paper', subject: 'Instrumentation',
+        title: 'BSC23SE201 — Instrumentation, Measurement & Analysis (Apr 2026)',
+        url: '',
+        builtInPage: './sem2_qp_instrumentation.html',
+        note: 'Paper Code: JA-442020-G | Time: 1 Hour | Total Marks: 25\n\nFull offline exam paper:\n• Q1: Vernier Callipers diagram & experiment, Types of errors, Screw Gauge construction\n• Q2: Travelling Microscope & Spectrometer construction, least count & measurement\n• Q3: Short answers (LC of Vernier Callipers, uses of Screw Gauge, light sources, Spectrometer uses)',
+        done: false
+      },
+      // Sem 3
+      {
+        id: 's3-3', sem: 'sem3', type: 'PDF Notes', subject: 'Organic Chemistry',
+        title: 'BS23MJ3CH1 — Organic Chemistry Exam Answers',
+        url: '',
+        builtInPage: './sem3_organic_chemistry.html',
+        note: 'Built-in full offline exam answers (8 pages, Gujarati + English) with drawn benzene, Haworth, phthalimide & heterocycle SVG structures:\n\n• Unit 1(A–B): Glucose reactions, Mutarotation, Kiliani-Fischer, Ruff, Strecker, Gabriel, Zwitter Ion & Peptide Bond\n• Unit 2(A–B): Amine prep, Hinsberg/HNO₂ tests, Hofmann elimination, Diazonium reactions & 5 Conversions\n• Unit 3: Pyrrole C-2 vs C-3, Pyridine & Chichibabin, Knorr-Pyrrole & Basicity\n• Unit 4(A–B): Markovnikov, Peroxide effect, Oxymercuration, Alkyne reactions',
+        done: false
+      },
+      {
+        id: 's3-4', sem: 'sem3', type: 'PDF Notes', subject: 'Physical Chemistry',
+        title: 'BS23MJ3CH2 — Physical Chemistry Exam Answers',
+        url: '',
+        builtInPage: './sem3_physical_chemistry.html',
+        note: 'Built-in full offline exam answers (6 pages, Gujarati + English) with SVG graphs & comparison tables:\n\n• Unit 1: 3rd Law & ST, Unattainability of 0 K, Hess’s Law, ΔHf°\n• Unit 2: Henry’s Law, Raoult’s Law, Freezing Point Depression (graph), Osmotic Pressure (π = CRT)\n• Unit 3: Physisorption vs Chemisorption, Freundlich & Langmuir Isotherms (graphs), Factors\n• Unit 4: Nernst Equation, Calomel & SHE, Concentration Cells',
+        done: false
+      },
+      {
+        id: 's3-1', sem: 'sem3', type: 'Question Paper', subject: 'Organic Chemistry',
+        title: 'BS23MJ3CH1 — Organic Chemistry (Dec 2025)',
+        url: 'https://drive.google.com/drive/folders/1DPfv8MgXKcmjdqr2hDEc-qWhTGvmH8Zg',
+        builtInPage: './sem3_qp_organic.html',
+        note: 'Paper Code: RD-443010-G | Time: 2 Hours | Total Marks: 50\n\nFull offline exam paper (with furan mercuration SVG):\n• Q1: Aldose + HIO₄/HNO₃, Ruff degradation, Strecker synthesis, isoelectric point\n• Q2: Mannich reaction, Hinsberg method, 4 conversions, diazonium coupling\n• Q3: Pyridine EAS, Knorr-Pyrrole synthesis, 5-membered heterocyclics, thiophene\n• Q4: Anti-Markovnikov, ozonolysis, alkyne hydration/hydrohalogenation, Birch reduction\n• Q5: 10 short questions',
+        done: false
+      },
+      {
+        id: 's3-2', sem: 'sem3', type: 'Question Paper', subject: 'Physical Chemistry',
+        title: 'BS23MJ3CH2 — Physical Chemistry (Dec 2025)',
+        url: 'https://drive.google.com/drive/folders/1DPfv8MgXKcmjdqr2hDEc-qWhTGvmH8Zg',
+        builtInPage: './sem3_qp_physical.html',
+        note: 'Paper Code: RD-443011-G | Time: 2 Hours | Total Marks: 50\n\nFull offline exam paper:\n• Q1: Third law & absolute entropy, residual entropy, heat of formation/combustion, Hess’s law\n• Q2: Activity & activity constant, Raoult’s law, colligative properties, molal depression constant\n• Q3: Adsorption uses/factors, physisorption vs chemisorption, Langmuir isotherm\n• Q4: Nernst equation, reversible/irreversible cells, SHE, concentration cells, equilibrium constant\n• Q5: 10 short questions',
+        done: false
+      },
+      // Sem 4
+      {
+        id: 's4-2', sem: 'sem4', type: 'PDF Notes', subject: 'Analytical Chemistry',
+        title: 'BS23MJ4CH2 — Analytical Chemistry Clean Notes',
+        url: '',
+        builtInPage: './sem4_analytical_clean.html',
+        note: 'Built-in clean typed offline notes (6 pages, Gujarati + English) with tables & titration curve SVG:\n\n• Unit 1(A): Ksp & solubility, Common Ion Effect, H₂S sulfide precipitation, NH₃ pH\n• Unit 1(B): Functional group tests (-COOH, -OH/-NH₂, Ketone, -CHO)\n• Unit 4: Precipitation, Co- & Post-precipitation, RSS, DMG for Ni²⁺\n• Unit 3: EDTA titrations, selectivity & water hardness\n• Unit 2(A–B): HCl vs NaOH curve, Ostwald theory, Redox Ecell & K₂Cr₂O₇',
+        done: false
+      },
+      {
+        id: 's4-3', sem: 'sem4', type: 'PDF Notes', subject: 'Analytical Chemistry',
+        title: 'BS23MJ4CH2 — Analytical Chemistry 5-Mark Answers',
+        url: '',
+        builtInPage: './sem4_analytical_5marks.html',
+        note: 'Built-in complete exam answers (8 pages, Gujarati + English):\n\n• 12 full 5-mark answers covering Units 1(A), 1(B), 2(A), 2(B), 3 & 4\n• Full step-by-step calculations, equations, pH table & HCl vs NaOH SVG curve\n• 6 short 2–3 mark questions (HCHO, Indicators, Redox Ecell, EDTA types, Organic Precipitants, Digestion)',
+        done: false
+      },
+      {
+        id: 's4-1', sem: 'sem4', type: 'Question Paper', subject: 'Analytical Chemistry',
+        title: 'BS23MJ4CH2 — Analytical Chemistry (Mar 2026)',
+        url: 'https://drive.google.com/drive/folders/1DPfv8MgXKcmjdqr2hDEc-qWhTGvmH8Zg',
+        builtInPage: './sem4_qp_analytical.html',
+        note: 'Paper Code: JA-444004-G | Time: 2 Hours | Total Marks: 50\n\nFull offline exam paper:\n• Q1: Volumetric analysis types, -CHO/-NH₂ tests & estimation, Group 3-B sulfide separation\n• Q2: Acid-base visual endpoint, redox potentiometry, strong acid-base curve, iodo/iodimetry\n• Q3: Metallochromic indicators & pH control, EDTA selectivity, water hardness\n• Q4: Gravimetry steps, inorganic precipitants, colloids, DMG organic precipitant\n• Q5: 10 short questions (Ksp, common ion, -COOH, Von Weimarn, peptization)',
+        done: false
+      },
+      // Sem 6
+      {
+        id: 's6-3', sem: 'sem6', type: 'PDF Notes', subject: 'Chemistry',
+        title: 'Sem-6 Chemistry — Physical & Organic Notes',
+        url: '',
+        builtInPage: './sem6_chemistry.html',
+        note: 'Built-in full offline notes (6 pages, Gujarati + English) from your 18-page notebook:\n\n• Unit 1: Thermodynamics & Kinetics (Entropy, Mixing, 2nd Order Graphs, Q-4 Numerical)\n• Unit 2: Ionic Equilibrium (pH Scale, Salt Hydrolysis Derivations)\n• Unit 3: Alcohols, Phenols, Aldehydes & Ketones (Lucas Test Table, Oxidation, Cannizzaro, Rosenmund, CdR₂)\n• Unit 4: Polynuclear Hydrocarbons & Resonance (Haworth Synthesis, α-attack, Carboxylate vs Phenoxide Diagram)',
+        done: false
+      },
+      // Lab / Internship
+      {
+        id: 'lab-1', sem: 'lab', type: 'Lab STP', subject: 'QC Chemical Lab',
+        title: 'QCD/STP/PCT/02-03 — Determination of Acid Value',
+        url: '',
+        note: 'Vital Care Pvt. Ltd. (GIDC Por-Ramangamdi)\n\nDefinition: Number of mg of KOH required to neutralize free acids present in 1 g of substance.\n\nReagents: Test substance, KOH, phenolphthalein, DM water.\nNote: Higher acid value = more free acid (older/oxidized sample).',
+        done: true
+      },
+      {
+        id: 'lab-2', sem: 'lab', type: 'Lab STP', subject: 'QC Chemical Lab',
+        title: 'QCD/STP/PCT/05-03 — Bulk & Tap Density',
+        url: '',
+        note: 'Vital Care Pvt. Ltd. (GIDC Por-Ramangamdi)\n\nUsed to determine amount of powder/granules to fill capsules or compress tablets (machines fill by volume, not weight).\n\n• Bulk Density = Mass (g) / Untapped Volume (mL)\n• Tap Density = Mass (g) / Tapped Volume (mL after 100 taps)',
+        done: true
+      }
+    ];
+
+    const TYPE_STYLES = {
+      'PDF Notes':      { emoji: '📄', cls: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-300' },
+      'PPT Deck':       { emoji: '📊', cls: 'bg-amber-100 text-amber-800 dark:bg-amber-950/70 dark:text-amber-300' },
+      'Question Paper': { emoji: '📝', cls: 'bg-blue-100 text-blue-800 dark:bg-blue-950/70 dark:text-blue-300' },
+      'Lab STP':        { emoji: '🧪', cls: 'bg-rose-100 text-rose-800 dark:bg-rose-950/70 dark:text-rose-300' },
+      'Link':           { emoji: '🔗', cls: 'bg-indigo-100 text-indigo-800 dark:bg-indigo-950/70 dark:text-indigo-300' },
+      'Quick Note':     { emoji: '💡', cls: 'bg-slate-200 text-slate-800 dark:bg-slate-800 dark:text-slate-300' }
+    };
+
+    let state = {
+      items: loadItems(),
+      currentSem: null,
+      activeFilter: 'All',
+      semSearch: '',
+      globalSearch: '',
+      readingId: null,
+      deletingId: null
+    };
+
+    function loadItems() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) {
+            const s6Chem = parsed.find(i => i.id === 's6-3');
+            if (s6Chem && !s6Chem.builtInPage) {
+              s6Chem.builtInPage = './sem6_chemistry.html';
+              if (s6Chem.title === 'Sem-6 Chemistry Clean Notes (Part 1)') {
+                s6Chem.title = 'Sem-6 Chemistry — Physical & Organic Notes';
+                s6Chem.note = 'Built-in full offline notes (6 pages, Gujarati + English) from your 18-page notebook:\n\n• Unit 1: Thermodynamics & Kinetics (Entropy, Mixing, 2nd Order Graphs, Q-4 Numerical)\n• Unit 2: Ionic Equilibrium (pH Scale, Salt Hydrolysis Derivations)\n• Unit 3: Alcohols, Phenols, Aldehydes & Ketones (Lucas Test Table, Oxidation, Cannizzaro, Rosenmund, CdR₂)\n• Unit 4: Polynuclear Hydrocarbons & Resonance (Haworth Synthesis, α-attack, Carboxylate vs Phenoxide Diagram)';
+              }
+            }
+            const builtInIds = ['s2-4', 's2-qp1', 's2-qp2', 's3-3', 's3-4', 's3-1', 's3-2', 's4-2', 's4-3', 's4-1'];
+            builtInIds.forEach(bid => {
+              const def = DEFAULT_ITEMS.find(d => d.id === bid);
+              if (!def) return;
+              const existing = parsed.find(i => i.id === bid);
+              if (!existing) {
+                parsed.push({ ...def });
+              } else {
+                if (!existing.builtInPage) existing.builtInPage = def.builtInPage;
+                if (['s3-1', 's3-2', 's4-1'].includes(bid) && (!existing.note || existing.note.startsWith('Total Marks:'))) {
+                  existing.note = def.note;
+                }
+              }
+            });
+            const CLEANUP_KEY = 'daxesh_studyhub_cleanup_v4';
+            if (!localStorage.getItem(CLEANUP_KEY)) {
+              const placeholderIds = new Set(['s2-1', 's2-2', 's2-3', 's6-1', 's6-2']);
+              const cleaned = parsed.filter(i => !(placeholderIds.has(i.id) && !i.builtInPage && !i.url && !i.fileMeta));
+              localStorage.setItem(CLEANUP_KEY, '1');
+              localStorage.setItem(STORAGE_KEY, JSON.stringify(cleaned));
+              return cleaned;
+            }
+            return parsed;
+          }
+        }
+      } catch (e) {}
+      return DEFAULT_ITEMS.map(x => ({ ...x }));
+    }
+
+    function saveItems() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state.items));
+      } catch (e) {}
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => t.classList.add('hidden'), 2300);
+    }
+
+    function esc(s) {
+      return String(s || '').replace(/[&<>"']/g, c => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[c]));
+    }
+
+    // Theme
+    function initTheme() {
+      let isDark = false;
+      try {
+        const saved = localStorage.getItem(THEME_KEY);
+        if (saved === 'dark') {
+          document.documentElement.classList.add('dark');
+          document.getElementById('themeIcon').textContent = '☀️';
+          isDark = true;
+        }
+      } catch (e) {}
+      syncAndroidTheme(isDark);
+    }
+
+    document.getElementById('themeBtn').addEventListener('click', () => {
+      const isDark = document.documentElement.classList.toggle('dark');
+      document.getElementById('themeIcon').textContent = isDark ? '☀️' : '🌙';
+      try { localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light'); } catch (e) {}
+      syncAndroidTheme(isDark);
+    });
+
+    // Populate semester dropdown
+    function populateSemSelect() {
+      const sel = document.getElementById('fSem');
+      sel.innerHTML = SEMESTERS.map(s => `<option value="${s.id}">${s.name}</option>`).join('');
+    }
+
+    function renderHome() {
+      document.getElementById('homeView').classList.remove('hidden');
+      document.getElementById('semView').classList.add('hidden');
+      state.currentSem = null;
+
+      const total = state.items.length;
+      document.getElementById('statTotal').textContent = total;
+
+      const grid = document.getElementById('semesterGrid');
+      const visibleSems = SEMESTERS.filter(s => state.items.some(i => i.sem === s.id));
+      grid.innerHTML = visibleSems.map(s => {
+        const list = state.items.filter(i => i.sem === s.id);
+        const subjects = [...new Set(list.map(i => i.subject).filter(Boolean))].slice(0, 3);
+        return `
+          <button data-open-sem="${s.id}" class="card-hover text-left bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden flex flex-col">
+            <div class="h-2 bg-gradient-to-r ${s.grad}"></div>
+            <div class="p-4 sm:p-5 flex-1 flex flex-col">
+              <div class="flex items-start justify-between gap-2 mb-2">
+                <span class="text-[11px] font-bold tracking-wider uppercase px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">${s.code}</span>
+                <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">${list.length} ${list.length === 1 ? 'item' : 'items'}</span>
+              </div>
+              <h2 class="text-lg font-bold text-slate-900 dark:text-white leading-snug">${s.name}</h2>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 flex-1">${s.desc}</p>
+              ${subjects.length ? `<div class="flex flex-wrap gap-1.5 mt-3">${subjects.map(sub => `<span class="text-[10px] font-medium px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">${esc(sub)}</span>`).join('')}</div>` : ''}
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('[data-open-sem]').forEach(btn => {
+        btn.addEventListener('click', () => openSemester(btn.dataset.openSem));
+      });
+
+      renderGlobalSearch();
+    }
+
+    function renderGlobalSearch() {
+      const q = state.globalSearch.trim().toLowerCase();
+      const wrap = document.getElementById('globalResultsWrap');
+      if (!q) {
+        wrap.classList.add('hidden');
+        return;
+      }
+      wrap.classList.remove('hidden');
+      const matches = state.items.filter(i =>
+        (i.title + ' ' + i.subject + ' ' + i.type + ' ' + i.note).toLowerCase().includes(q)
+      );
+      document.getElementById('globalResultsTitle').textContent = `${matches.length} result${matches.length === 1 ? '' : 's'} for “${state.globalSearch.trim()}”`;
+      const list = document.getElementById('globalResultsList');
+      if (!matches.length) {
+        list.innerHTML = `<div class="col-span-full text-sm text-slate-500 dark:text-slate-400 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-4">No matching study items found.</div>`;
+        return;
+      }
+      list.innerHTML = matches.map(item => buildItemCard(item, true)).join('');
+      bindItemCardEvents(list);
+    }
+
+    function openSemester(semId) {
+      state.currentSem = semId;
+      state.activeFilter = 'All';
+      state.semSearch = '';
+      document.getElementById('semSearch').value = '';
+
+      const sem = SEMESTERS.find(s => s.id === semId);
+      if (!sem) return;
+
+      document.getElementById('homeView').classList.add('hidden');
+      document.getElementById('semView').classList.remove('hidden');
+
+      const banner = document.getElementById('semBanner');
+      banner.className = `rounded-2xl p-5 sm:p-6 text-white shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-gradient-to-br ${sem.grad}`;
+      document.getElementById('semBadge').textContent = sem.code;
+      document.getElementById('semTitle').textContent = sem.name;
+      document.getElementById('semDesc').textContent = sem.desc;
+
+      renderSemItems();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function buildItemCard(item, showSemBadge = false) {
+      const ts = TYPE_STYLES[item.type] || TYPE_STYLES['Quick Note'];
+      const sem = SEMESTERS.find(s => s.id === item.sem);
+      return `
+        <div class="card-hover bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 flex flex-col gap-2.5">
+          <div class="flex items-start justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-1.5 min-w-0">
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${ts.cls}">${ts.emoji} ${esc(item.type)}</span>
+              ${item.subject ? `<span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">${esc(item.subject)}</span>` : ''}
+              ${showSemBadge && sem ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-900 text-white dark:bg-white dark:text-slate-900">${sem.code}</span>` : ''}
+              ${item.builtInPage ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-teal-100 text-teal-800 dark:bg-teal-950 dark:text-teal-300">${item.type === 'Question Paper' ? '📋 Offline Paper' : '📖 Full Notes'}</span>` : ''}
+              ${item.fileMeta ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">📎 ${item.fileMeta.name.toLowerCase().endsWith('.pdf') ? 'PDF' : 'File'}</span>` : ''}
+            </div>
+          </div>
+          <button data-read-id="${item.id}" class="text-left group">
+            <h3 class="font-bold text-sm sm:text-[15px] leading-snug text-slate-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition">${esc(item.title)}</h3>
+            ${item.note ? `<p class="text-xs text-slate-500 dark:text-slate-400 mt-1 line-clamp-2">${esc(item.note)}</p>` : ''}
+          </button>
+          <div class="mt-auto pt-2.5 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <button data-read-id="${item.id}" class="text-xs font-semibold text-emerald-700 dark:text-emerald-400 hover:underline">${item.builtInPage ? (item.type === 'Question Paper' ? 'Open Paper →' : 'Open Notes →') : (item.fileMeta ? (item.fileMeta.name.toLowerCase().endsWith('.pdf') ? 'Open PDF' : 'Open File') : 'Open')}</button>
+              ${item.url ? `<a href="${esc(item.url)}" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline">Link ↗</a>` : ''}
+            </div>
+            <div class="flex items-center gap-2">
+              <button data-edit-id="${item.id}" class="text-[11px] font-medium text-slate-500 hover:text-slate-800 dark:hover:text-slate-200">Edit</button>
+              <button data-del-id="${item.id}" class="text-[11px] font-medium text-rose-500 hover:text-rose-700 dark:hover:text-rose-300">Delete</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function bindItemCardEvents(container) {
+      container.querySelectorAll('[data-read-id]').forEach(btn => {
+        btn.addEventListener('click', () => openReader(btn.dataset.readId));
+      });
+      container.querySelectorAll('[data-edit-id]').forEach(btn => {
+        btn.addEventListener('click', () => openEditModal(btn.dataset.editId));
+      });
+      container.querySelectorAll('[data-del-id]').forEach(btn => {
+        btn.addEventListener('click', () => openDeleteModal(btn.dataset.delId));
+      });
+    }
+
+    function renderSemItems() {
+      const semItems = state.items.filter(i => i.sem === state.currentSem);
+      document.getElementById('semItemCount').textContent = semItems.length;
+      document.getElementById('semItemLabel').textContent = semItems.length === 1 ? 'Item' : 'Items';
+
+      const filters = ['All', ...Object.keys(TYPE_STYLES).filter(t => semItems.some(i => i.type === t))];
+      const chipsWrap = document.getElementById('filterChips');
+      chipsWrap.innerHTML = filters.map(f => {
+        const active = state.activeFilter === f;
+        return `<button data-filter="${esc(f)}" class="px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition ${active ? 'bg-slate-900 text-white dark:bg-white dark:text-slate-900' : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-slate-300'}">${esc(f)}</button>`;
+      }).join('');
+      chipsWrap.querySelectorAll('[data-filter]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.activeFilter = btn.dataset.filter;
+          renderSemItems();
+        });
+      });
+
+      const q = state.semSearch.trim().toLowerCase();
+      let filtered = semItems;
+      if (state.activeFilter !== 'All') filtered = filtered.filter(i => i.type === state.activeFilter);
+
+      if (q) {
+        filtered = filtered.filter(i =>
+          (i.title + ' ' + i.subject + ' ' + i.type + ' ' + i.note).toLowerCase().includes(q)
+        );
+      }
+
+      const grid = document.getElementById('itemsGrid');
+      const empty = document.getElementById('emptyState');
+      if (!filtered.length) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+      } else {
+        empty.classList.add('hidden');
+        grid.innerHTML = filtered.map(item => buildItemCard(item, false)).join('');
+        bindItemCardEvents(grid);
+      }
+    }
+
+    // Add / Edit Modal
+    function updateModalFileUI(meta) {
+      const info = document.getElementById('fFileInfo');
+      const nameEl = document.getElementById('fFileName');
+      if (meta && meta.name) {
+        nameEl.textContent = meta.name + (meta.size ? ` (${formatBytes(meta.size)})` : '');
+        info.classList.remove('hidden');
+      } else {
+        nameEl.textContent = '';
+        info.classList.add('hidden');
+      }
+    }
+
+    document.getElementById('fFile').addEventListener('change', e => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      pendingFile = file;
+      removeExistingFile = false;
+      updateModalFileUI({ name: file.name, size: file.size });
+      if (!document.getElementById('fTitle').value.trim()) {
+        document.getElementById('fTitle').value = file.name.replace(/\.[^/.]+$/, '').replace(/[_-]+/g, ' ');
+      }
+    });
+
+    document.getElementById('fFileClear').addEventListener('click', () => {
+      pendingFile = null;
+      removeExistingFile = true;
+      document.getElementById('fFile').value = '';
+      updateModalFileUI(null);
+    });
+
+    function openAddModal() {
+      pendingFile = null;
+      removeExistingFile = false;
+      document.getElementById('fFile').value = '';
+      document.getElementById('modalTitle').textContent = 'Add Study Item';
+      document.getElementById('editItemId').value = '';
+      document.getElementById('fSem').value = state.currentSem || 'sem2';
+      document.getElementById('fType').value = 'PDF Notes';
+      document.getElementById('fTitle').value = '';
+      document.getElementById('fSubject').value = '';
+      document.getElementById('fUrl').value = '';
+      document.getElementById('fNote').value = '';
+      updateModalFileUI(null);
+      document.getElementById('itemModal').classList.remove('hidden');
+    }
+
+    function openEditModal(id) {
+      const item = state.items.find(i => i.id === id);
+      if (!item) return;
+      revokeActiveBlob();
+      pendingFile = null;
+      removeExistingFile = false;
+      document.getElementById('fFile').value = '';
+      document.getElementById('readModal').classList.add('hidden');
+      document.getElementById('modalTitle').textContent = 'Edit Study Item';
+      document.getElementById('editItemId').value = item.id;
+      document.getElementById('fSem').value = item.sem;
+      document.getElementById('fType').value = item.type;
+      document.getElementById('fTitle').value = item.title;
+      document.getElementById('fSubject').value = item.subject || '';
+      document.getElementById('fUrl').value = item.url || '';
+      document.getElementById('fNote').value = item.note || '';
+      updateModalFileUI(item.fileMeta || null);
+      document.getElementById('itemModal').classList.remove('hidden');
+    }
+
+    document.getElementById('itemForm').addEventListener('submit', async e => {
+      e.preventDefault();
+      const id = document.getElementById('editItemId').value;
+      const targetId = id || ('item_' + Date.now());
+      const payload = {
+        sem: document.getElementById('fSem').value,
+        type: document.getElementById('fType').value,
+        title: document.getElementById('fTitle').value.trim(),
+        subject: document.getElementById('fSubject').value.trim(),
+        url: document.getElementById('fUrl').value.trim(),
+        note: document.getElementById('fNote').value.trim()
+      };
+      if (!payload.title) return;
+
+      let fileMetaUpdate = undefined;
+      if (pendingFile) {
+        try {
+          const fileMime = pendingFile.type || (pendingFile.name.toLowerCase().endsWith('.pdf') ? 'application/pdf' : 'application/octet-stream');
+          const fileBuf = await pendingFile.arrayBuffer();
+          const storedBlob = new Blob([fileBuf], { type: fileMime });
+          await idbPutFile(targetId, storedBlob);
+          fileMetaUpdate = {
+            name: pendingFile.name,
+            size: pendingFile.size,
+            type: pendingFile.type || (pendingFile.name.toLowerCase().endsWith('.pdf') ? 'application/pdf' : 'application/octet-stream'),
+            attachedAt: new Date().toISOString()
+          };
+        } catch (err) {
+          showToast('Could not save file in this browser');
+          return;
+        }
+      } else if (removeExistingFile && id) {
+        await idbDeleteFile(targetId);
+        fileMetaUpdate = null;
+      }
+
+      if (id) {
+        const idx = state.items.findIndex(i => i.id === id);
+        if (idx !== -1) {
+          const updated = { ...state.items[idx], ...payload };
+          if (fileMetaUpdate === null) delete updated.fileMeta;
+          else if (fileMetaUpdate) updated.fileMeta = fileMetaUpdate;
+          state.items[idx] = updated;
+        }
+        showToast(pendingFile ? 'PDF attached & item updated' : 'Item updated');
+      } else {
+        const newItem = { id: targetId, ...payload, done: false };
+        if (fileMetaUpdate) newItem.fileMeta = fileMetaUpdate;
+        state.items.unshift(newItem);
+        showToast(pendingFile ? 'PDF attached & saved!' : 'Added to ' + (SEMESTERS.find(s => s.id === payload.sem)?.name || 'Study Hub'));
+      }
+      pendingFile = null;
+      removeExistingFile = false;
+      saveItems();
+      document.getElementById('itemModal').classList.add('hidden');
+      if (state.currentSem) renderSemItems();
+      else renderHome();
+    });
+
+    // Reader Modal
+    async function openReader(id) {
+      const item = state.items.find(i => i.id === id);
+      if (!item) return;
+      if (item.builtInPage) {
+        location.href = item.builtInPage;
+        return;
+      }
+      revokeActiveBlob();
+      state.readingId = id;
+      const sem = SEMESTERS.find(s => s.id === item.sem);
+      document.getElementById('rMeta').textContent = `${sem ? sem.code : ''} · ${item.type}${item.subject ? ' · ' + item.subject : ''}`;
+      document.getElementById('rTitle').textContent = item.title;
+      document.getElementById('rNote').textContent = item.note || 'No notes added yet. Tap Edit to paste formulas, summaries, or file details.';
+
+      const linkWrap = document.getElementById('rLinkWrap');
+      if (item.url) {
+        document.getElementById('rLink').href = item.url;
+        linkWrap.classList.remove('hidden');
+      } else {
+        linkWrap.classList.add('hidden');
+      }
+
+      const fileWrap = document.getElementById('rFileWrap');
+      const fileMissing = document.getElementById('rFileMissing');
+      const fileActions = document.getElementById('rFileActions');
+      const previewToggleBtn = document.getElementById('rPreviewToggleBtn');
+      const noFileHint = document.getElementById('rNoFileHint');
+
+      fileWrap.classList.add('hidden');
+      fileMissing.classList.add('hidden');
+      fileActions.classList.add('hidden');
+      previewToggleBtn.classList.add('hidden');
+      noFileHint.classList.add('hidden');
+
+      document.getElementById('readModal').classList.remove('hidden');
+
+      if (item.fileMeta) {
+        fileWrap.classList.remove('hidden');
+        document.getElementById('rFileName').textContent = item.fileMeta.name;
+        document.getElementById('rFileSize').textContent = formatBytes(item.fileMeta.size);
+        try {
+          const blob = await idbGetFile(item.id);
+          if (state.readingId !== id) return;
+          if (!blob) {
+            fileMissing.classList.remove('hidden');
+          } else {
+            activeBlob = blob;
+            activeBlobUrl = URL.createObjectURL(blob);
+            activeBlobMeta = item.fileMeta;
+            const dl = document.getElementById('rDownloadFileBtn');
+            dl.href = activeBlobUrl;
+            dl.download = item.fileMeta.name || 'document.pdf';
+            fileActions.classList.remove('hidden');
+
+            const mime = (blob.type || item.fileMeta.type || '').toLowerCase();
+            const nameLower = (item.fileMeta.name || '').toLowerCase();
+            const isPdf = mime.includes('pdf') || nameLower.endsWith('.pdf');
+            const isImg = mime.startsWith('image/') || /\.(png|jpe?g|webp|gif)$/i.test(nameLower);
+            if (isImg || (isPdf && !isAndroidApp)) {
+              previewToggleBtn.classList.remove('hidden');
+              previewToggleBtn.textContent = isPdf ? 'Preview PDF Here' : 'Preview Image';
+            }
+          }
+        } catch (err) {
+          fileMissing.classList.remove('hidden');
+        }
+      } else if (!item.url && ['PDF Notes', 'Cheat Sheet', 'Question Paper', 'Presentation', 'Lab STP'].includes(item.type)) {
+        noFileHint.classList.remove('hidden');
+      }
+    }
+
+    document.getElementById('rOpenFileBtn').addEventListener('click', async () => {
+      if (isAndroidApp && activeBlob && activeBlobMeta) {
+        try {
+          const b64 = await blobToBase64(activeBlob);
+          const mime = activeBlob.type || activeBlobMeta.type || 'application/octet-stream';
+          window.StudyHubAndroid.saveAndOpenBase64(b64, activeBlobMeta.name || 'document.pdf', mime);
+        } catch (err) {
+          showToast('Could not open file');
+        }
+        return;
+      }
+      if (!activeBlobUrl) return;
+      const win = window.open(activeBlobUrl, '_blank', 'noopener,noreferrer');
+      if (!win) {
+        document.getElementById('rDownloadFileBtn').click();
+      }
+    });
+
+    document.getElementById('rDownloadFileBtn').addEventListener('click', async e => {
+      if (isAndroidApp && activeBlob && activeBlobMeta) {
+        e.preventDefault();
+        try {
+          const b64 = await blobToBase64(activeBlob);
+          const mime = activeBlob.type || activeBlobMeta.type || 'application/octet-stream';
+          window.StudyHubAndroid.downloadBase64(b64, activeBlobMeta.name || 'document.pdf', mime);
+        } catch (err) {
+          showToast('Could not save file');
+        }
+      }
+    });
+
+    document.getElementById('rPreviewToggleBtn').addEventListener('click', () => {
+      if (!activeBlobUrl || !activeBlobMeta) return;
+      const wrap = document.getElementById('rPreviewWrap');
+      const frame = document.getElementById('rPreviewFrame');
+      const img = document.getElementById('rPreviewImg');
+      const hint = document.getElementById('rPreviewHint');
+      const btn = document.getElementById('rPreviewToggleBtn');
+      const mime = (activeBlobMeta.type || '').toLowerCase();
+      const nameLower = (activeBlobMeta.name || '').toLowerCase();
+      const isPdf = mime.includes('pdf') || nameLower.endsWith('.pdf');
+
+      if (!wrap.classList.contains('hidden')) {
+        wrap.classList.add('hidden');
+        frame.src = 'about:blank';
+        img.removeAttribute('src');
+        btn.textContent = isPdf ? 'Preview PDF Here' : 'Preview Image';
+        return;
+      }
+
+      wrap.classList.remove('hidden');
+      if (isPdf) {
+        img.classList.add('hidden');
+        frame.src = activeBlobUrl;
+        frame.classList.remove('hidden');
+        hint.classList.remove('hidden');
+        btn.textContent = 'Hide Preview';
+      } else {
+        frame.classList.add('hidden');
+        img.src = activeBlobUrl;
+        img.classList.remove('hidden');
+        hint.classList.add('hidden');
+        btn.textContent = 'Hide Preview';
+      }
+    });
+
+    document.getElementById('rQuickAttachBtn').addEventListener('click', () => {
+      if (state.readingId) {
+        openEditModal(state.readingId);
+        setTimeout(() => document.getElementById('fFile').click(), 80);
+      }
+    });
+
+    document.getElementById('rEditBtn').addEventListener('click', () => {
+      if (state.readingId) openEditModal(state.readingId);
+    });
+    document.getElementById('rDeleteBtn').addEventListener('click', () => {
+      if (state.readingId) openDeleteModal(state.readingId);
+    });
+
+    // Delete Modal
+    function openDeleteModal(id) {
+      const item = state.items.find(i => i.id === id);
+      if (!item) return;
+      state.deletingId = id;
+      document.getElementById('readModal').classList.add('hidden');
+      document.getElementById('deleteMsg').textContent = `“${item.title}” will be removed from your study hub.`;
+      document.getElementById('deleteModal').classList.remove('hidden');
+    }
+
+    document.getElementById('confirmDeleteBtn').addEventListener('click', () => {
+      if (!state.deletingId) return;
+      const delId = state.deletingId;
+      state.items = state.items.filter(i => i.id !== delId);
+      idbDeleteFile(delId);
+      state.deletingId = null;
+      saveItems();
+      document.getElementById('deleteModal').classList.add('hidden');
+      if (state.currentSem) renderSemItems();
+      else renderHome();
+      showToast('Item deleted');
+    });
+
+    // Backup / Restore
+    document.getElementById('backupBtn').addEventListener('click', () => {
+      document.getElementById('backupStatus').textContent = '';
+      document.getElementById('backupModal').classList.remove('hidden');
+    });
+    document.getElementById('exportJsonBtn').addEventListener('click', async () => {
+      const blob = new Blob([JSON.stringify(state.items, null, 2)], { type: 'application/json' });
+      if (isAndroidApp) {
+        try {
+          const b64 = await blobToBase64(blob);
+          window.StudyHubAndroid.downloadBase64(b64, 'BSc_Study_Hub_Backup.json', 'application/json');
+          document.getElementById('backupStatus').textContent = 'Choose where to save your backup.';
+        } catch (err) {
+          document.getElementById('backupStatus').textContent = 'Could not export backup.';
+        }
+        return;
+      }
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'BSc_Study_Hub_Backup.json';
+      a.click();
+      URL.revokeObjectURL(url);
+      document.getElementById('backupStatus').textContent = 'Backup downloaded!';
+    });
+    document.getElementById('importJsonInput').addEventListener('change', e => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const imported = JSON.parse(reader.result);
+          if (!Array.isArray(imported)) throw new Error('Invalid format');
+          state.items = imported;
+          saveItems();
+          if (state.currentSem) renderSemItems();
+          else renderHome();
+          document.getElementById('backupStatus').textContent = `Imported ${imported.length} items!`;
+          showToast('Backup restored');
+        } catch (err) {
+          document.getElementById('backupStatus').textContent = 'Could not read that JSON file.';
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = '';
+    });
+    document.getElementById('resetDataBtn').addEventListener('click', () => {
+      state.items = DEFAULT_ITEMS.map(x => ({ ...x }));
+      idbClearAllFiles();
+      saveItems();
+      if (state.currentSem) renderSemItems();
+      else renderHome();
+      document.getElementById('backupStatus').textContent = 'Reset to default study items.';
+      showToast('Defaults restored');
+    });
+
+    // Global wiring
+    document.getElementById('homeBtn').addEventListener('click', renderHome);
+    document.getElementById('backBtn').addEventListener('click', renderHome);
+    document.getElementById('openAddBtn').addEventListener('click', openAddModal);
+    document.getElementById('emptyAddBtn').addEventListener('click', openAddModal);
+    document.getElementById('closeItemModal').addEventListener('click', () => document.getElementById('itemModal').classList.add('hidden'));
+    document.getElementById('cancelItemModal').addEventListener('click', () => document.getElementById('itemModal').classList.add('hidden'));
+    document.getElementById('closeReadModal').addEventListener('click', () => { revokeActiveBlob(); document.getElementById('readModal').classList.add('hidden'); });
+    document.getElementById('cancelDeleteBtn').addEventListener('click', () => document.getElementById('deleteModal').classList.add('hidden'));
+    document.getElementById('closeBackupModal').addEventListener('click', () => document.getElementById('backupModal').classList.add('hidden'));
+
+    document.getElementById('globalSearch').addEventListener('input', e => {
+      state.globalSearch = e.target.value;
+      renderGlobalSearch();
+    });
+    document.getElementById('clearGlobalSearch').addEventListener('click', () => {
+      state.globalSearch = '';
+      document.getElementById('globalSearch').value = '';
+      renderGlobalSearch();
+    });
+    document.getElementById('semSearch').addEventListener('input', e => {
+      state.semSearch = e.target.value;
+      renderSemItems();
+    });
+
+    // Android hardware/gesture back button handler
+    window.__studyHubHandleBack = function() {
+      const deleteModal = document.getElementById('deleteModal');
+      if (!deleteModal.classList.contains('hidden')) {
+        deleteModal.classList.add('hidden');
+        return true;
+      }
+      const itemModal = document.getElementById('itemModal');
+      if (!itemModal.classList.contains('hidden')) {
+        itemModal.classList.add('hidden');
+        return true;
+      }
+      const readModal = document.getElementById('readModal');
+      if (!readModal.classList.contains('hidden')) {
+        revokeActiveBlob();
+        readModal.classList.add('hidden');
+        return true;
+      }
+      const updateModal = document.getElementById('updateModal');
+      if (!updateModal.classList.contains('hidden')) {
+        updateModal.classList.add('hidden');
+        return true;
+      }
+      const backupModal = document.getElementById('backupModal');
+      if (!backupModal.classList.contains('hidden')) {
+        backupModal.classList.add('hidden');
+        return true;
+      }
+      if (state.currentSem) {
+        renderHome();
+        return true;
+      }
+      if (state.globalSearch.trim()) {
+        state.globalSearch = '';
+        document.getElementById('globalSearch').value = '';
+        renderGlobalSearch();
+        return true;
+      }
+      return false;
+    };
+
+    // In-App GitHub Updater
+    const UPDATE_URL_KEY = 'daxesh_studyhub_update_url';
+    let appInfo = { versionCode: 1, versionName: '1.0.0', defaultUpdateUrl: '' };
+    let pendingUpdate = null;
+    let manualUpdateCheck = false;
+
+    function getConfiguredUpdateUrl() {
+      // Locked to the official built-in GitHub API manifest URL so it cannot be changed accidentally
+      try { localStorage.removeItem(UPDATE_URL_KEY); } catch (e) {}
+      return (appInfo.defaultUpdateUrl || '').trim();
+    }
+
+    function initUpdater() {
+      if (isAndroidApp && typeof window.StudyHubAndroid.getAppInfo === 'function') {
+        try {
+          appInfo = JSON.parse(window.StudyHubAndroid.getAppInfo());
+        } catch (e) {}
+      }
+      const badge = document.getElementById('appVersionBadge');
+      if (badge) badge.textContent = 'v' + (appInfo.versionName || '1.0.0');
+      const input = document.getElementById('updateUrlInput');
+      if (input) input.value = getConfiguredUpdateUrl();
+
+      if (!isAndroidApp) {
+        const st = document.getElementById('updateCheckStatus');
+        if (st) st.textContent = 'In-app updates run in the installed Android app.';
+        return;
+      }
+      // Silent automatic update check shortly after launch
+      const url = getConfiguredUpdateUrl();
+      if (url) {
+        setTimeout(() => {
+          manualUpdateCheck = false;
+          window.StudyHubAndroid.checkForUpdate(url);
+        }, 1800);
+      }
+    }
+
+    window.__studyHubOnUpdateCheck = function(res) {
+      const st = document.getElementById('updateCheckStatus');
+      if (!res) return;
+      if (res.status === 'available') {
+        pendingUpdate = res;
+        if (st) st.textContent = 'Update v' + res.versionName + ' available!';
+        document.getElementById('updTitle').textContent = 'Version ' + res.versionName + ' is ready';
+        document.getElementById('updNotes').textContent = res.notes || 'Bug fixes and improvements. Your saved notes and PDFs will stay safe.';
+        document.getElementById('updProgressWrap').classList.add('hidden');
+        document.getElementById('updError').classList.add('hidden');
+        const btn = document.getElementById('installUpdateBtn');
+        btn.disabled = false;
+        btn.textContent = 'Update Now';
+        document.getElementById('updateModal').classList.remove('hidden');
+      } else if (res.status === 'up_to_date') {
+        if (st) st.textContent = 'You are up to date (v' + res.currentVersion + ').';
+        if (manualUpdateCheck) showToast('Study Hub is up to date ✓');
+      } else if (res.status === 'unconfigured') {
+        if (st) st.textContent = 'Paste your GitHub version.json URL and tap Save URL.';
+        if (manualUpdateCheck) showToast('Set your update URL first');
+      } else {
+        if (st) st.textContent = 'Could not check: ' + (res.message || 'No internet');
+        if (manualUpdateCheck) showToast('Could not check for updates');
+      }
+      manualUpdateCheck = false;
+    };
+
+    window.__studyHubOnUpdateProgress = function(res) {
+      if (!res) return;
+      const wrap = document.getElementById('updProgressWrap');
+      const bar = document.getElementById('updProgressBar');
+      const pctEl = document.getElementById('updProgressPct');
+      const lbl = document.getElementById('updProgressLabel');
+      const errEl = document.getElementById('updError');
+      const btn = document.getElementById('installUpdateBtn');
+
+      if (res.status === 'downloading') {
+        wrap.classList.remove('hidden');
+        errEl.classList.add('hidden');
+        const p = Math.max(0, Math.min(100, Number(res.percent || 0)));
+        bar.style.width = p + '%';
+        pctEl.textContent = p + '%';
+        lbl.textContent = 'Downloading update...';
+        btn.disabled = true;
+        btn.textContent = 'Downloading...';
+      } else if (res.status === 'ready') {
+        wrap.classList.remove('hidden');
+        bar.style.width = '100%';
+        pctEl.textContent = '100%';
+        lbl.textContent = 'Opening Android installer...';
+        btn.disabled = false;
+        btn.textContent = 'Install Again';
+      } else if (res.status === 'error') {
+        errEl.textContent = res.message || 'Download failed.';
+        errEl.classList.remove('hidden');
+        btn.disabled = false;
+        btn.textContent = 'Retry Update';
+      }
+    };
+
+    document.getElementById('checkUpdateBtn').addEventListener('click', () => {
+      const url = getConfiguredUpdateUrl();
+      if (!isAndroidApp) {
+        document.getElementById('updateCheckStatus').textContent = 'Install the APK to use in-app updates.';
+        return;
+      }
+      document.getElementById('updateCheckStatus').textContent = 'Checking...';
+      manualUpdateCheck = true;
+      window.StudyHubAndroid.checkForUpdate(url);
+    });
+
+    document.getElementById('closeUpdateModal').addEventListener('click', () => document.getElementById('updateModal').classList.add('hidden'));
+    document.getElementById('laterUpdateBtn').addEventListener('click', () => document.getElementById('updateModal').classList.add('hidden'));
+    document.getElementById('installUpdateBtn').addEventListener('click', () => {
+      if (!isAndroidApp || !pendingUpdate) return;
+      document.getElementById('updError').classList.add('hidden');
+      window.StudyHubAndroid.downloadAndInstallUpdate(pendingUpdate.apkUrl, pendingUpdate.versionName);
+    });
+
+    // Init
+    initTheme();
+    populateSemSelect();
+    const startHash = (location.hash || '').replace(/^#/, '');
+    if (startHash && SEMESTERS.some(s => s.id === startHash)) {
+      openSemester(startHash);
+    } else {
+      renderHome();
+    }
+    initUpdater();
+  </script>
+
+  <script>
+    (function() {
+      const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+      const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+      const isAndroidApk = typeof window.StudyHubAndroid === 'object' && window.StudyHubAndroid !== null;
+
+      // Update version badge + hide APK-only GitHub manifest URL input on the web PWA
+      const badge = document.getElementById('appVersionBadge');
+      if (badge) badge.textContent = 'Web v1.0.6';
+      if (!isAndroidApk) {
+        const updSec = document.getElementById('updateSection');
+        if (updSec) {
+          updSec.innerHTML =
+            '<div class="flex items-center justify-between gap-2">' +
+              '<h4 class="font-bold text-sm text-slate-900 dark:text-white">Offline Web App (PWA)</h4>' +
+              '<span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-300">v1.0.6</span>' +
+            '</div>' +
+            '<p class="text-xs text-slate-600 dark:text-slate-400">All notes and question papers are cached automatically for offline use. Updates apply silently whenever you open Study Hub online.</p>' +
+            '<div class="flex flex-wrap gap-2">' +
+              '<button type="button" id="pwaRefreshBtn" class="px-3.5 py-2 rounded-lg text-xs font-semibold bg-blue-600 hover:bg-blue-700 text-white transition">Check for Updates</button>' +
+              '<button type="button" id="pwaBackupInstallBtn" class="hidden px-3.5 py-2 rounded-lg text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white transition">Install App</button>' +
+            '</div>' +
+            '<div id="pwaStatus" class="text-xs text-slate-500 dark:text-slate-400 min-h-[16px]"></div>';
+          document.getElementById('pwaRefreshBtn').addEventListener('click', async () => {
+            const st = document.getElementById('pwaStatus');
+            if ('serviceWorker' in navigator) {
+              try {
+                const reg = await navigator.serviceWorker.getRegistration();
+                if (reg) {
+                  st.textContent = 'Checking for latest version...';
+                  await reg.update();
+                  if (reg.waiting) {
+                    reg.waiting.postMessage({ type: 'SKIP_WAITING' });
+                    st.textContent = 'Updating to latest version...';
+                  } else {
+                    st.textContent = 'You are on the latest version (v1.0.6).';
+                  }
+                  return;
+                }
+              } catch (e) {}
+            }
+            location.reload();
+          });
+        }
+      }
+
+      // Register Service Worker for 100% offline caching + seamless updates
+      if ('serviceWorker' in navigator && !isAndroidApk) {
+        let refreshing = false;
+        navigator.serviceWorker.addEventListener('controllerchange', () => {
+          if (refreshing) return;
+          refreshing = true;
+          location.reload();
+        });
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(() => {});
+        });
+      }
+
+      // Floating "Install" button (Android Chrome / Desktop Edge/Chrome)
+      let deferredPrompt = null;
+      const topActions = document.querySelector('header .flex.items-center.gap-2.shrink-0');
+      let installBtn = null;
+      function ensureInstallBtn() {
+        if (installBtn || isStandalone || isAndroidApk || !topActions) return installBtn;
+        installBtn = document.createElement('button');
+        installBtn.type = 'button';
+        installBtn.textContent = 'Install';
+        installBtn.className = 'hidden px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-blue-600 hover:bg-blue-700 text-white shadow-sm transition whitespace-nowrap';
+        installBtn.addEventListener('click', triggerInstall);
+        topActions.insertBefore(installBtn, topActions.firstChild);
+        return installBtn;
+      }
+      async function triggerInstall() {
+        if (!deferredPrompt) return;
+        deferredPrompt.prompt();
+        try { await deferredPrompt.userChoice; } catch (e) {}
+        deferredPrompt = null;
+        if (installBtn) installBtn.classList.add('hidden');
+        const b = document.getElementById('pwaBackupInstallBtn');
+        if (b) b.classList.add('hidden');
+      }
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredPrompt = e;
+        const btn = ensureInstallBtn();
+        if (btn) btn.classList.remove('hidden');
+        const b = document.getElementById('pwaBackupInstallBtn');
+        if (b) { b.classList.remove('hidden'); b.onclick = triggerInstall; }
+      });
+      window.addEventListener('appinstalled', () => {
+        if (installBtn) installBtn.classList.add('hidden');
+        const b = document.getElementById('pwaBackupInstallBtn');
+        if (b) b.classList.add('hidden');
+        if (typeof showToast === 'function') showToast('Study Hub installed ✓');
+      });
+
+      // Subtle one-time iOS Safari "Add to Home Screen" hint
+      if (isIOS && !isStandalone && !isAndroidApk) {
+        try {
+          if (!localStorage.getItem('studyhub_ios_tip_seen')) {
+            const home = document.getElementById('homeView');
+            if (home) {
+              const tip = document.createElement('div');
+              tip.className = 'mb-4 px-3.5 py-2.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/70 text-xs text-emerald-900 dark:text-emerald-200 flex items-center justify-between gap-3';
+              tip.innerHTML = '<span><strong>iPhone tip:</strong> Tap <strong>Share</strong> → <strong>Add to Home Screen</strong> to install Study Hub offline.</span><button type="button" class="font-bold text-emerald-700 dark:text-emerald-300 shrink-0">✕</button>';
+              tip.querySelector('button').onclick = () => {
+                tip.remove();
+                try { localStorage.setItem('studyhub_ios_tip_seen', '1'); } catch (e) {}
+              };
+              home.insertBefore(tip, home.firstChild);
+            }
+          }
+        } catch (e) {}
+      }
+    })();
+  </script>
+
+</body>
+</html>

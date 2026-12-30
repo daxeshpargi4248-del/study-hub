@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sem 4 Analytical Chemistry — Clean Typed Notes</title>
+  <meta name="theme-color" content="#047857" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Study Hub" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/png" href="./icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+  <link rel="stylesheet" href="./tailwind.css">
+  <style>
+    @font-face {
+      font-family: 'Inter';
+      font-style: normal;
+      font-weight: 400 800;
+      font-display: swap;
+      src: url('./inter-latin.woff2') format('woff2');
+    }
+    * { box-sizing: border-box; font-family: 'Inter', 'Noto Sans Gujarati', system-ui, -apple-system, sans-serif; }
+    html { scroll-behavior: smooth; }
+    html.dark { background-color: #0b1120; }
+    body { margin: 0; transition: background-color 0.2s ease, color 0.2s ease; -webkit-tap-highlight-color: transparent; overscroll-behavior-y: none; }
+    .dark body { background-color: #0b1120; color: #e2e8f0; }
+    .hide-scrollbar::-webkit-scrollbar { display: none; }
+    .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .note-prose { font-size: var(--note-scale, 15px); line-height: 1.72; }
+    .unit-heading {
+      border-left: 5px solid #7c3aed;
+      background: linear-gradient(90deg, rgba(124, 58, 237, 0.12), transparent);
+      padding: 10px 14px; border-radius: 0 12px 12px 0; scroll-margin-top: 118px;
+    }
+    .dark .unit-heading { border-left-color: #a78bfa; background: linear-gradient(90deg, rgba(167, 139, 250, 0.16), transparent); }
+    .eq-box {
+      background: #f5f3ff; border: 1px solid #ddd6fe; border-radius: 10px;
+      padding: 10px 14px; margin: 10px 0; color: #4c1d95; font-weight: 700;
+      text-align: center; overflow-x: auto; font-size: 0.93em;
+    }
+    .dark .eq-box { background: rgba(76, 29, 149, 0.3); border-color: rgba(167, 139, 250, 0.38); color: #ddd6fe; }
+    .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 14px 16px; }
+    .dark .card { background: #0f172a; border-color: #1e293b; }
+    table.study-table { width: 100%; border-collapse: collapse; font-size: 0.88em; }
+    table.study-table th { background: #5b21b6; color: #fff; text-align: left; padding: 9px 10px; font-weight: 700; }
+    table.study-table td { padding: 8px 10px; border-bottom: 1px solid #e2e8f0; vertical-align: top; }
+    .dark table.study-table td { border-bottom-color: #334155; }
+    table.study-table tr:nth-child(even) td { background: #f8fafc; }
+    .dark table.study-table tr:nth-child(even) td { background: rgba(30, 41, 59, 0.5); }
+    table.study-table tr:last-child td { border-bottom: none; }
+    .unit-anchor { scroll-margin-top: 118px; }
+    svg text { font-family: 'Inter', 'Noto Sans Gujarati', system-ui, sans-serif; }
+    .dark svg .axis-line { stroke: #94a3b8; }
+    .dark svg .axis-text { fill: #cbd5e1; }
+    .dark svg .grid-line { stroke: #334155; }
+    .dark svg .chart-bg { fill: #0f172a; stroke: #334155; }
+    .dark svg .legend-bg { fill: #1e293b; stroke: #334155; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen antialiased">
+  <header class="sticky top-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-3xl mx-auto px-3 sm:px-5 h-14 flex items-center justify-between gap-2">
+      <button id="backHomeBtn" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-100 transition shrink-0">← Sem 4</button>
+      <div class="min-w-0 text-center">
+        <div class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white truncate">BS23MJ4CH2 · Analytical Chem</div>
+        <div class="text-[10px] text-slate-500 dark:text-slate-400 truncate">Clean Typed Notes · Gujarati + English</div>
+      </div>
+      <div class="flex items-center gap-1 shrink-0">
+        <button id="fontMinusBtn" class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-bold">A-</button>
+        <button id="fontPlusBtn" class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-bold">A+</button>
+        <button id="themeBtn" class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-sm flex items-center justify-center"><span id="themeIcon">🌙</span></button>
+      </div>
+    </div>
+    <div class="max-w-3xl mx-auto px-3 sm:px-5 pb-2 flex items-center gap-1.5 overflow-x-auto hide-scrollbar">
+      <a href="#toc" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 whitespace-nowrap">Contents</a>
+      <a href="#u1a" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-violet-100 dark:bg-violet-950/70 text-violet-800 dark:text-violet-300 whitespace-nowrap">U1A · Ksp</a>
+      <a href="#u1b" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-purple-100 dark:bg-purple-950/70 text-purple-800 dark:text-purple-300 whitespace-nowrap">U1B · Groups</a>
+      <a href="#u4" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-fuchsia-100 dark:bg-fuchsia-950/70 text-fuchsia-800 dark:text-fuchsia-300 whitespace-nowrap">U4 · Gravimetry</a>
+      <a href="#u3" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-indigo-100 dark:bg-indigo-950/70 text-indigo-800 dark:text-indigo-300 whitespace-nowrap">U3 · EDTA</a>
+      <a href="#u2a" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-blue-100 dark:bg-blue-950/70 text-blue-800 dark:text-blue-300 whitespace-nowrap">U2A · Acid–Base</a>
+      <a href="#u2b" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-100 dark:bg-emerald-950/70 text-emerald-800 dark:text-emerald-300 whitespace-nowrap">U2B · Redox</a>
+    </div>
+  </header>
+
+  <main class="max-w-3xl mx-auto px-4 sm:px-5 py-5 pb-16 space-y-5 note-prose">
+    <section class="rounded-2xl p-5 sm:p-6 text-white shadow-sm bg-gradient-to-br from-violet-700 via-purple-800 to-slate-900">
+      <div class="text-[10px] sm:text-[11px] font-bold uppercase tracking-widest text-violet-100/90 mb-2">B.Sc. Semester 4 · BS23MJ4CH2 · CNPF Dabhoi (SGGU)</div>
+      <h1 class="text-2xl sm:text-3xl font-extrabold leading-tight">Analytical Chemistry — Clean Typed Notes</h1>
+      <p class="text-xs sm:text-sm text-violet-50/90 mt-2 leading-relaxed">Complete Gujarati + English study edition digitized from your 27-page handwritten notebook (Units 1, 2, 3 &amp; 4 with formulas, reactions &amp; titration curve).</p>
+    </section>
+
+    <section id="toc" class="unit-anchor card">
+      <div class="text-xs font-extrabold uppercase tracking-wider text-violet-700 dark:text-violet-400 mb-2">Contents (Notebook Units)</div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-sm">
+        <a href="#u1a" class="hover:underline">1. Unit 1 (A): Qualitative &amp; Quantitative Basics</a>
+        <a href="#u1b" class="hover:underline">2. Unit 1 (B): Estimation of Functional Groups</a>
+        <a href="#u4" class="hover:underline">3. Unit 4: Precipitation &amp; Gravimetric Analysis</a>
+        <a href="#u3" class="hover:underline">4. Unit 3: Complexometric (EDTA) Titrations</a>
+        <a href="#u2a" class="hover:underline">5. Unit 2 (A): Acid–Base Titrations &amp; Curve</a>
+        <a href="#u2b" class="hover:underline">6. Unit 2 (B): Redox Titrations &amp; K<sub>2</sub>Cr<sub>2</sub>O<sub>7</sub></a>
+      </div>
+    </section>
+
+    <!-- Unit 1A -->
+    <section id="u1a" class="space-y-4">
+      <div class="unit-heading"><h2 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">Unit 1 (A): Basic Concepts of Qualitative &amp; Quantitative Analysis</h2></div>
+      <div class="card space-y-2.5">
+        <h3 class="font-bold text-violet-800 dark:text-violet-300">Q-1. દ્રાવ્યતા ગુણાકાર (K<sub>sp</sub>), દ્રાવ્યતા (x) અને અવક્ષેપણનો સંબંધ સમજાવો.</h3>
+        <p>કોઈ નિયત તાપમાને અલ્પ દ્રાવ્ય ક્ષારના સંતૃપ્ત દ્રાવણમાં રહેલા આયનોની સાંદ્રતાનો ગુણાકાર અચળ હોય છે, જેને દ્રાવ્યતા ગુણાકાર (K<sub>sp</sub>) કહે છે.</p>
+        <div class="eq-box">A<sub>m</sub>B<sub>n</sub>(s) ⇌ mA<sup>+n</sup>(aq) + nB<sup>−m</sup>(aq) &nbsp;|&nbsp; K<sub>sp</sub> = [A<sup>+n</sup>]<sup>m</sup> [B<sup>−m</sup>]<sup>n</sup></div>
+        <ul class="list-disc pl-5 text-sm space-y-1">
+          <li>AgCl(s) ⇌ Ag<sup>+</sup> + Cl<sup>−</sup> → K<sub>sp</sub> = [Ag<sup>+</sup>][Cl<sup>−</sup>]</li>
+          <li>PbCl<sub>2</sub>(s) ⇌ Pb<sup>+2</sup> + 2Cl<sup>−</sup> → K<sub>sp</sub> = [Pb<sup>+2</sup>][Cl<sup>−</sup>]<sup>2</sup></li>
+          <li>Ag<sub>2</sub>CrO<sub>4</sub>(s) ⇌ 2Ag<sup>+</sup> + CrO<sub>4</sub><sup>−2</sup> → K<sub>sp</sub> = [Ag<sup>+</sup>]<sup>2</sup>[CrO<sub>4</sub><sup>−2</sup>]</li>
+          <li>Fe(OH)<sub>3</sub>(s) ⇌ Fe<sup>+3</sup> + 3OH<sup>−</sup> → K<sub>sp</sub> = [Fe<sup>+3</sup>][OH<sup>−</sup>]<sup>3</sup></li>
+          <li>ThF<sub>4</sub>(s) ⇌ Th<sup>+4</sup> + 4F<sup>−</sup> → K<sub>sp</sub> = [Th<sup>+4</sup>][F<sup>−</sup>]<sup>4</sup></li>
+        </ul>
+        <p class="text-sm"><strong>અવક્ષેપણની શરતો (K<sub>ip</sub> = આયનિક ગુણાકાર, K<sub>sp</sub> = દ્રાવ્યતા ગુણાકાર):</strong></p>
+        <ul class="list-disc pl-5 text-sm space-y-1">
+          <li><strong>K<sub>ip</sub> = K<sub>sp</sub>:</strong> સંતૃપ્ત દ્રાવણ — અવક્ષેપણ થતું નથી.</li>
+          <li><strong>K<sub>ip</sub> &lt; K<sub>sp</sub>:</strong> અસંતૃપ્ત દ્રાવણ — અવક્ષેપણનો અવકાશ નથી.</li>
+          <li><strong>K<sub>ip</sub> &gt; K<sub>sp</sub>:</strong> અતિસંતૃપ્ત દ્રાવણ — અવક્ષેપ જોવા મળે છે.</li>
+        </ul>
+        <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700">
+          <table class="study-table">
+            <thead><tr><th>ક્ષાર પ્રકાર</th><th>ઉદાહરણ</th><th>K<sub>sp</sub> અને x નો સંબંધ</th><th>દ્રાવ્યતા (x) નું સૂત્ર</th></tr></thead>
+            <tbody>
+              <tr><td>AB (1:1)</td><td>AgCl, AgBr, NaCl</td><td>K<sub>sp</sub> = x · x = x<sup>2</sup></td><td>x = √K<sub>sp</sub></td></tr>
+              <tr><td>AB<sub>2</sub> (1:2 / 2:1)</td><td>Ag<sub>2</sub>CrO<sub>4</sub></td><td>K<sub>sp</sub> = (2x)<sup>2</sup> · x = 4x<sup>3</sup></td><td>x = <sup>3</sup>√(K<sub>sp</sub> / 4)</td></tr>
+              <tr><td>AB<sub>3</sub> (1:3 / 3:1)</td><td>Fe(OH)<sub>3</sub></td><td>K<sub>sp</sub> = x · (3x)<sup>3</sup> = 27x<sup>4</sup></td><td>x = <sup>4</sup>√(K<sub>sp</sub> / 27)</td></tr>
+              <tr><td>AB<sub>4</sub> (1:4 / 4:1)</td><td>ThF<sub>4</sub></td><td>K<sub>sp</sub> = x · (4x)<sup>4</sup> = 256x<sup>5</sup></td><td>x = <sup>5</sup>√(K<sub>sp</sub> / 256)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="card space-y-2">
+          <h3 class="font-bold text-violet-800 dark:text-violet-300">Q-2. સમાન આયન અસર (Common Ion Effect)</h3>
+          <p class="text-sm">નિર્બળ વિદ્યુતવિભાજ્ય (AB) ના દ્રાવણમાં પ્રબળ વિદ્યુતવિભાજ્ય (PB) ઉમેરવાથી સમાન આયન (B<sup>−</sup>) ની સાંદ્રતા વધે છે. પરિણામે લા-શૅટેલિયર સિદ્ધાંત મુજબ AB નું વિયોજન ઘટે છે.</p>
+          <div class="eq-box text-xs">AB ⇌ A<sup>+</sup> + B<sup>−</sup> (નિર્બળ)<br />PB ⇌ P<sup>+</sup> + B<sup>−</sup> (પ્રબળ)</div>
+          <p class="text-sm">આ અસરના કારણે ગુણાત્મક પૃથક્કરણમાં ચોક્કસ સમૂહના આયનોનું અવક્ષેપણ નિયંત્રિત કરી શકાય છે.</p>
+        </div>
+        <div class="card space-y-2">
+          <h3 class="font-bold text-violet-800 dark:text-violet-300">Q-3. સમૂહમાં સલ્ફાઇડ અવક્ષેપણ (H<sub>2</sub>S)</h3>
+          <p class="text-sm">H<sub>2</sub>S નું વિયોજન બે તબક્કામાં થાય છે (K<sub>1</sub> = 1×10<sup>−7</sup>, K<sub>2</sub> = 1×10<sup>−14</sup>):</p>
+          <div class="eq-box text-xs">K<sub>1</sub>·K<sub>2</sub> = [H<sup>+</sup>]<sup>2</sup>[S<sup>−2</sup>] / [H<sub>2</sub>S] = 1 × 10<sup>−21</sup><br />[S<sup>−2</sup>] = (1×10<sup>−21</sup> × [H<sub>2</sub>S]) / [H<sup>+</sup>]<sup>2</sup> ⇒ [S<sup>−2</sup>] ∝ 1 / [H<sup>+</sup>]<sup>2</sup></div>
+          <p class="text-sm">જો [H<sub>2</sub>S] = 0.1 M હોય, તો pH વધતાં (એસિડિકતા ઘટતાં) [S<sup>−2</sup>] વધે છે.</p>
+        </div>
+      </div>
+
+      <div class="card space-y-2">
+        <h3 class="font-bold text-violet-800 dark:text-violet-300">Q-4. OH<sup>−</sup> આયનનું અવક્ષેપણ (NH<sub>3</sub> નિર્બળ બેઇઝની pH ગણતરી)</h3>
+        <p class="text-sm">સંતુલન: NH<sub>3</sub> + H<sub>2</sub>O ⇌ NH<sub>4</sub><sup>+</sup> + OH<sup>−</sup>. જો C = 0.1 M અને K<sub>b</sub> = 1.8 × 10<sup>−5</sup> હોય:</p>
+        <div class="eq-box">K<sub>b</sub> = α<sup>2</sup>C / (1 − α) ≈ α<sup>2</sup>C &nbsp;⇒&nbsp; α = √(K<sub>b</sub> / C) = √(1.8×10<sup>−5</sup> / 0.1) = 0.0134</div>
+        <ul class="list-disc pl-5 text-sm space-y-1">
+          <li>[OH<sup>−</sup>] = [NH<sub>4</sub><sup>+</sup>] = α·C = 0.1 × 0.0134 = <strong>0.00134 mol L<sup>−1</sup></strong></li>
+          <li>pOH = −log[OH<sup>−</sup>] = −log(0.00134) = <strong>2.8728</strong></li>
+          <li>pH = 14 − pOH = 14 − 2.8728 = <strong>11.1272</strong> &nbsp;|&nbsp; [NH<sub>3</sub>] = 0.1(1 − 0.0134) = <strong>0.09866 mol L<sup>−1</sup></strong></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Unit 1B -->
+    <section id="u1b" class="space-y-4">
+      <div class="unit-heading"><h2 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">Unit 1 (B): Estimation &amp; Confirmation of Functional Groups</h2></div>
+      <div class="card space-y-2">
+        <h3 class="font-bold text-violet-800 dark:text-violet-300">Q-1. કાર્બોક્સિલિક એસિડ સમૂહ (−COOH) ની પરખ અને પરિમાપન</h3>
+        <ul class="list-disc pl-5 text-sm space-y-1">
+          <li><strong>FeCl<sub>3</sub> કસોટી:</strong> તટસ્થ FeCl<sub>3</sub> સાથે લાલ/બદામી રંગ અથવા અવક્ષેપ.</li>
+          <li><strong>Silver Salt પદ્ધતિ:</strong> 0.3–0.5 g (W<sub>1</sub>) એસિડને NH<sub>4</sub>OH અને AgNO<sub>3</sub> સાથે સિલ્વર ક્ષાર (RCOOAg) બનાવી ગરમ કરતાં Ag અવક્ષેપ (W<sub>2</sub>) મળે છે:</li>
+        </ul>
+        <div class="eq-box">RCOOH + NH<sub>4</sub>OH → RCOONH<sub>4</sub> + H<sub>2</sub>O → RCOOAg →<sup>(Δ)</sup> Ag↓ + CO<sub>2</sub>↑</div>
+        <div class="eq-box">અણુભાર = (W<sub>1</sub> × 108 / W<sub>2</sub>) − 107 (Mono-basic) &nbsp;|&nbsp; (W<sub>1</sub> × 216 / W<sub>2</sub>) − 214 (Di-basic)</div>
+      </div>
+
+      <div class="card space-y-2">
+        <h3 class="font-bold text-violet-800 dark:text-violet-300">Q-2. ફીનોલ (−OH) અને એનિલિન (−NH<sub>2</sub>) નું બ્રોમિનેશન પરિમાપન</h3>
+        <p class="text-sm">KBr + KBrO<sub>3</sub> + HCl મિશ્રણ વડે Br<sub>2</sub> ઉત્પન્ન કરી 2,4,6-ટ્રાયબ્રોમો ફીનોલ / એનિલિન સફેદ અવક્ષેપ બનાવાય છે. વધારાનો Br<sub>2</sub> KI સાથે I<sub>2</sub> મુક્ત કરે છે, જેનું 0.1 N Na<sub>2</sub>S<sub>2</sub>O<sub>3</sub> વડે સ્ટાર્ચ સૂચકથી અનુમાપન થાય છે.</p>
+        <div class="eq-box">KBrO<sub>3</sub> + 5KBr + 6HCl → 3Br<sub>2</sub> + 6KCl + 3H<sub>2</sub>O &nbsp;|&nbsp; 3I<sub>2</sub> + 6Na<sub>2</sub>S<sub>2</sub>O<sub>3</sub> → 3Na<sub>2</sub>S<sub>4</sub>O<sub>6</sub> + 6NaI</div>
+        <p class="text-sm"><strong>ગણતરી:</strong> 1 mL 0.1 N Na<sub>2</sub>S<sub>2</sub>O<sub>3</sub> = 0.00156 g ફીનોલ (M=94) = 0.00155 g એનિલિન (M=93)</p>
+        <div class="eq-box">% પ્રમાણ = [(V<sub>2</sub> − V<sub>1</sub>) × 10 × N × M × 100] / (W × 6000)</div>
+        <p class="text-xs text-slate-600 dark:text-slate-400">જ્યાં V<sub>2</sub> = તુલનાત્મક (blank) કદ, V<sub>1</sub> = પ્રયોગમાં વપરાયેલ Na<sub>2</sub>S<sub>2</sub>O<sub>3</sub> કદ (mL), N = નોર્માલિટી, M = અણુભાર, W = વજન (g).</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="card space-y-2">
+          <h3 class="font-bold text-violet-800 dark:text-violet-300">Q-3. કીટોન / એસિટોન (CH<sub>3</sub>COCH<sub>3</sub>)</h3>
+          <ul class="list-disc pl-5 text-sm space-y-1">
+            <li><strong>પરખ:</strong> 2,4-DNP સાથે પીળા/નારંગી અવક્ષેપ; CH<sub>3</sub>CO− સમૂહ માટે m-dinitrobenzene અથવા સોડિયમ નાઇટ્રોપ્રુસાઇડ સાથે લાલ/જાંબલી રંગ.</li>
+            <li><strong>પરિમાપન (Iodoform):</strong> I<sub>2</sub> + NaOH સાથે પ્રક્રિયા કરી HCl ઉમેર્યા બાદ વધારાના I<sub>2</sub> નું Na<sub>2</sub>S<sub>2</sub>O<sub>3</sub> વડે અનુમાપન.</li>
+          </ul>
+          <div class="eq-box text-xs">1 mL 0.1 N Na<sub>2</sub>S<sub>2</sub>O<sub>3</sub> = 0.00096 g એસિટોન (M=58)</div>
+        </div>
+        <div class="card space-y-2">
+          <h3 class="font-bold text-violet-800 dark:text-violet-300">Q-4. આલ્ડિહાઇડ સમૂહ (−CHO / HCHO)</h3>
+          <ul class="list-disc pl-5 text-sm space-y-1">
+            <li><strong>પરખ:</strong> શીફ પ્રક્રિયક (ગુલાબી રંગ), ટોલેન્સ પ્રક્રિયક (ચાંદીનો અરીસો), અને NaHSO<sub>3</sub> યોગશીલ નીપજ.</li>
+            <li><strong>પરિમાપન:</strong> I<sub>2</sub> + NaOH દ્વારા HCHO નું ઓક્સિડેશન: HCHO + 3NaOH + I<sub>2</sub> → HCOONa + 2NaI + 2H<sub>2</sub>O.</li>
+          </ul>
+          <div class="eq-box text-xs">1 mL 0.1 N Na<sub>2</sub>S<sub>2</sub>O<sub>3</sub> = 0.0015 g HCHO (M=30)</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Unit 4 -->
+    <section id="u4" class="space-y-4">
+      <div class="unit-heading"><h2 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">Unit 4: Precipitation, Gravimetric &amp; Volumetric Analysis</h2></div>
+      <div class="card space-y-2">
+        <h3 class="font-bold text-violet-800 dark:text-violet-300">Q-1 &amp; Q-3. અવક્ષેપણ, સહ-અવક્ષેપણ (Co-precipitation) અને પશ્ચ-અવક્ષેપણ (Post-precipitation)</h3>
+        <ul class="list-disc pl-5 text-sm space-y-1.5">
+          <li><strong>સારા અવક્ષેપની શરતો:</strong> ઓછી દ્રાવ્યતા, સરળતાથી ગાળી શકાય તેવા મોટા સ્ફટિકમય કણો, શુદ્ધ અને સ્થાયી બંધારણ. ગરમ મંદ દ્રાવણમાં ધીમેથી પ્રક્રિયક ઉમેરી પાચન (Digestion) કરવાથી સ્ફટિક મોટા બને છે.</li>
+          <li><strong>સહ-અવક્ષેપણ (Co-precipitation):</strong> મુખ્ય અવક્ષેપ બનતી વખતે દ્રાવ્ય અશુદ્ધિઓનું અધિશોષણ (adsorption) અથવા અંતર્ગ્રહણ (occlusion) થવું (દા.ત., BaSO<sub>4</sub> માં Fe<sup>3+</sup>).</li>
+          <li><strong>પશ્ચ-અવક્ષેપણ (Post-precipitation):</strong> મુખ્ય અવક્ષેપને લાંબો સમય દ્રાવણમાં રાખતાં બીજા પદાર્થના અવક્ષેપ તેની સપાટી પર જામવા (દા.ત., CaC<sub>2</sub>O<sub>4</sub> પર MgC<sub>2</sub>O<sub>4</sub>).</li>
+        </ul>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="card space-y-2">
+          <h3 class="font-bold text-violet-800 dark:text-violet-300">Q-4. સાપેક્ષ અતિસંતૃપ્તતા (RSS)</h3>
+          <p class="text-sm">Von Weimarn સમીકરણ અનુસાર સ્ફટિક કદ RSS ના વ્યસ્ત પ્રમાણમાં હોય છે:</p>
+          <div class="eq-box">RSS = (Q − S) / S</div>
+          <p class="text-sm">Q = તત્કાલીન સાંદ્રતા, S = દ્રાવ્યતા. BaSO<sub>4</sub> માટે S ≈ 1×10<sup>−5</sup> M; RSS ઓછો હોય તો મોટા સ્ફટિકમય અવક્ષેપ મળે છે.</p>
+        </div>
+        <div class="card space-y-2">
+          <h3 class="font-bold text-violet-800 dark:text-violet-300">Q-2 &amp; Q-5. કાર્બનિક પ્રક્રિયક: DMG વડે Ni<sup>+2</sup> નું પરિમાપન</h3>
+          <p class="text-sm">ડાયમિથાઇલ ગ્લાયોક્ઝિમ (DMG) Ni<sup>+2</sup> સાથે pH 5–10 માં લાલ રંગના Ni(DMG)<sub>2</sub> અવક્ષેપ આપે છે.</p>
+          <div class="eq-box text-xs">Ni<sup>+2</sup> + 2 DMG → Ni(DMG)<sub>2</sub>↓ (લાલ અવક્ષેપ)</div>
+          <p class="text-sm">110–120 °C એ સૂકવવામાં આવે છે. Fe<sup>+3</sup>/Al<sup>+3</sup> અશુદ્ધિ રોકવા ટાર્ટરિક/સાઇટ્રિક એસિડ માસ્કિંગ એજન્ટ તરીકે વપરાય છે.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Unit 3 -->
+    <section id="u3" class="space-y-4">
+      <div class="unit-heading"><h2 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">Unit 3: Complexometric (EDTA) Titrations</h2></div>
+      <div class="card space-y-2">
+        <h3 class="font-bold text-violet-800 dark:text-violet-300">Q-1 &amp; Q-2. EDTA અનુમાપનના પ્રકારો અને પસંદગીશીલતા (Selectivity)</h3>
+        <div class="eq-box">સામાન્ય પ્રક્રિયા: M<sup>n+</sup> + H<sub>2</sub>Y<sup>−2</sup> ⇌ MY<sup>(n−4)+</sup> + 2H<sup>+</sup></div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm">
+          <div>• <strong>Direct Titration:</strong> Zn<sup>+2</sup>, Mg<sup>+2</sup>, Ca<sup>+2</sup> માટે સીધું અનુમાપન.</div>
+          <div>• <strong>Replacement Titration:</strong> Ca<sup>+2</sup> માટે MgY<sup>−2</sup> સંકીર્ણ વપરાય છે.</div>
+          <div>• <strong>Back Titration:</strong> ધીમી પ્રક્રિયા (Al, Cr) માટે વધારાના EDTA નું ZnSO<sub>4</sub> સાથે અનુમાપન.</div>
+          <div>• <strong>Masking / Demasking:</strong> KCN વડે Cu/Zn/Ni ને માસ્ક કરી HCHO/CH<sub>3</sub>CHO થી Zn ડીમાસ્ક થાય છે.</div>
+        </div>
+        <p class="text-sm"><strong>સૂચકો (Metallochromic Indicators):</strong> EBT (Eriochrome Black T — pH 10), Murexide (Ca<sup>+2</sup>, pH 12), PAN, Calcon.</p>
+      </div>
+      <div class="card space-y-2">
+        <h3 class="font-bold text-violet-800 dark:text-violet-300">Q-5. પાણીની કુલ કઠિનતા — Ca<sup>+2</sup> અને Mg<sup>+2</sup> નું EDTA વડે પરિમાપન</h3>
+        <ul class="list-disc pl-5 text-sm space-y-1">
+          <li><strong>Step 1 (કુલ Ca<sup>+2</sup> + Mg<sup>+2</sup>):</strong> બફર pH 10 + EBT સૂચક વડે 0.01 M EDTA નું કદ = <strong>x mL</strong> (લાલ → વાદળી-ભૂરો).</li>
+          <li><strong>Step 2 (ફક્ત Ca<sup>+2</sup>):</strong> pH 12 (Mg(OH)<sub>2</sub> અવક્ષેપ) + Calcon સૂચક વડે 0.01 M EDTA નું કદ = <strong>y mL</strong>.</li>
+        </ul>
+        <div class="eq-box text-xs sm:text-sm">Ca<sup>+2</sup> પ્રમાણ = 0.4008 × y mg &nbsp;|&nbsp; Mg<sup>+2</sup> પ્રમાણ = 0.243 × (x − y) mg<br />કુલ કઠિનતા (ppm) = (EDTA કદ × M × 100.09 × 1000) / નમૂનાનું કદ (mL)</div>
+      </div>
+    </section>
+
+    <!-- Unit 2A -->
+    <section id="u2a" class="space-y-4">
+      <div class="unit-heading"><h2 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">Unit 2 (A): Acid–Base Titrations &amp; pH Curve</h2></div>
+      <div class="card space-y-3">
+        <h3 class="font-bold text-violet-800 dark:text-violet-300">Q-1. પ્રબળ એસિડ (100 mL 0.1 N HCl) વિરુદ્ધ પ્રબળ બેઇઝ (0.1 N NaOH) અનુમાપન</h3>
+        <div class="eq-box">HCl + NaOH ⇌ NaCl + H<sub>2</sub>O</div>
+        <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700">
+          <table class="study-table">
+            <thead><tr><th>ઉમેરેલ 0.1 N NaOH</th><th>[H<sup>+</sup>] અથવા [OH<sup>−</sup>] ગણતરી</th><th>pH</th><th>નોંધ / અવસ્થા</th></tr></thead>
+            <tbody>
+              <tr><td>0.0 mL</td><td>[H<sup>+</sup>] = 0.1 = 1×10<sup>−1</sup> M</td><td><strong>1.00</strong></td><td>શરૂઆતમાં માત્ર HCl</td></tr>
+              <tr><td>50.0 mL</td><td>[H<sup>+</sup>] = (50×0.1)/150 = 3.33×10<sup>−2</sup> M</td><td><strong>1.48</strong></td><td>50% તટસ્થીકરણ</td></tr>
+              <tr><td>90.0 mL</td><td>[H<sup>+</sup>] = (10×0.1)/190 = 5.26×10<sup>−3</sup> M</td><td><strong>2.28</strong></td><td>90% તટસ્થીકરણ</td></tr>
+              <tr><td>99.9 mL</td><td>[H<sup>+</sup>] = (0.1×0.1)/199.9 = 5×10<sup>−5</sup> M</td><td><strong>4.30</strong></td><td>સમતુલ્ય બિંદુની નજીક</td></tr>
+              <tr><td><strong>100.0 mL</strong></td><td>[H<sup>+</sup>] = [OH<sup>−</sup>] = √K<sub>w</sub> = 1×10<sup>−7</sup> M</td><td><strong>7.00</strong></td><td><strong>સમતુલ્ય બિંદુ (Equivalence)</strong></td></tr>
+              <tr><td>100.1 mL</td><td>[OH<sup>−</sup>] = (0.1×0.1)/200.1 = 5×10<sup>−5</sup> M</td><td><strong>9.70</strong></td><td>pOH = 4.30; NaOH અધિક</td></tr>
+              <tr><td>101.0 mL</td><td>[OH<sup>−</sup>] = (1.0×0.1)/201 = 5×10<sup>−4</sup> M</td><td><strong>10.70</strong></td><td>pOH = 3.30; પ્રબળ બેઇઝ</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h4 class="font-bold text-sm text-amber-700 dark:text-amber-400">સાંદ્રતાની અસર (ΔpH તુલના)</h4>
+        <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700">
+          <table class="study-table">
+            <thead><tr><th>ઉમેરેલ NaOH કદ</th><th>1.0 N</th><th>0.1 N</th><th>0.01 N</th></tr></thead>
+            <tbody>
+              <tr><td>0.0 mL</td><td>0.0</td><td>1.0</td><td>2.0</td></tr>
+              <tr><td>99.9 mL</td><td>0.3</td><td>4.3</td><td>5.3</td></tr>
+              <tr><td>100.0 mL (સમતુલ્ય)</td><td>7.0</td><td>7.0</td><td>7.0</td></tr>
+              <tr><td>101.1 mL</td><td>10.7</td><td>9.7</td><td>8.7</td></tr>
+              <tr><td class="font-bold">કુલ બ્રેક (ΔpH)</td><td><strong>7.4 એકમ</strong></td><td><strong>5.4 એકમ</strong></td><td><strong>3.4 એકમ</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Inline SVG Titration Curve -->
+        <div class="pt-1">
+          <svg viewBox="0 0 490 250" class="w-full max-w-xl mx-auto block" role="img" aria-label="Strong Acid vs Strong Base Titration Curves">
+            <rect x="0" y="0" width="490" height="250" rx="10" fill="#ffffff" stroke="#e2e8f0" class="chart-bg" />
+            <text x="205" y="19" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a" class="axis-text">Strong Acid (100 mL HCl) vs Strong Base (NaOH) Titration Curves</text>
+            <!-- Phenolphthalein band pH 8.2-10.0 -->
+            <rect x="52" y="81" width="280" height="24" fill="#fef3c7" opacity="0.65" />
+            <!-- Axes -->
+            <line x1="52" y1="28" x2="52" y2="212" stroke="#334155" stroke-width="1.4" class="axis-line" />
+            <line x1="52" y1="212" x2="332" y2="212" stroke="#334155" stroke-width="1.4" class="axis-line" />
+            <!-- Y ticks (0 to 14 -> 212 to 28, scale 13.14 px per pH) -->
+            <text x="45" y="215" text-anchor="end" font-size="9" fill="#475569" class="axis-text">0</text>
+            <text x="45" y="189" text-anchor="end" font-size="9" fill="#475569" class="axis-text">2</text>
+            <text x="45" y="162" text-anchor="end" font-size="9" fill="#475569" class="axis-text">4</text>
+            <text x="45" y="136" text-anchor="end" font-size="9" fill="#475569" class="axis-text">6</text>
+            <text x="45" y="110" text-anchor="end" font-size="9" fill="#475569" class="axis-text">8</text>
+            <text x="45" y="84" text-anchor="end" font-size="9" fill="#475569" class="axis-text">10</text>
+            <text x="45" y="57" text-anchor="end" font-size="9" fill="#475569" class="axis-text">12</text>
+            <text x="45" y="31" text-anchor="end" font-size="9" fill="#475569" class="axis-text">14</text>
+            <text x="16" y="122" text-anchor="middle" font-size="9.5" font-weight="600" fill="#334155" transform="rotate(-90 16 122)" class="axis-text">pH of Solution</text>
+            <!-- X ticks (0 to 140 -> 52 to 332, scale 2 px per mL) -->
+            <text x="52" y="226" text-anchor="middle" font-size="9" fill="#475569" class="axis-text">0</text>
+            <text x="92" y="226" text-anchor="middle" font-size="9" fill="#475569" class="axis-text">20</text>
+            <text x="132" y="226" text-anchor="middle" font-size="9" fill="#475569" class="axis-text">40</text>
+            <text x="172" y="226" text-anchor="middle" font-size="9" fill="#475569" class="axis-text">60</text>
+            <text x="212" y="226" text-anchor="middle" font-size="9" fill="#475569" class="axis-text">80</text>
+            <text x="252" y="226" text-anchor="middle" font-size="9" fill="#475569" class="axis-text">100</text>
+            <text x="292" y="226" text-anchor="middle" font-size="9" fill="#475569" class="axis-text">120</text>
+            <text x="332" y="226" text-anchor="middle" font-size="9" fill="#475569" class="axis-text">140</text>
+            <text x="192" y="242" text-anchor="middle" font-size="9.5" font-weight="600" fill="#334155" class="axis-text">Volume of NaOH added (mL)</text>
+            <!-- Equivalence dashed line -->
+            <line x1="252" y1="28" x2="252" y2="212" stroke="#64748b" stroke-width="1" stroke-dasharray="3,3" />
+            <!-- 1.0 N (blue) -->
+            <path d="M 52 212 L 220 202 Q 248 197 251 170 L 253 72 Q 256 45 280 42 L 332 39" fill="none" stroke="#1e40af" stroke-width="2.1" />
+            <!-- 0.1 N (orange) -->
+            <path d="M 52 199 L 220 189 Q 248 182 251 155 L 253 86 Q 256 59 280 56 L 332 52" fill="none" stroke="#d97706" stroke-width="2.1" />
+            <!-- 0.01 N (teal dashed) -->
+            <path d="M 52 186 L 220 176 Q 248 168 251 142 L 253 98 Q 256 72 280 69 L 332 65" fill="none" stroke="#0f766e" stroke-width="2" stroke-dasharray="5,3" />
+            <!-- Equivalence dot -->
+            <circle cx="252" cy="120" r="4" fill="#dc2626" />
+            <text x="242" y="114" text-anchor="end" font-size="8.6" font-weight="700" fill="#0f172a" class="axis-text">Equivalence Point</text>
+            <text x="242" y="125" text-anchor="end" font-size="8.6" font-weight="700" fill="#0f172a" class="axis-text">(100 mL, pH 7.0)</text>
+            <!-- Legend -->
+            <rect x="342" y="84" width="140" height="72" rx="6" fill="#f8fafc" stroke="#e2e8f0" class="legend-bg" />
+            <line x1="350" y1="98" x2="368" y2="98" stroke="#1e40af" stroke-width="2.2" />
+            <text x="373" y="101" font-size="8.6" fill="#334155" class="axis-text">1.0 N (ΔpH ≈ 7.4)</text>
+            <line x1="350" y1="114" x2="368" y2="114" stroke="#d97706" stroke-width="2.2" />
+            <text x="373" y="117" font-size="8.6" fill="#334155" class="axis-text">0.1 N (ΔpH ≈ 5.4)</text>
+            <line x1="350" y1="130" x2="368" y2="130" stroke="#0f766e" stroke-width="2" stroke-dasharray="4,2" />
+            <text x="373" y="133" font-size="8.6" fill="#334155" class="axis-text">0.01 N (ΔpH ≈ 3.4)</text>
+            <rect x="350" y="141" width="18" height="9" fill="#fef3c7" stroke="#f59e0b" stroke-width="0.6" />
+            <text x="373" y="149" font-size="8" fill="#334155" class="axis-text">Phenolphthalein (8.2–10)</text>
+          </svg>
+          <p class="text-[11px] text-center text-slate-500 dark:text-slate-400 mt-1.5">Figure 1: Titration curves for 100 mL HCl vs NaOH at 1.0 N, 0.1 N, and 0.01 N showing the sharp jump at 100 mL and the phenolphthalein transition range (pH 8.2–10.0).</p>
+        </div>
+
+        <h3 class="font-bold text-violet-800 dark:text-violet-300 pt-2">Q-2. એસિડ–બેઇઝ સૂચક અને ઓસ્ટવાલ્ડનો સિદ્ધાંત (Ostwald’s Theory)</h3>
+        <p class="text-sm">સૂચકો નિર્બળ કાર્બનિક એસિડ (HIn) અથવા બેઇઝ હોય છે, જેમના અવિયોજિત અને આયનિક સ્વરૂપના રંગ અલગ હોય છે:</p>
+        <div class="eq-box">HIn ⇌ H<sup>+</sup> + In<sup>−</sup> &nbsp;|&nbsp; K<sub>In</sub> = [H<sup>+</sup>][In<sup>−</sup>] / [HIn]</div>
+        <p class="text-sm">એસિડિક માધ્યમમાં [H<sup>+</sup>] વધુ હોવાથી HIn (દા.ત., ફિનોલ્ફથેલિન રંગવિહીન) મુખ્ય હોય છે; બેઝિક માધ્યમમાં In<sup>−</sup> (ગુલાબી રંગ) મુખ્ય બને છે.</p>
+      </div>
+    </section>
+
+    <!-- Unit 2B -->
+    <section id="u2b" class="space-y-4">
+      <div class="unit-heading"><h2 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">Unit 2 (B): Redox Titrations &amp; Potassium Dichromate (K<sub>2</sub>Cr<sub>2</sub>O<sub>7</sub>)</h2></div>
+      <div class="card space-y-2">
+        <h3 class="font-bold text-violet-800 dark:text-violet-300">Q-3. રેડોક્ષ અનુમાપન અને વિદ્યુતકોષ પોટેન્શિયલ (E<sub>cell</sub>)</h3>
+        <p class="text-sm">ઓક્સિડેશન–રિડક્શન પ્રક્રિયામાં ઇલેક્ટ્રોનની આપ-લે થાય છે. ઉદાહરણ તરીકે Ce<sup>4+</sup> વડે Fe<sup>2+</sup> નું અનુમાપન:</p>
+        <div class="eq-box">Fe<sup>+2</sup> + Ce<sup>+4</sup> ⇌ Fe<sup>+3</sup> + Ce<sup>+3</sup> &nbsp;|&nbsp; E<sub>cell</sub> = E<sub>right</sub> − E<sub>left</sub></div>
+        <p class="text-sm">સમતુલ્ય બિંદુએ: Pt | Ce<sup>+4</sup>, Ce<sup>+3</sup> || Fe<sup>+3</sup>, Fe<sup>+2</sup> | Pt કોષમાં બંને અર્ધકોષના પોટેન્શિયલ સમાન (E<sub>Ce</sub> = E<sub>Fe</sub>) થાય છે.</p>
+      </div>
+      <div class="card space-y-2">
+        <h3 class="font-bold text-violet-800 dark:text-violet-300">Q-4. પોટેશિયમ ડાયક્રોમેટ (K<sub>2</sub>Cr<sub>2</sub>O<sub>7</sub>): બનાવટ, ગુણધર્મો અને ઉપયોગો</h3>
+        <p class="text-sm font-semibold">બનાવટ (ક્રોમાઇટ અયસ્ક FeCr<sub>2</sub>O<sub>4</sub> માંથી):</p>
+        <ol class="list-decimal pl-5 text-sm space-y-1">
+          <li>4FeCr<sub>2</sub>O<sub>4</sub> + 8Na<sub>2</sub>CO<sub>3</sub> + 7O<sub>2</sub>(g) → 8Na<sub>2</sub>CrO<sub>4</sub> + 2Fe<sub>2</sub>O<sub>3</sub> + 8CO<sub>2</sub>(g)</li>
+          <li>2Na<sub>2</sub>CrO<sub>4</sub> + 2H<sup>+</sup> → Na<sub>2</sub>Cr<sub>2</sub>O<sub>7</sub> + 2Na<sup>+</sup> + H<sub>2</sub>O</li>
+          <li>Na<sub>2</sub>Cr<sub>2</sub>O<sub>7</sub> + 2KCl → K<sub>2</sub>Cr<sub>2</sub>O<sub>7</sub> + 2NaCl</li>
+        </ol>
+        <div class="eq-box text-xs sm:text-sm">2CrO<sub>4</sub><sup>−2</sup> (પીળો) + 2H<sup>+</sup> ⇌ Cr<sub>2</sub>O<sub>7</sub><sup>−2</sup> (નારંગી) + H<sub>2</sub>O<br />Cr<sub>2</sub>O<sub>7</sub><sup>−2</sup> + 2OH<sup>−</sup> ⇌ 2CrO<sub>4</sub><sup>−2</sup> + H<sub>2</sub>O</div>
+        <ul class="list-disc pl-5 text-sm space-y-1">
+          <li><strong>ગુણધર્મો:</strong> નારંગી રંગનો સ્ફટિકમય પદાર્થ, ઠંડા પાણીમાં અલ્પ દ્રાવ્ય, અને એસિડિક માધ્યમમાં પ્રબળ ઓક્સિડેશનકર્તા.</li>
+          <li><strong>ઉપયોગો:</strong> પ્રાથમિક પ્રમાણિત (Primary Standard) તરીકે રેડોક્ષ અનુમાપનમાં (Fe<sup>2+</sup> નું પરિમાપન) તથા COD (Chemical Oxygen Demand) માપવામાં વપરાય છે.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const THEME_KEY = 'daxesh_bsc_study_theme';
+    const FONT_KEY = 'daxesh_studyhub_note_font';
+    const isAndroidApp = typeof window.StudyHubAndroid === 'object' && window.StudyHubAndroid !== null;
+    function syncAndroidTheme(isDark) {
+      if (isAndroidApp && typeof window.StudyHubAndroid.setTheme === 'function') {
+        try { window.StudyHubAndroid.setTheme(!!isDark); } catch (e) {}
+      }
+    }
+    function initTheme() {
+      let isDark = false;
+      try {
+        if (localStorage.getItem(THEME_KEY) === 'dark') {
+          document.documentElement.classList.add('dark');
+          document.getElementById('themeIcon').textContent = '☀️';
+          isDark = true;
+        }
+      } catch (e) {}
+      syncAndroidTheme(isDark);
+    }
+    document.getElementById('themeBtn').addEventListener('click', () => {
+      const isDark = document.documentElement.classList.toggle('dark');
+      document.getElementById('themeIcon').textContent = isDark ? '☀️' : '🌙';
+      try { localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light'); } catch (e) {}
+      syncAndroidTheme(isDark);
+    });
+    let fontSize = 15;
+    try { const s = parseInt(localStorage.getItem(FONT_KEY) || '15', 10); if (s >= 12 && s <= 22) fontSize = s; } catch (e) {}
+    function applyFontSize() {
+      document.documentElement.style.setProperty('--note-scale', fontSize + 'px');
+      try { localStorage.setItem(FONT_KEY, String(fontSize)); } catch (e) {}
+    }
+    document.getElementById('fontMinusBtn').addEventListener('click', () => { fontSize = Math.max(12, fontSize - 1); applyFontSize(); });
+    document.getElementById('fontPlusBtn').addEventListener('click', () => { fontSize = Math.min(22, fontSize + 1); applyFontSize(); });
+    function goBack() { location.href = './index.html#sem4'; }
+    document.getElementById('backHomeBtn').addEventListener('click', goBack);
+    window.__studyHubHandleBack = function() { goBack(); return true; };
+    initTheme();
+    applyFontSize();
+  </script>
+</body>
+</html>

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BS23MJ3CH2 — Physical Chemistry (Dec 2025)</title>
+  <meta name="theme-color" content="#047857" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Study Hub" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/png" href="./icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+  <link rel="stylesheet" href="./tailwind.css">
+  <style>
+    @font-face { font-family: 'Inter'; font-style: normal; font-weight: 400 800; font-display: swap; src: url('./inter-latin.woff2') format('woff2'); }
+    * { box-sizing: border-box; font-family: 'Inter', 'Noto Sans Gujarati', system-ui, -apple-system, sans-serif; }
+    html { scroll-behavior: smooth; }
+    html.dark { background-color: #0b1120; }
+    body { margin: 0; transition: background-color 0.2s ease, color 0.2s ease; -webkit-tap-highlight-color: transparent; overscroll-behavior-y: none; }
+    .dark body { background-color: #0b1120; color: #e2e8f0; }
+    .note-prose { font-size: var(--note-scale, 15px); line-height: 1.72; }
+    .q-block { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; overflow: hidden; }
+    .dark .q-block { background: #0f172a; border-color: #1e293b; }
+    .q-head { background: #4338ca; color: #fff; padding: 10px 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .marks { font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 999px; background: #e0e7ff; color: #312e81; white-space: nowrap; align-self: flex-start; }
+    .dark .marks { background: rgba(99,102,241,0.22); color: #a5b4fc; }
+    .q-row { padding: 10px 14px; display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+    .or-sep { text-align: center; font-size: 11px; font-weight: 800; color: #b45309; background: #fffbeb; border-top: 1px dashed #fde68a; border-bottom: 1px dashed #fde68a; padding: 3px 0; }
+    .dark .or-sep { color: #fcd34d; background: rgba(120,53,15,0.22); border-color: rgba(245,158,11,0.3); }
+    .divider { border-top: 1px solid #e2e8f0; }
+    .dark .divider { border-color: #1e293b; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen antialiased">
+  <header class="sticky top-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-3xl mx-auto px-3 sm:px-5 h-14 flex items-center justify-between gap-2">
+      <button id="backHomeBtn" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-100 transition shrink-0">← Sem 3</button>
+      <div class="min-w-0 text-center">
+        <div class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white truncate">BS23MJ3CH2 · Question Paper</div>
+        <div class="text-[10px] text-slate-500 dark:text-slate-400 truncate">Physical Chemistry · Dec 2025</div>
+      </div>
+      <div class="flex items-center gap-1 shrink-0">
+        <button id="fontMinusBtn" class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-bold">A-</button>
+        <button id="fontPlusBtn" class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-bold">A+</button>
+        <button id="themeBtn" class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-sm flex items-center justify-center"><span id="themeIcon">🌙</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-3xl mx-auto px-4 sm:px-5 py-5 pb-16 space-y-5 note-prose">
+    <section class="rounded-2xl p-5 text-white shadow-sm bg-gradient-to-br from-indigo-700 via-blue-800 to-slate-900">
+      <div class="text-[10px] font-bold uppercase tracking-widest text-indigo-100/90 mb-1.5">RD-443011-G · Official Exam Paper (New Course)</div>
+      <h1 class="text-xl sm:text-2xl font-extrabold leading-tight">B.Sc. (Sem.-III) Examination — December 2025<br />BS23MJ3CH2 : Physical Chemistry</h1>
+      <div class="mt-3 flex flex-wrap gap-2 text-xs font-semibold">
+        <span class="px-2.5 py-1 rounded-full bg-white/20">Time: 2 Hours</span>
+        <span class="px-2.5 py-1 rounded-full bg-white/20">Total Marks: 50</span>
+      </div>
+      <p class="mt-3 text-xs text-indigo-50/90 leading-relaxed">
+        <strong>સૂચના:</strong> (1) દરેક પ્રશ્નો ફરજિયાત છે. (2) જમણી બાજુ દર્શાવેલ અંક પેટા પ્રશ્નના ગુણ દર્શાવે છે.
+      </p>
+      <div class="mt-3">
+        <a href="./sem3_physical_chemistry.html" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white text-indigo-900 text-xs font-bold shadow-sm">📖 Open Physical Exam Answers →</a>
+      </div>
+    </section>
+
+    <section class="q-block">
+      <div class="q-head"><div class="font-bold">1.</div></div>
+      <div class="q-row"><div><strong>(અ)</strong> ઉષ્માગતિશાસ્ત્રના ત્રીજા નિયમ પરથી પ્રવાહી અને વાયુ પદાર્થની નિરપેક્ષ એન્ટ્રોપી માટેનું સમીકરણ તારવો.</div><span class="marks">5</span></div>
+      <div class="or-sep">અથવા</div>
+      <div class="q-row"><div><strong>(અ)</strong> શેષ એન્ટ્રોપી સમજાવો.</div><span class="marks">5</span></div>
+      <div class="divider"></div>
+      <div class="q-row"><div><strong>(બ)</strong> સર્જન ઉષ્મા અને દહન ઉષ્મા સમજાવો.</div><span class="marks">5</span></div>
+      <div class="or-sep">અથવા</div>
+      <div class="q-row"><div><strong>(બ)</strong> હેસનો અચળ ઉષ્મા સંકલનનો નિયમ સમજાવો.</div><span class="marks">5</span></div>
+    </section>
+
+    <section class="q-block">
+      <div class="q-head"><div class="font-bold">2.</div></div>
+      <div class="q-row"><div><strong>(અ)</strong> સક્રિયતા અને સક્રિયતા અચળાંક સમજાવો.</div><span class="marks">5</span></div>
+      <div class="or-sep">અથવા</div>
+      <div class="q-row"><div><strong>(અ)</strong> બાષ્પશીલ દ્રાવકમાં અબાષ્પશીલ દ્રાવ્ય ઓગાળીને બનાવેલા દ્રાવણ માટે રાઉલ્ટનો નિયમ સમજાવો.</div><span class="marks">5</span></div>
+      <div class="divider"></div>
+      <div class="q-row"><div><strong>(બ)</strong> સંખ્યાત્મક ગુણધર્મો એટલે શું? બાષ્પશીલ દ્રાવકમાં અબાષ્પશીલ દ્રાવ્ય ઓગાળીને બનાવેલા દ્રાવણ માટે બાષ્પ દબાણમાં થતો સાપેક્ષ ઘટાડો સમજાવો.</div><span class="marks">5</span></div>
+      <div class="or-sep">અથવા</div>
+      <div class="q-row"><div><strong>(બ)</strong> મોલલ અવનયન અચળાંક માટેનું સમીકરણ મેળવો.</div><span class="marks">5</span></div>
+    </section>
+
+    <section class="q-block">
+      <div class="q-head"><div class="font-bold">3.</div></div>
+      <div class="q-row"><div><strong>(અ)</strong> અધિશોષણની ઉપયોગિતા લખો.</div><span class="marks">5</span></div>
+      <div class="or-sep">અથવા</div>
+      <div class="q-row"><div><strong>(અ)</strong> અધિશોષણને અસર કરતાં પરિબળો સમજાવો.</div><span class="marks">5</span></div>
+      <div class="divider"></div>
+      <div class="q-row"><div><strong>(બ)</strong> તફાવત આપો: ભૌતિક અધિશોષણ અને રાસાયણિક અધિશોષણ.</div><span class="marks">5</span></div>
+      <div class="or-sep">અથવા</div>
+      <div class="q-row"><div><strong>(બ)</strong> લેન્ગમ્યૂર અધિશોષણ સમતાપી સમજાવો.</div><span class="marks">5</span></div>
+    </section>
+
+    <section class="q-block">
+      <div class="q-head"><div class="font-bold">4.</div></div>
+      <div class="q-row"><div><strong>(અ)</strong> EMF માટેનું નર્ન્સ્ટનું સમીકરણ તારવો.</div><span class="marks">5</span></div>
+      <div class="or-sep">અથવા</div>
+      <div class="q-row"><div><strong>(અ)</strong> પ્રતિવર્તી કોષ અને અપ્રતિવર્તી કોષ એટલે શું? હાઇડ્રોજન વાયુ ધ્રુવ વિશે ટૂંકમાં સમજાવો.</div><span class="marks">5</span></div>
+      <div class="divider"></div>
+      <div class="q-row"><div><strong>(બ)</strong> સાંદ્રતા કોષ એટલે શું? તેના પ્રકારો જણાવો તથા કોઈ પણ એક પ્રકારનો સાંદ્રતા કોષ વિગતવાર સમજાવો.</div><span class="marks">5</span></div>
+      <div class="or-sep">અથવા</div>
+      <div class="q-row"><div><strong>(બ)</strong> EMFની માપણી પરથી સંતુલન અચળાંક મેળવો.</div><span class="marks">5</span></div>
+    </section>
+
+    <section class="q-block">
+      <div class="q-head"><div class="font-bold">5. નીચેના પ્રશ્નોના ટૂંકમાં જવાબ આપો:</div><span class="marks" style="background:rgba(255,255,255,0.2);color:#fff">10</span></div>
+      <div class="px-4 py-3 space-y-2 text-sm">
+        <div><strong>(1)</strong> પ્રક્રિયાની પ્રમાણિત એન્થાલ્પી એટલે શું?</div>
+        <div><strong>(2)</strong> ઉષ્માગતિશાસ્ત્રનો ત્રીજો નિયમ લખો.</div>
+        <div><strong>(3)</strong> બંધ ઉર્જા એટલે શું?</div>
+        <div><strong>(4)</strong> ઉત્કલન બિંદુ ઉન્નયનનું સમીકરણ લખો.</div>
+        <div><strong>(5)</strong> દ્રાવ્યના અણુઓનું વિયોજન કે સુયોજન થાય તો પ્રાયોગિક રીતે મળેલ અણુભાર અને સાચા અણુભારમાં શું તફાવત હોય છે?</div>
+        <div><strong>(6)</strong> અધિશોષણને અસર કરતાં પરિબળો લખો.</div>
+        <div><strong>(7)</strong> અધિશોષણ એટલે શું?</div>
+        <div><strong>(8)</strong> ફૂન્ડલીચ અધિશોષણ સમતાપીનું સમીકરણ લખો.</div>
+        <div><strong>(9)</strong> ગેલ્વેનિક કોષનું કોઈ એક ઉદાહરણ આપો.</div>
+        <div><strong>(10)</strong> EMFનું પૂરું નામ લખો.</div>
+      </div>
+    </section>
+
+    <div class="text-center text-[11px] text-slate-400 pt-2">RD-443011-G · [ 1350/38-21 ]</div>
+  </main>
+
+  <script>
+    const THEME_KEY = 'daxesh_bsc_study_theme';
+    const FONT_KEY = 'daxesh_studyhub_note_font';
+    const isAndroidApp = typeof window.StudyHubAndroid === 'object' && window.StudyHubAndroid !== null;
+    function syncAndroidTheme(isDark) { if (isAndroidApp && typeof window.StudyHubAndroid.setTheme === 'function') { try { window.StudyHubAndroid.setTheme(!!isDark); } catch (e) {} } }
+    function initTheme() { let d = false; try { if (localStorage.getItem(THEME_KEY) === 'dark') { document.documentElement.classList.add('dark'); document.getElementById('themeIcon').textContent = '☀️'; d = true; } } catch (e) {} syncAndroidTheme(d); }
+    document.getElementById('themeBtn').addEventListener('click', () => { const d = document.documentElement.classList.toggle('dark'); document.getElementById('themeIcon').textContent = d ? '☀️' : '🌙'; try { localStorage.setItem(THEME_KEY, d ? 'dark' : 'light'); } catch (e) {} syncAndroidTheme(d); });
+    let fontSize = 15; try { const s = parseInt(localStorage.getItem(FONT_KEY) || '15', 10); if (s >= 12 && s <= 22) fontSize = s; } catch (e) {}
+    function applyFontSize() { document.documentElement.style.setProperty('--note-scale', fontSize + 'px'); try { localStorage.setItem(FONT_KEY, String(fontSize)); } catch (e) {} }
+    document.getElementById('fontMinusBtn').addEventListener('click', () => { fontSize = Math.max(12, fontSize - 1); applyFontSize(); });
+    document.getElementById('fontPlusBtn').addEventListener('click', () => { fontSize = Math.min(22, fontSize + 1); applyFontSize(); });
+    function goBack() { location.href = './index.html#sem3'; }
+    document.getElementById('backHomeBtn').addEventListener('click', goBack);
+    window.__studyHubHandleBack = function() { goBack(); return true; };
+    initTheme(); applyFontSize();
+  </script>
+</body>
+</html>

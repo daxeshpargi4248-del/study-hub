@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BS23MJ3CH1 — Organic Chemistry (Dec 2025)</title>
+  <meta name="theme-color" content="#047857" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Study Hub" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/png" href="./icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+  <link rel="stylesheet" href="./tailwind.css">
+  <style>
+    @font-face { font-family: 'Inter'; font-style: normal; font-weight: 400 800; font-display: swap; src: url('./inter-latin.woff2') format('woff2'); }
+    * { box-sizing: border-box; font-family: 'Inter', 'Noto Sans Gujarati', system-ui, -apple-system, sans-serif; }
+    html { scroll-behavior: smooth; }
+    html.dark { background-color: #0b1120; }
+    body { margin: 0; transition: background-color 0.2s ease, color 0.2s ease; -webkit-tap-highlight-color: transparent; overscroll-behavior-y: none; }
+    .dark body { background-color: #0b1120; color: #e2e8f0; }
+    .note-prose { font-size: var(--note-scale, 15px); line-height: 1.72; }
+    .q-block { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; overflow: hidden; }
+    .dark .q-block { background: #0f172a; border-color: #1e293b; }
+    .q-head { background: #1d4ed8; color: #fff; padding: 10px 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .marks { font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 999px; background: #dbeafe; color: #1e3a8a; white-space: nowrap; align-self: flex-start; }
+    .dark .marks { background: rgba(59,130,246,0.22); color: #93c5fd; }
+    .q-row { padding: 10px 14px; display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+    .or-sep { text-align: center; font-size: 11px; font-weight: 800; color: #b45309; background: #fffbeb; border-top: 1px dashed #fde68a; border-bottom: 1px dashed #fde68a; padding: 3px 0; }
+    .dark .or-sep { color: #fcd34d; background: rgba(120,53,15,0.22); border-color: rgba(245,158,11,0.3); }
+    .divider { border-top: 1px solid #e2e8f0; }
+    .dark .divider { border-color: #1e293b; }
+    svg.chem polygon, svg.chem line { stroke: #1e293b; }
+    svg.chem text { fill: #0f172a; font-family: 'Inter', system-ui, sans-serif; }
+    .dark svg.chem polygon, .dark svg.chem line { stroke: #cbd5e1; }
+    .dark svg.chem text { fill: #f1f5f9; }
+    .eq-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 8px 12px; margin-top: 6px; overflow-x: auto; }
+    .dark .eq-box { background: rgba(30,41,59,0.65); border-color: #334155; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen antialiased">
+  <header class="sticky top-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-3xl mx-auto px-3 sm:px-5 h-14 flex items-center justify-between gap-2">
+      <button id="backHomeBtn" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-100 transition shrink-0">← Sem 3</button>
+      <div class="min-w-0 text-center">
+        <div class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white truncate">BS23MJ3CH1 · Question Paper</div>
+        <div class="text-[10px] text-slate-500 dark:text-slate-400 truncate">Organic Chemistry · Dec 2025</div>
+      </div>
+      <div class="flex items-center gap-1 shrink-0">
+        <button id="fontMinusBtn" class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-bold">A-</button>
+        <button id="fontPlusBtn" class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-bold">A+</button>
+        <button id="themeBtn" class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-sm flex items-center justify-center"><span id="themeIcon">🌙</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-3xl mx-auto px-4 sm:px-5 py-5 pb-16 space-y-5 note-prose">
+    <section class="rounded-2xl p-5 text-white shadow-sm bg-gradient-to-br from-blue-700 via-indigo-800 to-slate-900">
+      <div class="text-[10px] font-bold uppercase tracking-widest text-blue-100/90 mb-1.5">RD-443010-G · Official Exam Paper</div>
+      <h1 class="text-xl sm:text-2xl font-extrabold leading-tight">B.Sc. (Sem. III) Examination — December 2025<br />BS23MJ3CH1 : Organic Chemistry (Major)</h1>
+      <div class="mt-3 flex flex-wrap gap-2 text-xs font-semibold">
+        <span class="px-2.5 py-1 rounded-full bg-white/20">Time: 2 Hours</span>
+        <span class="px-2.5 py-1 rounded-full bg-white/20">Total Marks: 50</span>
+      </div>
+      <p class="mt-3 text-xs text-blue-50/90 leading-relaxed">
+        <strong>સૂચના:</strong> (1) બધા પ્રશ્નો ફરજિયાત છે. (2) જમણી બાજુ દર્શાવેલ અંક પેટા પ્રશ્નના ગુણ દર્શાવે છે. (3) પ્રશ્નોના જવાબ ક્રમાનુસાર લખવા.
+      </p>
+      <div class="mt-3">
+        <a href="./sem3_organic_chemistry.html" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white text-blue-900 text-xs font-bold shadow-sm">📖 Open Organic Exam Answers →</a>
+      </div>
+    </section>
+
+    <!-- Q1 -->
+    <section class="q-block">
+      <div class="q-head"><div class="font-bold">1. નીચેના પ્રશ્નોના જવાબ આપો:</div></div>
+      <div class="q-row"><div><strong>(અ)</strong> આલ્ડોઝની HIO<sub>4</sub> અને સાંદ્ર HNO<sub>3</sub> સાથેની પ્રક્રિયાઓ આપો.</div><span class="marks">5</span></div>
+      <div class="or-sep">અથવા</div>
+      <div class="q-row"><div><strong>(અ)</strong> રફ ડીગ્રેડેશન વિશે ટૂંકનોંધ લખો.</div><span class="marks">5</span></div>
+      <div class="divider"></div>
+      <div class="q-row"><div><strong>(બ)</strong> એમીનો એસિડની બનાવટ માટેનું સ્ટ્રેકર સંશ્લેષણ આપો.</div><span class="marks">5</span></div>
+      <div class="or-sep">અથવા</div>
+      <div class="q-row"><div><strong>(બ)</strong> એમીનો એસિડમાં આઈસોઇલેક્ટ્રિક બિંદુ એટલે શું? યોગ્ય ઉદાહરણ સહિત સમજાવો.</div><span class="marks">5</span></div>
+    </section>
+
+    <!-- Q2 -->
+    <section class="q-block">
+      <div class="q-head"><div class="font-bold">2. નીચેના પ્રશ્નોના જવાબ આપો:</div></div>
+      <div class="q-row"><div><strong>(અ)</strong> મેનીચ પ્રક્રિયા ક્રિયાવિધિ સહિત સમજાવો.</div><span class="marks">5</span></div>
+      <div class="or-sep">અથવા</div>
+      <div class="q-row"><div><strong>(અ)</strong> હિન્સબર્ગ પદ્ધતિ ઉદાહરણ સહિત સમજાવો.</div><span class="marks">5</span></div>
+      <div class="divider"></div>
+      <div class="q-row">
+        <div>
+          <strong>(બ)</strong> રાસાયણિક પરિવર્તન આપો: (કોઈ પણ બે)
+          <ol class="list-decimal pl-5 mt-1 space-y-0.5 text-sm">
+            <li>ટોલ્યુઇનમાંથી બેન્ઝાઈલ ક્લોરાઇડ</li>
+            <li>એનીલીનમાંથી બેન્ઝોનાઈટ્રાઈલ</li>
+            <li>બેન્ઝીન ડાયઝોનિયમ ક્ષારમાંથી આયોડોબેન્ઝીન</li>
+            <li>એનીલીનમાંથી નાઈટ્રોબેન્ઝીન</li>
+          </ol>
+        </div>
+        <span class="marks">5</span>
+      </div>
+      <div class="or-sep">અથવા</div>
+      <div class="q-row"><div><strong>(બ)</strong> ડાયઝોનિયમ ક્ષારની કપલિંગ પ્રક્રિયા એટલે શું? યોગ્ય ઉદાહરણ સહિત સમજાવો.</div><span class="marks">5</span></div>
+    </section>
+
+    <!-- Q3 -->
+    <section class="q-block">
+      <div class="q-head"><div class="font-bold">3. નીચેના પ્રશ્નોના જવાબ આપો:</div></div>
+      <div class="q-row"><div><strong>(અ)</strong> પિરીડનમાં ઇલેક્ટ્રોન અનુરાગી વિસ્થાપન પ્રક્રિયાઓ ઉદાહરણ સહિત સમજાવો.</div><span class="marks">5</span></div>
+      <div class="or-sep">અથવા</div>
+      <div class="q-row"><div><strong>(અ)</strong> પાયરોલનું ક્નોર-પાયરોલ સંશ્લેષણ ક્રિયાવિધિ સહિત સમજાવો.</div><span class="marks">5</span></div>
+      <div class="divider"></div>
+      <div class="q-row"><div><strong>(બ)</strong> પાંચ પરમાણુ ધરાવતા વિષય ચક્રીય સંયોજનોના બંધારણ અને એરોમેટીકતાની ચર્ચા કરો.</div><span class="marks">5</span></div>
+      <div class="or-sep">અથવા</div>
+      <div class="q-row"><div><strong>(બ)</strong> થાયોફીનની ઇલેક્ટ્રોન અનુરાગી વિસ્થાપન પ્રક્રિયાઓ ઉદાહરણ સહિત સમજાવો.</div><span class="marks">5</span></div>
+    </section>
+
+    <!-- Q4 -->
+    <section class="q-block">
+      <div class="q-head"><div class="font-bold">4. નીચેના પ્રશ્નોના જવાબ આપો:</div></div>
+      <div class="q-row"><div><strong>(અ)</strong> પ્રતિમાર્કોનિકોફનો નિયમ યોગ્ય ઉદાહરણ સહિત સમજાવો.</div><span class="marks">5</span></div>
+      <div class="or-sep">અથવા</div>
+      <div class="q-row"><div><strong>(અ)</strong> ટૂંકનોંધ લખો: આલ્કીનનું ઓઝોનીકરણ.</div><span class="marks">5</span></div>
+      <div class="divider"></div>
+      <div class="q-row"><div><strong>(બ)</strong> આલ્કાઈનનું હાઈડ્રોહેલોજીનેશન અને હાઈડ્રેશનની પ્રક્રિયા સમજાવો.</div><span class="marks">5</span></div>
+      <div class="or-sep">અથવા</div>
+      <div class="q-row"><div><strong>(બ)</strong> આલ્કાઈન માટેનું બર્ચ રીડક્શન પ્રક્રિયા સહિત સમજાવો.</div><span class="marks">5</span></div>
+    </section>
+
+    <!-- Q5 -->
+    <section class="q-block">
+      <div class="q-head"><div class="font-bold">5. નીચેના પ્રશ્નોના જવાબ આપો:</div><span class="marks" style="background:rgba(255,255,255,0.2);color:#fff">10</span></div>
+      <div class="px-4 py-3 space-y-2.5 text-sm">
+        <div><strong>(i)</strong> એનોમર્સ એટલે શું?</div>
+        <div><strong>(ii)</strong> ઝ્વિટર આયનની વ્યાખ્યા લખો.</div>
+        <div><strong>(iii)</strong> બેન્ઝિનસલ્ફોનાઈલ ક્લોરાઇડ બીજા કયા નામે ઓળખાય છે?</div>
+        <div><strong>(iv)</strong> ગેબ્રીયલ થેલેમાઈડનું બંધારણ આપો.</div>
+        <div><strong>(v)</strong> બેન્ઝિન ડાયએઝોનિયમ ક્લોરાઇડ પાણી સાથે પ્રક્રિયા કરતા મળતી નીપજનું નામ લખો.</div>
+        <div>
+          <strong>(vi)</strong> પ્રક્રિયા પૂર્ણ કરો:
+          <div class="eq-box">
+            <svg class="chem" width="320" height="58" viewBox="0 0 320 58">
+              <!-- Furan ring -->
+              <polygon points="10,28 22,12 46,12 58,28 46,44 22,44" fill="none" stroke-width="0" />
+              <polyline points="18,40 10,22 34,8 58,22 50,40" fill="none" stroke-width="1.6" />
+              <line x1="15" y1="22" x2="21" y2="36" stroke-width="1.3" />
+              <line x1="53" y1="22" x2="47" y2="36" stroke-width="1.3" />
+              <text x="34" y="48" text-anchor="middle" font-size="11" font-weight="700">O</text>
+              <!-- Arrow 1 -->
+              <line x1="70" y1="27" x2="178" y2="27" stroke-width="1.6" />
+              <polygon points="182,27 174,23 174,31" fill="currentColor" stroke="none" />
+              <text x="125" y="19" text-anchor="middle" font-size="9.5" font-weight="600">HgCl₂ / CH₃COONa</text>
+              <text x="125" y="40" text-anchor="middle" font-size="9.5" font-weight="600">Mercuration</text>
+              <!-- ? -->
+              <text x="196" y="32" text-anchor="middle" font-size="15" font-weight="800">?</text>
+              <!-- Arrow 2 -->
+              <line x1="210" y1="27" x2="286" y2="27" stroke-width="1.6" />
+              <polygon points="290,27 282,23 282,31" fill="currentColor" stroke="none" />
+              <text x="249" y="19" text-anchor="middle" font-size="9.5" font-weight="600">CH₃COCl</text>
+              <!-- ? -->
+              <text x="306" y="32" text-anchor="middle" font-size="15" font-weight="800">?</text>
+            </svg>
+          </div>
+        </div>
+        <div><strong>(vii)</strong> પાયરોલની એસિડિકતા કયા કારણોને આભારી છે?</div>
+        <div><strong>(viii)</strong> પિરિડીનના ગુણધર્મો લખો.</div>
+        <div>
+          <strong>(ix)</strong> પ્રક્રિયા પૂર્ણ કરો:
+          <div class="eq-box font-semibold"><em>H<sub>2</sub>C = CH<sub>2</sub></em> &nbsp;—<sup>NOCl</sup>→ &nbsp;<strong>?</strong></div>
+        </div>
+        <div>
+          <strong>(x)</strong> પ્રક્રિયા પૂર્ણ કરો:
+          <div class="eq-box font-semibold"><em>Na − C ≡ C − Na + CH<sub>3</sub>CH<sub>2</sub>Br</em> &nbsp;→ &nbsp;<strong>? + ?</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="text-center text-[11px] text-slate-400 pt-2">RD-443010-G · [ 1420/41-19 ]</div>
+  </main>
+
+  <script>
+    const THEME_KEY = 'daxesh_bsc_study_theme';
+    const FONT_KEY = 'daxesh_studyhub_note_font';
+    const isAndroidApp = typeof window.StudyHubAndroid === 'object' && window.StudyHubAndroid !== null;
+    function syncAndroidTheme(isDark) { if (isAndroidApp && typeof window.StudyHubAndroid.setTheme === 'function') { try { window.StudyHubAndroid.setTheme(!!isDark); } catch (e) {} } }
+    function initTheme() { let d = false; try { if (localStorage.getItem(THEME_KEY) === 'dark') { document.documentElement.classList.add('dark'); document.getElementById('themeIcon').textContent = '☀️'; d = true; } } catch (e) {} syncAndroidTheme(d); }
+    document.getElementById('themeBtn').addEventListener('click', () => { const d = document.documentElement.classList.toggle('dark'); document.getElementById('themeIcon').textContent = d ? '☀️' : '🌙'; try { localStorage.setItem(THEME_KEY, d ? 'dark' : 'light'); } catch (e) {} syncAndroidTheme(d); });
+    let fontSize = 15; try { const s = parseInt(localStorage.getItem(FONT_KEY) || '15', 10); if (s >= 12 && s <= 22) fontSize = s; } catch (e) {}
+    function applyFontSize() { document.documentElement.style.setProperty('--note-scale', fontSize + 'px'); try { localStorage.setItem(FONT_KEY, String(fontSize)); } catch (e) {} }
+    document.getElementById('fontMinusBtn').addEventListener('click', () => { fontSize = Math.max(12, fontSize - 1); applyFontSize(); });
+    document.getElementById('fontPlusBtn').addEventListener('click', () => { fontSize = Math.min(22, fontSize + 1); applyFontSize(); });
+    function goBack() { location.href = './index.html#sem3'; }
+    document.getElementById('backHomeBtn').addEventListener('click', goBack);
+    window.__studyHubHandleBack = function() { goBack(); return true; };
+    initTheme(); applyFontSize();
+  </script>
+</body>
+</html>

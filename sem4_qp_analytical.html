@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BS23MJ4CH2 — Analytical Chemistry (Mar 2026)</title>
+  <meta name="theme-color" content="#047857" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Study Hub" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/png" href="./icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+  <link rel="stylesheet" href="./tailwind.css">
+  <style>
+    @font-face { font-family: 'Inter'; font-style: normal; font-weight: 400 800; font-display: swap; src: url('./inter-latin.woff2') format('woff2'); }
+    * { box-sizing: border-box; font-family: 'Inter', 'Noto Sans Gujarati', system-ui, -apple-system, sans-serif; }
+    html { scroll-behavior: smooth; }
+    html.dark { background-color: #0b1120; }
+    body { margin: 0; transition: background-color 0.2s ease, color 0.2s ease; -webkit-tap-highlight-color: transparent; overscroll-behavior-y: none; }
+    .dark body { background-color: #0b1120; color: #e2e8f0; }
+    .note-prose { font-size: var(--note-scale, 15px); line-height: 1.72; }
+    .q-block { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; overflow: hidden; }
+    .dark .q-block { background: #0f172a; border-color: #1e293b; }
+    .q-head { background: #6d28d9; color: #fff; padding: 10px 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .marks { font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 999px; background: #ede9fe; color: #4c1d95; white-space: nowrap; align-self: flex-start; }
+    .dark .marks { background: rgba(139,92,246,0.22); color: #ddd6fe; }
+    .q-row { padding: 10px 14px; display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+    .or-sep { text-align: center; font-size: 11px; font-weight: 800; color: #b45309; background: #fffbeb; border-top: 1px dashed #fde68a; border-bottom: 1px dashed #fde68a; padding: 3px 0; }
+    .dark .or-sep { color: #fcd34d; background: rgba(120,53,15,0.22); border-color: rgba(245,158,11,0.3); }
+    .divider { border-top: 1px solid #e2e8f0; }
+    .dark .divider { border-color: #1e293b; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen antialiased">
+  <header class="sticky top-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-3xl mx-auto px-3 sm:px-5 h-14 flex items-center justify-between gap-2">
+      <button id="backHomeBtn" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-100 transition shrink-0">← Sem 4</button>
+      <div class="min-w-0 text-center">
+        <div class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white truncate">BS23MJ4CH2 · Question Paper</div>
+        <div class="text-[10px] text-slate-500 dark:text-slate-400 truncate">Analytical Chemistry · March 2026</div>
+      </div>
+      <div class="flex items-center gap-1 shrink-0">
+        <button id="fontMinusBtn" class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-bold">A-</button>
+        <button id="fontPlusBtn" class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-bold">A+</button>
+        <button id="themeBtn" class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-sm flex items-center justify-center"><span id="themeIcon">🌙</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-3xl mx-auto px-4 sm:px-5 py-5 pb-16 space-y-5 note-prose">
+    <section class="rounded-2xl p-5 text-white shadow-sm bg-gradient-to-br from-violet-700 via-purple-800 to-slate-900">
+      <div class="text-[10px] font-bold uppercase tracking-widest text-violet-100/90 mb-1.5">JA-444004-G · Official Exam Paper (New Course)</div>
+      <h1 class="text-xl sm:text-2xl font-extrabold leading-tight">B.Sc. (Sem.-IV) Examination — March 2026<br />Chemistry : BS23MJ4CH2 (Analytical Chemistry)</h1>
+      <div class="mt-3 flex flex-wrap gap-2 text-xs font-semibold">
+        <span class="px-2.5 py-1 rounded-full bg-white/20">Time: 2 Hours</span>
+        <span class="px-2.5 py-1 rounded-full bg-white/20">Total Marks: 50</span>
+      </div>
+      <div class="mt-3 flex flex-wrap gap-2">
+        <a href="./sem4_analytical_clean.html" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white text-violet-900 text-xs font-bold shadow-sm">📖 Clean Notes →</a>
+        <a href="./sem4_analytical_5marks.html" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/20 text-white text-xs font-bold border border-white/30">5-Mark Answers →</a>
+      </div>
+    </section>
+
+    <section class="q-block">
+      <div class="q-head"><div class="font-bold">1.</div></div>
+      <div class="q-row"><div><strong>(a)</strong> કદમાપક પૃથક્કરણનાં પ્રકારો વિવિધ ઉદાહરણ સહિત સમજાવો.</div><span class="marks">5</span></div>
+      <div class="q-row divider"><div><strong>(b)</strong> આલ્ડિહાઇડ (-CHO) સમૂહની બે નિર્ણાયક કસોટી લખો અને એના પરિમાપનની રીત ગણતરી સાથે લખો.</div><span class="marks">5</span></div>
+      <div class="or-sep">અથવા</div>
+      <div class="q-row"><div><strong>(a)</strong> સમૂહ 3-Bનાં ધનમૂલકોનાં નામ જણાવો અને ધાતુ આયનોનું સલ્ફાઇડ રૂપે અલગીકરણ સમજાવો.</div><span class="marks">5</span></div>
+      <div class="q-row divider"><div><strong>(b)</strong> 1° એમાઇન (-NH<sub>2</sub>) સમૂહની બે નિર્ણાયક કસોટી લખો અને એના પરિમાપનની રીત ગણતરી સાથે લખો.</div><span class="marks">5</span></div>
+    </section>
+
+    <section class="q-block">
+      <div class="q-head"><div class="font-bold">2.</div></div>
+      <div class="q-row"><div><strong>(a)</strong> એસિડ બેઇઝ અનુમાપનનાં અંતિમબિંદુ શોધવાની દ્રશ્ય પદ્ધતિ જણાવો.</div><span class="marks">5</span></div>
+      <div class="q-row divider"><div><strong>(b)</strong> ઇલેક્ટ્રોકેમિકલ પોટેન્શિયલ પદ્ધતિ દ્વારા રેડોક્સ અનુમાપન સમજાવો.</div><span class="marks">5</span></div>
+      <div class="or-sep">અથવા</div>
+      <div class="q-row"><div><strong>(a)</strong> પ્રબળ એસિડ અને પ્રબળ બેઇઝનું અનુમાપન કયો સૂચક વાપરી શકાય તે આલેખ સાથે સમજાવો.</div><span class="marks">5</span></div>
+      <div class="q-row divider"><div><strong>(b)</strong> આયોડોમેટ્રી અને આયોડીમેટ્રી અનુમાપન પર ટૂંક નોંધ લખો.</div><span class="marks">5</span></div>
+    </section>
+
+    <section class="q-block">
+      <div class="q-head"><div class="font-bold">3.</div></div>
+      <div class="q-row"><div><strong>(a)</strong> મેટલોક્રોમિક સૂચક પદ સમજાવો. મેટલોક્રોમિક સૂચક વાપરવામાં આવે ત્યારે દ્રાવણનું pH મૂલ્ય શા માટે નિયંત્રિત કરવું પડે છે?</div><span class="marks">5</span></div>
+      <div class="q-row divider"><div><strong>(b)</strong> EDTAની વૃત્તિયતા વધારવા શું કરવું જોઈએ?</div><span class="marks">5</span></div>
+      <div class="or-sep">અથવા</div>
+      <div class="q-row"><div><strong>(a)</strong> EDTA અનુમાપનો માટે pH નિયંત્રણની અસર ઉદાહરણ આપી ચર્ચો.</div><span class="marks">5</span></div>
+      <div class="q-row divider"><div><strong>(b)</strong> પાણીની કઠિનતાનું નિર્ધારણનો પ્રયોગ વર્ણવો.</div><span class="marks">5</span></div>
+    </section>
+
+    <section class="q-block">
+      <div class="q-head"><div class="font-bold">4.</div></div>
+      <div class="q-row"><div><strong>(a)</strong> ભારમાપક પૃથક્કરણમાં કરવામાં આવતી અગત્યની ક્રિયાઓ કારણ સાથે વર્ણવો.</div><span class="marks">5</span></div>
+      <div class="q-row divider"><div><strong>(b)</strong> અકાર્બનિક પ્રક્રિયક/અવક્ષેપક જેવા કે સલ્ફ્યુરિક એસિડ વડે બેરિયમ અને સીસું, બેરિયમ ક્લોરાઇડ વડે સલ્ફેટ અને એમોનિયમ હાઇડ્રોક્સાઇડ વડે આયર્નનું અવક્ષેપણ સમજાવો.</div><span class="marks">5</span></div>
+      <div class="or-sep">અથવા</div>
+      <div class="q-row"><div><strong>(a)</strong> કલિલ એટલે શું? કલિલની સ્થાયિતા પર અસર કરતા પરિબળો સમજાવો.</div><span class="marks">5</span></div>
+      <div class="q-row divider"><div><strong>(b)</strong> ડાયમિથાઇલ ગ્લાયઓક્સાઇમનો કાર્બનિક અવક્ષેપ તરીકે ઉપયોગો જણાવો.</div><span class="marks">5</span></div>
+    </section>
+
+    <section class="q-block">
+      <div class="q-head"><div class="font-bold">5. નીચેના પ્રશ્નોનો ટૂંકમાં જવાબ આપો:</div><span class="marks" style="background:rgba(255,255,255,0.2);color:#fff">10</span></div>
+      <div class="px-4 py-3 space-y-2 text-sm">
+        <div><strong>(1)</strong> અલ્પ દ્રાવ્ય ક્ષાર AB (1:1) માટે K<sub>sp</sub>નું સૂત્ર લખો.</div>
+        <div><strong>(2)</strong> સમાન આયન અસર એટલે શું?</div>
+        <div><strong>(3)</strong> કાર્બોક્ઝિલિક એસિડ (-COOH) સમૂહની બે નિર્ણાયક કસોટી લખો.</div>
+        <div><strong>(4)</strong> ઓક્સિડેશન કર્તાની વ્યાખ્યા અને ઉદાહરણ આપો.</div>
+        <div><strong>(5)</strong> રેડોક્સ અનુમાપનનો પ્રકાર જણાવો.</div>
+        <div><strong>(6)</strong> pH વક્ર પર અસર કરતા પરિબળો ચર્ચો.</div>
+        <div><strong>(7)</strong> EDTA ઉમાપનો માટે માસ્કીંગ, ડિમાસ્કીંગ સમજાવો.</div>
+        <div><strong>(8)</strong> ઋણાયનો anion (acid radicals) કોને કહેવાય? (ઉદાહરણ આપો.)</div>
+        <div><strong>(9)</strong> વોન વેઇમન ગુણોત્તર લખો.</div>
+        <div><strong>(10)</strong> પેપ્ટાઇઝેશન એટલે શું?</div>
+      </div>
+    </section>
+
+    <div class="text-center text-[11px] text-slate-400 pt-2">JA-444004-G · [ 1330 / 36-25 ]</div>
+  </main>
+
+  <script>
+    const THEME_KEY = 'daxesh_bsc_study_theme';
+    const FONT_KEY = 'daxesh_studyhub_note_font';
+    const isAndroidApp = typeof window.StudyHubAndroid === 'object' && window.StudyHubAndroid !== null;
+    function syncAndroidTheme(isDark) { if (isAndroidApp && typeof window.StudyHubAndroid.setTheme === 'function') { try { window.StudyHubAndroid.setTheme(!!isDark); } catch (e) {} } }
+    function initTheme() { let d = false; try { if (localStorage.getItem(THEME_KEY) === 'dark') { document.documentElement.classList.add('dark'); document.getElementById('themeIcon').textContent = '☀️'; d = true; } } catch (e) {} syncAndroidTheme(d); }
+    document.getElementById('themeBtn').addEventListener('click', () => { const d = document.documentElement.classList.toggle('dark'); document.getElementById('themeIcon').textContent = d ? '☀️' : '🌙'; try { localStorage.setItem(THEME_KEY, d ? 'dark' : 'light'); } catch (e) {} syncAndroidTheme(d); });
+    let fontSize = 15; try { const s = parseInt(localStorage.getItem(FONT_KEY) || '15', 10); if (s >= 12 && s <= 22) fontSize = s; } catch (e) {}
+    function applyFontSize() { document.documentElement.style.setProperty('--note-scale', fontSize + 'px'); try { localStorage.setItem(FONT_KEY, String(fontSize)); } catch (e) {} }
+    document.getElementById('fontMinusBtn').addEventListener('click', () => { fontSize = Math.max(12, fontSize - 1); applyFontSize(); });
+    document.getElementById('fontPlusBtn').addEventListener('click', () => { fontSize = Math.min(22, fontSize + 1); applyFontSize(); });
+    function goBack() { location.href = './index.html#sem4'; }
+    document.getElementById('backHomeBtn').addEventListener('click', goBack);
+    window.__studyHubHandleBack = function() { goBack(); return true; };
+    initTheme(); applyFontSize();
+  </script>
+</body>
+</html>

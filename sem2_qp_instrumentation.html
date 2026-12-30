@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BSC23SE201 — Instrumentation, Measurement &amp; Analysis (Apr 2026)</title>
+  <meta name="theme-color" content="#047857" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Study Hub" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/png" href="./icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+  <link rel="stylesheet" href="./tailwind.css">
+  <style>
+    @font-face { font-family: 'Inter'; font-style: normal; font-weight: 400 800; font-display: swap; src: url('./inter-latin.woff2') format('woff2'); }
+    * { box-sizing: border-box; font-family: 'Inter', 'Noto Sans Gujarati', system-ui, -apple-system, sans-serif; }
+    html { scroll-behavior: smooth; }
+    html.dark { background-color: #0b1120; }
+    body { margin: 0; transition: background-color 0.2s ease, color 0.2s ease; -webkit-tap-highlight-color: transparent; overscroll-behavior-y: none; }
+    .dark body { background-color: #0b1120; color: #e2e8f0; }
+    .note-prose { font-size: var(--note-scale, 15px); line-height: 1.72; }
+    .q-block { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; overflow: hidden; }
+    .dark .q-block { background: #0f172a; border-color: #1e293b; }
+    .q-head { background: #0e7490; color: #fff; padding: 10px 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .marks { font-size: 12px; font-weight: 800; padding: 2px 9px; border-radius: 999px; background: rgba(255,255,255,0.2); white-space: nowrap; }
+    .sub-q { padding: 9px 0; border-bottom: 1px solid #f1f5f9; display: flex; gap: 8px; }
+    .dark .sub-q { border-bottom-color: #1e293b; }
+    .sub-q:last-child { border-bottom: none; }
+    .sub-lbl { font-weight: 800; color: #0e7490; min-width: 28px; }
+    .dark .sub-lbl { color: #67e8f9; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen antialiased">
+  <header class="sticky top-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-3xl mx-auto px-3 sm:px-5 h-14 flex items-center justify-between gap-2">
+      <button id="backHomeBtn" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-100 transition shrink-0">← Sem 2</button>
+      <div class="min-w-0 text-center">
+        <div class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white truncate">BSC23SE201 · Question Paper</div>
+        <div class="text-[10px] text-slate-500 dark:text-slate-400 truncate">Instrumentation · April 2026</div>
+      </div>
+      <div class="flex items-center gap-1 shrink-0">
+        <button id="fontMinusBtn" class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-bold">A-</button>
+        <button id="fontPlusBtn" class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-bold">A+</button>
+        <button id="themeBtn" class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-sm flex items-center justify-center"><span id="themeIcon">🌙</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-3xl mx-auto px-4 sm:px-5 py-5 pb-16 space-y-5 note-prose">
+    <section class="rounded-2xl p-5 text-white shadow-sm bg-gradient-to-br from-cyan-700 via-teal-800 to-slate-900">
+      <div class="text-[10px] font-bold uppercase tracking-widest text-cyan-100/90 mb-1.5">JA-442020-G · Official Exam Paper</div>
+      <h1 class="text-xl sm:text-2xl font-extrabold leading-tight">B.Sc. (Sem.-II) Examination — April 2026<br />BSC23SE201 : Instrumentation : Measurement &amp; Analysis</h1>
+      <div class="mt-3 flex flex-wrap gap-2 text-xs font-semibold">
+        <span class="px-2.5 py-1 rounded-full bg-white/20">Time: 1 Hour</span>
+        <span class="px-2.5 py-1 rounded-full bg-white/20">Total Marks: 25</span>
+      </div>
+      <p class="mt-3 text-xs text-cyan-50/90 leading-relaxed">
+        <strong>સૂચના:</strong> (1) જમણી બાજુના અંક પ્રશ્નના ગુણ દર્શાવે છે. (2) સંજ્ઞાઓ તેના પ્રચલિત અર્થ મુજબ છે.
+      </p>
+    </section>
+
+    <section class="q-block">
+      <div class="q-head">
+        <div class="font-bold">1. નીચેના પ્રશ્નોના સવિસ્તર જવાબ લખો: (કોઈ પણ બે)</div>
+        <span class="marks">10</span>
+      </div>
+      <div class="px-4 py-2">
+        <div class="sub-q"><span class="sub-lbl">(A)</span><div>વર્નિયર કેલિપર્સની નામનિર્દેશનવાળી આકૃતિ દોરી તેના વિવિધ ભાગોની સમજૂતી આપો.</div></div>
+        <div class="sub-q"><span class="sub-lbl">(B)</span><div>વર્નિયર કેલિપર્સની મદદથી આપેલા પદાર્થની લંબાઈ માપવાના પ્રયોગના તબક્કાઓ ઉદાહરણ સહિત સમજાવો.</div></div>
+        <div class="sub-q"><span class="sub-lbl">(C)</span><div>ત્રુટીના પ્રકાર જણાવી, ઉદાહરણ સહિત તેની ચર્ચા કરો.</div></div>
+        <div class="sub-q"><span class="sub-lbl">(D)</span><div>સ્ક્રૂ ગેજની રચના જણાવી તેના વિવિધ ભાગોના કાર્ય જણાવો.</div></div>
+      </div>
+    </section>
+
+    <section class="q-block">
+      <div class="q-head">
+        <div class="font-bold">2. નીચેના પ્રશ્નોના સવિસ્તર જવાબ આપો: (કોઈ પણ બે)</div>
+        <span class="marks">10</span>
+      </div>
+      <div class="px-4 py-2">
+        <div class="sub-q"><span class="sub-lbl">(A)</span><div>ટ્રાવેલિંગ માઇક્રોસ્કોપની રચના જણાવી તેના મુખ્ય ભાગો વિશે સમજૂતી આપો.</div></div>
+        <div class="sub-q"><span class="sub-lbl">(B)</span><div>ટ્રાવેલિંગ માઇક્રોસ્કોપની લઘુત્તમ માપ શક્તિ શોધી તેના વડે માપનની સમજૂતી આપો.</div></div>
+        <div class="sub-q"><span class="sub-lbl">(C)</span><div>સ્પેક્ટ્રોમીટરની રચના જણાવી તેના વિવિધ ભાગો વિશે ચર્ચા કરો.</div></div>
+        <div class="sub-q"><span class="sub-lbl">(D)</span><div>સ્પેક્ટ્રોમીટરની લઘુત્તમ માપ શક્તિ શોધી તેના વડે માપનની રીતનું વર્ણન કરો.</div></div>
+      </div>
+    </section>
+
+    <section class="q-block">
+      <div class="q-head">
+        <div class="font-bold">3. નીચેના પ્રશ્નોના ટૂંકમાં જવાબ લખો:</div>
+        <span class="marks">5</span>
+      </div>
+      <div class="px-4 py-2">
+        <div class="sub-q"><span class="sub-lbl">(1)</span><div>વર્નિયર કેલિપર્સની લઘુત્તમ માપશક્તિ જણાવો.</div></div>
+        <div class="sub-q"><span class="sub-lbl">(2)</span><div>સ્ક્રૂ ગેજના ઉપયોગો લખો.</div></div>
+        <div class="sub-q"><span class="sub-lbl">(3)</span><div>ટ્રાવેલિંગ માઇક્રોસ્કોપની લઘુત્તમ માપશક્તિ શોધવાનું સૂત્ર જણાવો.</div></div>
+        <div class="sub-q"><span class="sub-lbl">(4)</span><div>પ્રકાશના વિવિધ ઉદ્ગમ સ્ત્રોતોના નામ લખો.</div></div>
+        <div class="sub-q"><span class="sub-lbl">(5)</span><div>સ્પેક્ટ્રોમીટરના ઉપયોગો લખો.</div></div>
+      </div>
+    </section>
+
+    <div class="text-center text-[11px] text-slate-400 pt-2">JA-442020-G · [ 730 / 22-7 ]</div>
+  </main>
+
+  <script>
+    const THEME_KEY = 'daxesh_bsc_study_theme';
+    const FONT_KEY = 'daxesh_studyhub_note_font';
+    const isAndroidApp = typeof window.StudyHubAndroid === 'object' && window.StudyHubAndroid !== null;
+    function syncAndroidTheme(isDark) { if (isAndroidApp && typeof window.StudyHubAndroid.setTheme === 'function') { try { window.StudyHubAndroid.setTheme(!!isDark); } catch (e) {} } }
+    function initTheme() { let d = false; try { if (localStorage.getItem(THEME_KEY) === 'dark') { document.documentElement.classList.add('dark'); document.getElementById('themeIcon').textContent = '☀️'; d = true; } } catch (e) {} syncAndroidTheme(d); }
+    document.getElementById('themeBtn').addEventListener('click', () => { const d = document.documentElement.classList.toggle('dark'); document.getElementById('themeIcon').textContent = d ? '☀️' : '🌙'; try { localStorage.setItem(THEME_KEY, d ? 'dark' : 'light'); } catch (e) {} syncAndroidTheme(d); });
+    let fontSize = 15; try { const s = parseInt(localStorage.getItem(FONT_KEY) || '15', 10); if (s >= 12 && s <= 22) fontSize = s; } catch (e) {}
+    function applyFontSize() { document.documentElement.style.setProperty('--note-scale', fontSize + 'px'); try { localStorage.setItem(FONT_KEY, String(fontSize)); } catch (e) {} }
+    document.getElementById('fontMinusBtn').addEventListener('click', () => { fontSize = Math.max(12, fontSize - 1); applyFontSize(); });
+    document.getElementById('fontPlusBtn').addEventListener('click', () => { fontSize = Math.min(22, fontSize + 1); applyFontSize(); });
+    function goBack() { location.href = './index.html#sem2'; }
+    document.getElementById('backHomeBtn').addEventListener('click', goBack);
+    window.__studyHubHandleBack = function() { goBack(); return true; };
+    initTheme(); applyFontSize();
+  </script>
+</body>
+</html>

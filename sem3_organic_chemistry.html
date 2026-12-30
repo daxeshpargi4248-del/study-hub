@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sem 3 Organic Chemistry — Complete Exam Answers</title>
+  <meta name="theme-color" content="#047857" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Study Hub" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/png" href="./icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+  <link rel="stylesheet" href="./tailwind.css">
+  <style>
+    @font-face {
+      font-family: 'Inter';
+      font-style: normal;
+      font-weight: 400 800;
+      font-display: swap;
+      src: url('./inter-latin.woff2') format('woff2');
+    }
+    * { box-sizing: border-box; font-family: 'Inter', 'Noto Sans Gujarati', system-ui, -apple-system, sans-serif; }
+    html { scroll-behavior: smooth; }
+    html.dark { background-color: #0b1120; }
+    body { margin: 0; transition: background-color 0.2s ease, color 0.2s ease; -webkit-tap-highlight-color: transparent; overscroll-behavior-y: none; }
+    .dark body { background-color: #0b1120; color: #e2e8f0; }
+    .hide-scrollbar::-webkit-scrollbar { display: none; }
+    .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .note-prose { font-size: var(--note-scale, 15px); line-height: 1.72; }
+    .q-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 16px; overflow: hidden; }
+    .dark .q-card { background: #0f172a; border-color: #1e293b; }
+    .q-head { background: #0f766e; color: #fff; padding: 10px 14px; }
+    .q-head.short { background: #b45309; }
+    .q-badge { font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; opacity: 0.9; }
+    .eq-box {
+      background: #ecfdf5; border: 1px solid #a7f3d0; border-radius: 10px;
+      padding: 10px 12px; margin: 8px 0; color: #064e3b; font-weight: 700;
+      text-align: center; overflow-x: auto; font-size: 0.92em;
+    }
+    .dark .eq-box { background: rgba(6, 78, 59, 0.35); border-color: rgba(16, 185, 129, 0.38); color: #a7f3d0; }
+    .rxn-box {
+      background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 12px;
+      padding: 10px; margin: 10px 0; overflow-x: auto;
+    }
+    .dark .rxn-box { background: rgba(30, 41, 59, 0.6); border-color: #334155; }
+    .rxn-title { font-size: 0.8em; font-weight: 800; color: #0f766e; margin-bottom: 6px; }
+    .dark .rxn-title { color: #5eead4; }
+    .trick-box {
+      background: #fffbeb; border: 1px solid #fde68a; border-left: 4px solid #f59e0b;
+      border-radius: 8px; padding: 8px 12px; font-size: 0.88em; color: #92400e; margin-top: 8px;
+    }
+    .dark .trick-box { background: rgba(120, 53, 15, 0.3); border-color: rgba(245, 158, 11, 0.4); border-left-color: #fbbf24; color: #fde68a; }
+    table.study-table { width: 100%; border-collapse: collapse; font-size: 0.88em; }
+    table.study-table th { background: #0f4c5c; color: #fff; text-align: left; padding: 9px 10px; font-weight: 700; }
+    table.study-table td { padding: 8px 10px; border-bottom: 1px solid #e2e8f0; vertical-align: top; }
+    .dark table.study-table td { border-bottom-color: #334155; }
+    table.study-table tr:nth-child(even) td { background: #f8fafc; }
+    .dark table.study-table tr:nth-child(even) td { background: rgba(30, 41, 59, 0.5); }
+    table.study-table tr:last-child td { border-bottom: none; }
+    .unit-anchor { scroll-margin-top: 118px; }
+    .rxn-row {
+      display: flex; align-items: center; justify-content: flex-start; gap: 10px;
+      flex-wrap: nowrap; min-width: max-content; padding: 4px 2px;
+    }
+    .mol { display: flex; flex-direction: column; align-items: center; text-align: center; min-width: 72px; }
+    .mol-lbl { font-size: 10px; font-weight: 600; color: #475569; margin-top: 2px; line-height: 1.2; }
+    .dark .mol-lbl { color: #cbd5e1; }
+    .arrow-col { display: flex; flex-direction: column; align-items: center; text-align: center; min-width: 68px; font-size: 10px; font-weight: 700; color: #0f766e; line-height: 1.25; }
+    .dark .arrow-col { color: #5eead4; }
+    .arrow-col .sym { font-size: 18px; line-height: 1; color: #d97706; font-weight: 800; margin: 1px 0; }
+    .dark .arrow-col .sym { color: #fbbf24; }
+    .arrow-col .sub { color: #64748b; font-weight: 600; font-size: 9.5px; }
+    .dark .arrow-col .sub { color: #94a3b8; }
+    .prod-pill {
+      padding: 6px 10px; border-radius: 8px; border: 1px solid #cbd5e1;
+      background: #fff; font-size: 11px; font-weight: 700; color: #1e293b; text-align: center;
+    }
+    .dark .prod-pill { background: #0f172a; border-color: #475569; color: #f1f5f9; }
+    svg.chem { display: block; overflow: visible; }
+    svg.chem polygon, svg.chem line, svg.chem polyline, svg.chem path { stroke: #1e293b; }
+    svg.chem circle.ring { stroke: #0f766e; fill: none; }
+    svg.chem text { font-family: 'Inter', 'Noto Sans Gujarati', system-ui, sans-serif; fill: #0f172a; }
+    svg.chem text.sub-r { fill: #dc2626; }
+    svg.chem text.sub-b { fill: #1d4ed8; }
+    svg.chem text.sub-g { fill: #0f766e; }
+    .dark svg.chem polygon, .dark svg.chem line, .dark svg.chem polyline, .dark svg.chem path { stroke: #cbd5e1; }
+    .dark svg.chem circle.ring { stroke: #2dd4bf; }
+    .dark svg.chem text { fill: #f1f5f9; }
+    .dark svg.chem text.sub-r { fill: #f87171; }
+    .dark svg.chem text.sub-b { fill: #60a5fa; }
+    .dark svg.chem text.sub-g { fill: #5eead4; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen antialiased">
+  <header class="sticky top-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-3xl mx-auto px-3 sm:px-5 h-14 flex items-center justify-between gap-2">
+      <button id="backHomeBtn" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-100 transition shrink-0">← Sem 3</button>
+      <div class="min-w-0 text-center">
+        <div class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white truncate">BS23MJ3CH1 · Organic Chem</div>
+        <div class="text-[10px] text-slate-500 dark:text-slate-400 truncate">Ring Structures · Gujarati + English</div>
+      </div>
+      <div class="flex items-center gap-1 shrink-0">
+        <button id="fontMinusBtn" class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-bold">A-</button>
+        <button id="fontPlusBtn" class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-bold">A+</button>
+        <button id="themeBtn" class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-sm flex items-center justify-center"><span id="themeIcon">🌙</span></button>
+      </div>
+    </div>
+    <div class="max-w-3xl mx-auto px-3 sm:px-5 pb-2 flex items-center gap-1.5 overflow-x-auto hide-scrollbar">
+      <a href="#toc" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 whitespace-nowrap">Overview</a>
+      <a href="#u1a" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-teal-100 dark:bg-teal-950/70 text-teal-800 dark:text-teal-300 whitespace-nowrap">U1A · Glucose</a>
+      <a href="#u1b" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-100 dark:bg-emerald-950/70 text-emerald-800 dark:text-emerald-300 whitespace-nowrap">U1B · Amino Acids</a>
+      <a href="#u2a" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-blue-100 dark:bg-blue-950/70 text-blue-800 dark:text-blue-300 whitespace-nowrap">U2A · Amines</a>
+      <a href="#u2b" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-indigo-100 dark:bg-indigo-950/70 text-indigo-800 dark:text-indigo-300 whitespace-nowrap">U2B · Diazonium</a>
+      <a href="#u3" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-violet-100 dark:bg-violet-950/70 text-violet-800 dark:text-violet-300 whitespace-nowrap">U3 · Heterocycles</a>
+      <a href="#u4" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-100 dark:bg-amber-950/70 text-amber-800 dark:text-amber-300 whitespace-nowrap">U4 · Alkenes/Alkynes</a>
+    </div>
+  </header>
+
+  <main class="max-w-3xl mx-auto px-4 sm:px-5 py-5 pb-16 space-y-5 note-prose">
+    <section class="rounded-2xl p-5 sm:p-6 text-white shadow-sm bg-gradient-to-br from-teal-700 via-emerald-800 to-slate-900">
+      <div class="text-[10px] sm:text-[11px] font-bold uppercase tracking-widest text-emerald-100/90 mb-2">B.Sc. Semester 3 · BS23MJ3CH1 · CNPF Dabhoi (SGGU)</div>
+      <h1 class="text-2xl sm:text-3xl font-extrabold leading-tight">Organic Chemistry — Complete Exam Answers</h1>
+      <p class="text-xs sm:text-sm text-emerald-50/90 mt-2 leading-relaxed">Gujarati + English · Full 5-Mark Answers (Teal) + Short 2–3 Mark Questions (Amber) · Drawn benzene, Haworth &amp; heterocycle structures included!</p>
+    </section>
+
+    <section id="toc" class="unit-anchor bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4">
+      <div class="text-xs font-extrabold uppercase tracking-wider text-teal-700 dark:text-teal-400 mb-2">Contents — All 4 Units (100% of 25-Page Notebook)</div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-sm">
+        <a href="#u1a" class="hover:underline">1. ગ્લુકોઝની પ્રક્રિયાઓ (U1A)</a>
+        <a href="#u1aq2" class="hover:underline">2. મ્યુટારોટેશન — α / β ચક્રીય બંધારણો (U1A)</a>
+        <a href="#u1aq3" class="hover:underline">3. કિલિયાની-ફિશર &amp; રફ વિઘટન (U1A)</a>
+        <a href="#u1b" class="hover:underline">4. સ્ટ્રેકર &amp; ગેબ્રિયલ થેલિમાઇડ (U1B)</a>
+        <a href="#u1bq2" class="hover:underline">5. ઝ્વિટર આયન &amp; પેપ્ટાઇડ બંધ (U1B)</a>
+        <a href="#u2a" class="hover:underline">6. એમાઇન બનાવટ &amp; હિન્સબર્ગ કસોટી (U2A)</a>
+        <a href="#u2aq3" class="hover:underline">7. હોફમાન વિલોપન પ્રક્રિયા (U2A)</a>
+        <a href="#u2b" class="hover:underline">8. ડાયઝોનિયમ ક્ષાર વિસ્થાપન &amp; યુગ્મન (U2B)</a>
+        <a href="#conv" class="hover:underline">9. બેન્ઝિન પરિવર્તનો (5 Conversions) (U2B)</a>
+        <a href="#u3" class="hover:underline">10. પાયરોલ SE — C-2 vs C-3 (U3)</a>
+        <a href="#u3q2" class="hover:underline">11. પિરિડીન &amp; Chichibabin પ્રક્રિયા (U3)</a>
+        <a href="#u3q3" class="hover:underline">12. Knorr-Pyrrole &amp; બેઝિસિટી તુલના (U3)</a>
+        <a href="#u4" class="hover:underline">13. માર્કોનિકોવ, પેરોક્સાઇડ, ઓક્સિમર્ક્યુરેશન (U4A)</a>
+        <a href="#u4b" class="hover:underline">14. આલ્કાઇન: હેલોજિનેશન, હાઇડ્રેશન, ઓઝોનાલિસિસ (U4B)</a>
+      </div>
+    </section>
+
+    <!-- UNIT 1(A) Q1 -->
+    <article id="u1a" class="unit-anchor q-card">
+      <div class="q-head">
+        <div class="q-badge">Unit 1(A) · Q-1 · 5 Marks</div>
+        <h2 class="font-bold text-base mt-0.5">ગ્લુકોઝનું એસિટિલેશન, રિડક્શન, ઓક્સિડેશન અને ઓક્સિમ બનાવટ સમજાવો.</h2>
+      </div>
+      <div class="p-4 space-y-2.5">
+        <p><strong>(i) એસિટિલેશન (Acetylation):</strong> નિર્જળ ZnCl<sub>2</sub> ની હાજરીમાં ગ્લુકોઝની એસિટિક એનહાઇડ્રાઇડ સાથે પ્રક્રિયા કરતા પેન્ટાએસિટિલ ગ્લુકોઝ બને છે. આ સાબિત કરે છે કે ગ્લુકોઝમાં <strong>5 −OH સમૂહ</strong> હાજર છે.</p>
+        <div class="eq-box">CHO–(CHOH)<sub>4</sub>–CH<sub>2</sub>OH + 5(CH<sub>3</sub>CO)<sub>2</sub>O →<sup>(ZnCl<sub>2</sub>)</sup> CHO–(CHOCOCH<sub>3</sub>)<sub>4</sub>–CH<sub>2</sub>OCOCH<sub>3</sub> + 5CH<sub>3</sub>COOH</div>
+        <p><strong>(ii) રિડક્શન (Reduction):</strong></p>
+        <ul class="list-disc pl-5 space-y-1">
+          <li><strong>Na/Hg + H<sup>+</sup> વડે રિડક્શન:</strong> ગ્લુકોઝ → <strong>સોર્બિટોલ (Sorbitol)</strong> (આલ્કોહોલ), જે કાર્બોનિલ સમૂહની હાજરી સૂચવે છે.</li>
+          <li><strong>HI + Δ વડે તીવ્ર રિડક્શન:</strong> સોર્બિટોલ → <strong>2-આયોડોહેક્ઝેન / n-હેક્ઝેન</strong>, જે 6 કાર્બનની સુરેખ શૃંખલા સાબિત કરે છે.</li>
+        </ul>
+        <p><strong>(iii) ઓક્સિડેશન (Oxidation):</strong></p>
+        <ul class="list-disc pl-5 space-y-1">
+          <li><strong>(a) ફેહલિંગ / ટોલેન્સ પ્રક્રિયક (મંદ):</strong> ગ્લુકોઝ Cu<sup>2+</sup> (Fehling) નું Cu<sub>2</sub>O (લાલ અવક્ષેપ) માં અને Ag<sup>+</sup> (Tollens) નું Ag (ચાંદીનો દર્પણ) માં રિડક્શન કરે છે.</li>
+          <li><strong>(b) બ્રોમિન જળ (Br<sub>2</sub>/H<sub>2</sub>O):</strong> CHO સમૂહનું જ ઓક્સિડેશન થઈ <strong>ગ્લુકોનિક એસિડ</strong> બને છે: CHO–(CHOH)<sub>4</sub>–CH<sub>2</sub>OH → COOH–(CHOH)<sub>4</sub>–CH<sub>2</sub>OH.</li>
+          <li><strong>(c) નાઇટ્રિક એસિડ (HNO<sub>3</sub>, પ્રબળ):</strong> CHO અને CH<sub>2</sub>OH બંનેનું ઓક્સિડેશન થઈ <strong>ગ્લુકેરિક / સેકેરિક એસિડ</strong> (COOH–(CHOH)<sub>4</sub>–COOH) બને છે.</li>
+          <li><strong>(d) પરઆયોડિક એસિડ (HIO<sub>4</sub>):</strong> C–C બંધ તૂટે છે; 1 મોલ ગ્લુકોઝ 5 HIO<sub>4</sub> વાપરી <strong>5 HCOOH + 1 HCHO</strong> આપે છે.</li>
+        </ul>
+        <p><strong>(iv) ઓક્સિમ બનાવટ:</strong> NH<sub>2</sub>OH સાથે પ્રક્રિયા કરી <strong>ગ્લુકોઝ ઓક્સિમ</strong> (CH=NOH–(CHOH)<sub>4</sub>–CH<sub>2</sub>OH) આપે છે, જે −CHO સમૂહ સાબિત કરે છે.</p>
+      </div>
+    </article>
+
+    <!-- UNIT 1(A) Q2 -->
+    <article id="u1aq2" class="unit-anchor q-card">
+      <div class="q-head">
+        <div class="q-badge">Unit 1(A) · Q-2 · 5 Marks</div>
+        <h2 class="font-bold text-base mt-0.5">મ્યુટારોટેશન (Mutarotation) ચક્રીય બંધારણ સાથે સમજાવો.</h2>
+      </div>
+      <div class="p-4 space-y-2.5">
+        <p>તાજા બનાવેલા α-D-(+)-ગ્લુકોઝ (+112°) અથવા β-D-(+)-ગ્લુકોઝ (+18.7°) ના જલીય દ્રાવણને રાખી મૂકતાં તેનું વિશિષ્ટ પરિભ્રમણ ધીમે ધીમે બદલાઈને <strong>+52.5°</strong> પર સ્થિર થાય છે. આ ઘટનાને <strong>મ્યુટારોટેશન</strong> કહે છે.</p>
+        <div class="rxn-box">
+          <div class="rxn-title">ચક્રીય Haworth બંધારણ: α- અને β-D-ગ્લુકોઝનું સંતુલન (C-1 −OH ની સ્થિતિ જુઓ!)</div>
+          <div class="rxn-row">
+            <div class="mol">
+              <svg class="chem" width="110" height="72" viewBox="0 0 110 72">
+                <polygon points="22,42 36,24 68,24 84,42 70,56 34,56" fill="none" stroke-width="1.8" />
+                <text x="68" y="21" font-size="10" font-weight="700" class="sub-r">O</text>
+                <line x1="22" y1="42" x2="22" y2="16" stroke-width="1.4" />
+                <text x="8" y="13" font-size="9" font-weight="700">CH₂OH</text>
+                <line x1="84" y1="42" x2="84" y2="27" stroke-width="1.3" />
+                <text x="87" y="30" font-size="9">H</text>
+                <line x1="84" y1="42" x2="84" y2="59" stroke-width="1.3" />
+                <text x="87" y="61" font-size="9" font-weight="700" class="sub-r">OH</text>
+                <text x="41" y="45" font-size="8.5" text-anchor="middle">H/OH</text>
+                <text x="65" y="45" font-size="8.5" text-anchor="middle">OH/H</text>
+              </svg>
+              <div class="mol-lbl">α-D-(+)-Glucose<br />(+112° · 36%)</div>
+            </div>
+            <div class="arrow-col"><span>H₂O</span><span class="sym">⇌</span><span class="sub">Open-chain</span></div>
+            <div class="prod-pill">CHO–(CHOH)<sub>4</sub>–CH<sub>2</sub>OH<br /><span class="text-[10px] font-medium text-slate-500 dark:text-slate-400">Open-chain (+52.5°)</span></div>
+            <div class="arrow-col"><span>H₂O</span><span class="sym">⇌</span></div>
+            <div class="mol">
+              <svg class="chem" width="110" height="72" viewBox="0 0 110 72">
+                <polygon points="22,42 36,24 68,24 84,42 70,56 34,56" fill="none" stroke-width="1.8" />
+                <text x="68" y="21" font-size="10" font-weight="700" class="sub-r">O</text>
+                <line x1="22" y1="42" x2="22" y2="16" stroke-width="1.4" />
+                <text x="8" y="13" font-size="9" font-weight="700">CH₂OH</text>
+                <line x1="84" y1="42" x2="84" y2="27" stroke-width="1.3" />
+                <text x="87" y="28" font-size="9" font-weight="700" class="sub-r">OH</text>
+                <line x1="84" y1="42" x2="84" y2="59" stroke-width="1.3" />
+                <text x="87" y="61" font-size="9">H</text>
+                <text x="41" y="45" font-size="8.5" text-anchor="middle">H/OH</text>
+                <text x="65" y="45" font-size="8.5" text-anchor="middle">OH/H</text>
+              </svg>
+              <div class="mol-lbl">β-D-(+)-Glucose<br />(+18.7° · 64%)</div>
+            </div>
+          </div>
+        </div>
+        <div class="trick-box">💡 <strong>Easy યાદ રાખવાની ટ્રિક:</strong> α માં C-1 નો −OH <strong>નીચે</strong> હોય છે; β માં C-1 નો −OH <strong>ઉપર</strong> હોય છે. પાણીમાં મુકતા વચ્ચેની ઓપન-ચેઇન દ્વારા બંને એકબીજામાં ફેરવાય છે!</div>
+      </div>
+    </article>
+
+    <!-- UNIT 1(A) Q3 -->
+    <article id="u1aq3" class="unit-anchor q-card">
+      <div class="q-head">
+        <div class="q-badge">Unit 1(A) · Q-3 · 5 Marks</div>
+        <h2 class="font-bold text-base mt-0.5">કિલિયાની–ફિશર સંશ્લેષણ (Step-up) અને રફ વિઘટન (Step-down) સમજાવો.</h2>
+      </div>
+      <div class="p-4 space-y-2.5">
+        <h3 class="font-bold text-teal-800 dark:text-teal-300">1. કિલિયાની–ફિશર સંશ્લેષણ (કાર્બન શૃંખલા 1 વધારવી: Aldopentose → Aldohexose)</h3>
+        <ol class="list-decimal pl-5 space-y-1">
+          <li>D-Arabinose (5C) + HCN → સાયનોહાઇડ્રિનના બે એપિમર બને છે.</li>
+          <li>Ba(OH)<sub>2</sub> અને મંદ H<sub>2</sub>SO<sub>4</sub> વડે જળવિભાજન → એલ્ડોનિક એસિડ → ગરમ કરતાં લેક્ટોન.</li>
+          <li>Na–Hg / H<sup>+</sup> વડે રિડક્શન → <strong>D-Glucose (6C) + D-Mannose (6C)</strong> મળે છે.</li>
+        </ol>
+        <div class="eq-box">D-Arabinose (5C) →<sup>(HCN)</sup> Cyanohydrin →<sup>(H<sub>2</sub>O / Δ)</sup> Lactone →<sup>(Na-Hg)</sup> D-Glucose + D-Mannose (6C)</div>
+        <h3 class="font-bold text-teal-800 dark:text-teal-300">2. રફ વિઘટન (Ruff Degradation — કાર્બન શૃંખલા 1 ઘટાડવી: Aldohexose → Aldopentose)</h3>
+        <ol class="list-decimal pl-5 space-y-1">
+          <li>D-Glucose (6C) + Br<sub>2</sub>/H<sub>2</sub>O → ગ્લુકોનિક એસિડ.</li>
+          <li>CaCO<sub>3</sub> ઉમેરતાં → કેલ્શિયમ ગ્લુકોનેટ.</li>
+          <li>Fe<sup>3+</sup> + H<sub>2</sub>O<sub>2</sub> (ફેન્ટન પ્રક્રિયક) સાથે ઓક્સિડેશન → <strong>D-Arabinose (5C) + CO<sub>2</sub>↑</strong>.</li>
+        </ol>
+        <div class="eq-box">D-Glucose (6C) →<sup>(Br<sub>2</sub>/H<sub>2</sub>O)</sup> Gluconic Acid →<sup>(CaCO<sub>3</sub>)</sup> Ca-salt →<sup>(H<sub>2</sub>O<sub>2</sub>/Fe<sup>3+</sup>)</sup> D-Arabinose (5C) + CO<sub>2</sub></div>
+      </div>
+    </article>
+
+    <!-- UNIT 1(B) Q1 -->
+    <article id="u1b" class="unit-anchor q-card">
+      <div class="q-head">
+        <div class="q-badge">Unit 1(B) · Q-1 · 5 Marks</div>
+        <h2 class="font-bold text-base mt-0.5">એમિનો એસિડની બનાવટ માટે સ્ટ્રેકર સંશ્લેષણ અને ગેબ્રિયલ થેલિમાઇડ સંશ્લેષણ સમજાવો.</h2>
+      </div>
+      <div class="p-4 space-y-2.5">
+        <h3 class="font-bold text-teal-800 dark:text-teal-300">1. સ્ટ્રેકર સંશ્લેષણ (Strecker Synthesis)</h3>
+        <p>આલ્ડિહાઇડની NH<sub>4</sub>Cl + NaCN (જે NH<sub>3</sub> + HCN આપે) સાથે પ્રક્રિયા કરી α-એમિનો નાઇટ્રાઇલ બનાવવામાં આવે છે, જેનું HCl/H<sub>2</sub>O વડે જળવિભાજન કરતાં α-એમિનો એસિડ મળે છે.</p>
+        <div class="eq-box">R–CHO + NH<sub>4</sub>Cl + NaCN →<sup>(−NaCl, −H<sub>2</sub>O)</sup> R–CH(NH<sub>2</sub>)–CN →<sup>(HCl / H<sub>2</sub>O)</sup> R–CH(NH<sub>2</sub>)–COOH</div>
+        <p class="text-sm">ઉદા.: R = H (ફોર્માલ્ડિહાઇડ) → <strong>ગ્લાયસીન</strong> &nbsp;|&nbsp; R = CH<sub>3</sub> (એસિટાલ્ડિહાઇડ) → <strong>એલેનીન</strong>.</p>
+
+        <h3 class="font-bold text-teal-800 dark:text-teal-300 pt-1">2. ગેબ્રિયલ થેલિમાઇડ સંશ્લેષણ (1° એમાઇન / α-એમિનો એસિડ)</h3>
+        <div class="rxn-box">
+          <div class="rxn-title">બેન્ઝિન-જોડાયેલું થેલિમાઇડ વલય (Phthalimide Ring → K-salt → α-Amino Acid)</div>
+          <div class="rxn-row">
+            <div class="mol">
+              <svg class="chem" width="84" height="62" viewBox="0 0 84 62">
+                <polygon points="10,20 26,11 42,20 42,38 26,47 10,38" fill="none" stroke-width="1.6" />
+                <circle class="ring" cx="26" cy="29" r="9.5" stroke-width="1.2" />
+                <polyline points="42,20 60,20 68,29 60,38 42,38" fill="none" stroke-width="1.6" />
+                <line x1="60" y1="20" x2="60" y2="11" stroke-width="1.4" />
+                <text x="60" y="9" text-anchor="middle" font-size="8.5" font-weight="700" class="sub-r">O</text>
+                <line x1="60" y1="38" x2="60" y2="48" stroke-width="1.4" />
+                <text x="60" y="56" text-anchor="middle" font-size="8.5" font-weight="700" class="sub-r">O</text>
+                <text x="72" y="32" font-size="9" font-weight="700" class="sub-b">NH</text>
+              </svg>
+              <div class="mol-lbl">Phthalimide</div>
+            </div>
+            <div class="arrow-col"><span>KOH / C₂H₅OK</span><span class="sym">→</span><span class="sub">−H₂O</span></div>
+            <div class="mol">
+              <svg class="chem" width="84" height="62" viewBox="0 0 84 62">
+                <polygon points="10,20 26,11 42,20 42,38 26,47 10,38" fill="none" stroke-width="1.6" />
+                <circle class="ring" cx="26" cy="29" r="9.5" stroke-width="1.2" />
+                <polyline points="42,20 60,20 68,29 60,38 42,38" fill="none" stroke-width="1.6" />
+                <text x="60" y="13" text-anchor="middle" font-size="8.5" font-weight="700" class="sub-r">O</text>
+                <text x="60" y="51" text-anchor="middle" font-size="8.5" font-weight="700" class="sub-r">O</text>
+                <text x="72" y="32" font-size="9" font-weight="700" class="sub-b">NK</text>
+              </svg>
+              <div class="mol-lbl">K-Phthalimide</div>
+            </div>
+            <div class="arrow-col"><span>Cl–CH₂–COOC₂H₅</span><span class="sym">→</span><span class="sub">−KCl</span></div>
+            <div class="mol">
+              <svg class="chem" width="84" height="62" viewBox="0 0 84 62">
+                <polygon points="10,20 26,11 42,20 42,38 26,47 10,38" fill="none" stroke-width="1.6" />
+                <circle class="ring" cx="26" cy="29" r="9.5" stroke-width="1.2" />
+                <polyline points="42,20 60,20 68,29 60,38 42,38" fill="none" stroke-width="1.6" />
+                <text x="60" y="13" text-anchor="middle" font-size="8.5" font-weight="700" class="sub-r">O</text>
+                <text x="60" y="51" text-anchor="middle" font-size="8.5" font-weight="700" class="sub-r">O</text>
+                <text x="72" y="32" font-size="9" font-weight="700" class="sub-b">N–R</text>
+              </svg>
+              <div class="mol-lbl">N-Alkylphthalimide</div>
+            </div>
+            <div class="arrow-col"><span>NaOH / H₂O</span><span class="sym">→</span><span class="sub">2HCl</span></div>
+            <div class="prod-pill">H<sub>2</sub>N–CH<sub>2</sub>–COOH<br /><span class="text-[10px] font-medium text-slate-500 dark:text-slate-400">Glycine (α-Amino Acid)</span></div>
+          </div>
+        </div>
+        <div class="trick-box">💡 <strong>Easy ટ્રિક:</strong> આ પદ્ધતિથી માત્ર શુદ્ધ 1° એમાઇન / α-એમિનો એસિડ જ બને છે (2° કે 3° નું મિશ્રણ નથી થતું).</div>
+      </div>
+    </article>
+
+    <!-- UNIT 1(B) Q2 & Q3 -->
+    <article id="u1bq2" class="unit-anchor q-card">
+      <div class="q-head short">
+        <div class="q-badge">Unit 1(B) · Q-2 &amp; Q-3 · Short / 3 Marks Each</div>
+        <h2 class="font-bold text-base mt-0.5">ઝ્વિટર આયન (Zwitter Ion), આઇસોઇલેક્ટ્રિક પોઇન્ટ (pI) અને પેપ્ટાઇડ બંધ પર ટૂંકનોંધ.</h2>
+      </div>
+      <div class="p-4 space-y-2.5">
+        <p><strong>ઝ્વિટર આયન (Zwitter Ion):</strong> એમિનો એસિડમાં −COOH (એસિડિક) અને −NH<sub>2</sub> (બેઝિક) બંને સમૂહો હોવાથી, જલીય દ્રાવણમાં −COOH નો H<sup>+</sup> −NH<sub>2</sub> પર જઈને દ્વિધ્રુવીય આયન બનાવે છે: <strong>H<sub>3</sub>N<sup>+</sup>–CH(R)–COO<sup>−</sup></strong>.</p>
+        <p><strong>આઇસોઇલેક્ટ્રિક પોઇન્ટ (pI):</strong> જે pH મૂલ્યે એમિનો એસિડ વિદ્યુતની દ્રષ્ટિએ તટસ્થ (કુલ વીજભાર = 0) હોય તે pH. ઉદા.: Glycine (6.1), Alanine (6.0), Aspartic acid (3.0), Glutamic acid (3.2), Lysine (9.7), Arginine (10.8).</p>
+        <p><strong>પેપ્ટાઇડ બંધ (Peptide Bond):</strong> એક એમિનો એસિડના −COOH અને બીજાના −NH<sub>2</sub> વચ્ચે પાણીનો અણુ (H<sub>2</sub>O) દૂર થતાં <strong>−CO−NH−</strong> બંધ બને છે. ઉદા.: Gly-Gly (ડાયપેપ્ટાઇડ), Gly-Ala-Phe (ટ્રાયપેપ્ટાઇડ). ડાબો છેડો = N-terminal (−NH<sub>2</sub>); જમણો છેડો = C-terminal (−COOH).</p>
+      </div>
+    </article>
+
+    <!-- UNIT 2(A) Q1 -->
+    <article id="u2a" class="unit-anchor q-card">
+      <div class="q-head">
+        <div class="q-badge">Unit 2(A) · Q-1 · 5 Marks</div>
+        <h2 class="font-bold text-base mt-0.5">એમાઇનની બનાવટની મુખ્ય રીતો (Reduction, Ammonolysis, Hofmann Bromamide) સમજાવો.</h2>
+      </div>
+      <div class="p-4 space-y-2.5">
+        <div class="rxn-box">
+          <div class="rxn-title">(i) નાઇટ્રોબેન્ઝિનનું રિડક્શન (Reduction of Nitrobenzene → Aniline)</div>
+          <div class="rxn-row">
+            <div class="mol">
+              <svg class="chem" width="60" height="62" viewBox="0 0 60 62">
+                <text x="30" y="10" text-anchor="middle" font-size="9" font-weight="700" class="sub-r">NO₂</text>
+                <line x1="30" y1="13" x2="30" y2="21" stroke-width="1.5" />
+                <polygon points="30,21 47,30 47,47 30,56 13,47 13,30" fill="none" stroke-width="1.6" />
+                <circle class="ring" cx="30" cy="38.5" r="10.5" stroke-width="1.3" />
+              </svg>
+              <div class="mol-lbl">Nitrobenzene</div>
+            </div>
+            <div class="arrow-col"><span>H₂ / Pd, Ethanol</span><span class="sym">→</span><span class="sub">અથવા Sn + HCl</span></div>
+            <div class="mol">
+              <svg class="chem" width="60" height="62" viewBox="0 0 60 62">
+                <text x="30" y="10" text-anchor="middle" font-size="9" font-weight="700" class="sub-b">NH₂</text>
+                <line x1="30" y1="13" x2="30" y2="21" stroke-width="1.5" />
+                <polygon points="30,21 47,30 47,47 30,56 13,47 13,30" fill="none" stroke-width="1.6" />
+                <circle class="ring" cx="30" cy="38.5" r="10.5" stroke-width="1.3" />
+              </svg>
+              <div class="mol-lbl">Aniline</div>
+            </div>
+            <div class="prod-pill">+ 2H<sub>2</sub>O<br /><span class="text-[10px] font-medium text-slate-500 dark:text-slate-400">Primary Aromatic Amine</span></div>
+          </div>
+        </div>
+        <ul class="list-disc pl-5 space-y-1">
+          <li><strong>(ii) એમોનોલિસિસ (Ammonolysis):</strong> NH<sub>3</sub> + R–X → 1° (RNH<sub>2</sub>) → 2° (R<sub>2</sub>NH) → 3° (R<sub>3</sub>N) → 4° ક્ષાર (R<sub>4</sub>N<sup>+</sup>X<sup>−</sup>).</li>
+          <li><strong>(iii) નાઇટ્રાઇલ રિડક્શન:</strong> R–C≡N →<sup>(LiAlH<sub>4</sub> / H<sub>2</sub>/Ni)</sup> R–CH<sub>2</sub>–NH<sub>2</sub> (1° એમાઇન, 1 કાર્બન વધે).</li>
+          <li><strong>(iv) એમાઇડ રિડક્શન:</strong> R–CONH<sub>2</sub> →<sup>(LiAlH<sub>4</sub>, H<sub>2</sub>O)</sup> R–CH<sub>2</sub>–NH<sub>2</sub>.</li>
+          <li><strong>(v) ગેબ્રિયલ થેલિમાઇડ સંશ્લેષણ:</strong> Unit 1(B) મુજબ શુદ્ધ 1° એમાઇન મળે છે.</li>
+          <li><strong>(vi) હોફમાન બ્રોમેમાઇડ વિઘટન (1 કાર્બન ઘટે!):</strong> R–CONH<sub>2</sub> + Br<sub>2</sub> + 4NaOH → <strong>R–NH<sub>2</sub></strong> + Na<sub>2</sub>CO<sub>3</sub> + 2NaBr + 2H<sub>2</sub>O.</li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- UNIT 2(A) Q2 -->
+    <article class="u2aq2 q-card">
+      <div class="q-head">
+        <div class="q-badge">Unit 2(A) · Q-2 · 5 Marks</div>
+        <h2 class="font-bold text-base mt-0.5">1°, 2° અને 3° એમાઇન વચ્ચેનો તફાવત (HNO<sub>2</sub> અને હિન્સબર્ગ કસોટી) સમજાવો.</h2>
+      </div>
+      <div class="p-4 space-y-3">
+        <div class="rxn-box">
+          <div class="rxn-title">(a) નાઇટ્રસ એસિડ (HNO<sub>2</sub>) કસોટી: એનિલીનનું ડાયઝોટાઇઝેશન (273–278 K / 0–5°C)</div>
+          <div class="rxn-row">
+            <div class="mol">
+              <svg class="chem" width="60" height="62" viewBox="0 0 60 62">
+                <text x="30" y="10" text-anchor="middle" font-size="9" font-weight="700" class="sub-b">NH₂</text>
+                <line x1="30" y1="13" x2="30" y2="21" stroke-width="1.5" />
+                <polygon points="30,21 47,30 47,47 30,56 13,47 13,30" fill="none" stroke-width="1.6" />
+                <circle class="ring" cx="30" cy="38.5" r="10.5" stroke-width="1.3" />
+              </svg>
+              <div class="mol-lbl">Aniline</div>
+            </div>
+            <div class="arrow-col"><span>NaNO₂ + 2HCl</span><span class="sym">→</span><span class="sub">273–278 K (0–5°C)</span></div>
+            <div class="mol">
+              <svg class="chem" width="66" height="62" viewBox="0 0 66 62">
+                <text x="33" y="10" text-anchor="middle" font-size="9" font-weight="700" class="sub-r">N₂⁺Cl⁻</text>
+                <line x1="33" y1="13" x2="33" y2="21" stroke-width="1.5" />
+                <polygon points="33,21 50,30 50,47 33,56 16,47 16,30" fill="none" stroke-width="1.6" />
+                <circle class="ring" cx="33" cy="38.5" r="10.5" stroke-width="1.3" />
+              </svg>
+              <div class="mol-lbl">Benzene Diazonium Cl</div>
+            </div>
+            <div class="prod-pill">+ NaCl + 2H<sub>2</sub>O<br /><span class="text-[10px] font-medium text-slate-500 dark:text-slate-400">Diazo Salt (Stable in ice)</span></div>
+          </div>
+        </div>
+
+        <div class="rxn-box">
+          <div class="rxn-title">(b) હિન્સબર્ગ કસોટી (Benzenesulfonyl Chloride, C<sub>6</sub>H<sub>5</sub>SO<sub>2</sub>Cl)</div>
+          <div class="rxn-row">
+            <div class="mol">
+              <svg class="chem" width="64" height="62" viewBox="0 0 64 62">
+                <text x="32" y="10" text-anchor="middle" font-size="9" font-weight="700" class="sub-r">SO₂Cl</text>
+                <line x1="32" y1="13" x2="32" y2="21" stroke-width="1.5" />
+                <polygon points="32,21 49,30 49,47 32,56 15,47 15,30" fill="none" stroke-width="1.6" />
+                <circle class="ring" cx="32" cy="38.5" r="10.5" stroke-width="1.3" />
+              </svg>
+              <div class="mol-lbl">Hinsberg Reagent</div>
+            </div>
+            <span class="font-bold text-lg">+</span>
+            <div class="prod-pill">H–N(H)–R<br /><span class="text-[10px] font-medium text-slate-500 dark:text-slate-400">1° Amine</span></div>
+            <div class="arrow-col"><span>−HCl</span><span class="sym">→</span></div>
+            <div class="mol">
+              <svg class="chem" width="68" height="62" viewBox="0 0 68 62">
+                <text x="34" y="10" text-anchor="middle" font-size="8.8" font-weight="700" class="sub-g">SO₂NHR</text>
+                <line x1="34" y1="13" x2="34" y2="21" stroke-width="1.5" />
+                <polygon points="34,21 51,30 51,47 34,56 17,47 17,30" fill="none" stroke-width="1.6" />
+                <circle class="ring" cx="34" cy="38.5" r="10.5" stroke-width="1.3" />
+              </svg>
+              <div class="mol-lbl">Soluble in KOH</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700">
+          <table class="study-table">
+            <thead><tr><th>કસોટી</th><th>પ્રાથમિક (1° R–NH<sub>2</sub>)</th><th>દ્વિતીયક (2° R<sub>2</sub>NH)</th><th>તૃતીયક (3° R<sub>3</sub>N)</th></tr></thead>
+            <tbody>
+              <tr><td class="font-semibold">HNO<sub>2</sub> કસોટી</td><td>એલિફેટિક → આલ્કોહોલ + N<sub>2</sub>↑; એરોમેટિક → ડાયઝોનિયમ ક્ષાર.</td><td>પીળા તેલી નાઇટ્રોસોએમાઇન (R<sub>2</sub>N–NO) આપે છે.</td><td>ઠંડા દ્રાવણમાં દ્રાવ્ય નાઇટ્રાઇટ ક્ષાર આપે છે.</td></tr>
+              <tr><td class="font-semibold">હિન્સબર્ગ (KOH)</td><td>N–H હાજર હોવાથી નીપજ KOH માં <strong>દ્રાવ્ય</strong> છે.</td><td>N–H ન હોવાથી નીપજ KOH માં <strong>અદ્રાવ્ય</strong> છે.</td><td>કોઈ પ્રક્રિયા થતી નથી (H નથી).</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </article>
+
+    <!-- UNIT 2(A) Q3 -->
+    <article id="u2aq3" class="unit-anchor q-card">
+      <div class="q-head short">
+        <div class="q-badge">Unit 2(A) · Q-3 · Short / 3 Marks</div>
+        <h2 class="font-bold text-base mt-0.5">હોફમાન સંપૂર્ણ મિથાઇલેશન અને વિલોપન (Hofmann Elimination) સમજાવો.</h2>
+      </div>
+      <div class="p-4 space-y-2.5">
+        <p>1° એમાઇનની વધુ પડતા CH<sub>3</sub>I સાથે ક્રમશઃ પ્રક્રિયા કરતા ચતુર્થક એમોનિયમ આયોડાઇડ ક્ષાર બને છે. તેને Ag<sub>2</sub>O/H<sub>2</sub>O સાથે ગરમ કરતાં ઓછો વિસ્થાપિત આલ્કીન (હોફમાન નીપજ) અને 3° એમાઇન મળે છે.</p>
+        <div class="eq-box">CH<sub>3</sub>–NH<sub>2</sub> →<sup>(CH<sub>3</sub>I)</sup> (CH<sub>3</sub>)<sub>2</sub>NH →<sup>(CH<sub>3</sub>I)</sup> (CH<sub>3</sub>)<sub>3</sub>N →<sup>(CH<sub>3</sub>I)</sup> (CH<sub>3</sub>)<sub>4</sub>N<sup>+</sup>I<sup>−</sup></div>
+        <div class="eq-box">R–CH<sub>2</sub>–CH<sub>2</sub>–N<sup>+</sup>(CH<sub>3</sub>)<sub>3</sub> OH<sup>−</sup> →<sup>(Δ)</sup> R–CH=CH<sub>2</sub> (Alkene) + (CH<sub>3</sub>)<sub>3</sub>N + H<sub>2</sub>O</div>
+      </div>
+    </article>
+
+    <!-- UNIT 2(B) Q1 -->
+    <article id="u2b" class="unit-anchor q-card">
+      <div class="q-head">
+        <div class="q-badge">Unit 2(B) · Q-1 · 5 Marks · High Importance!</div>
+        <h2 class="font-bold text-base mt-0.5">બેન્ઝિન ડાયઝોનિયમ ક્ષારની N<sub>2</sub> વિસ્થાપન અને યુગ્મન (Coupling) પ્રક્રિયાઓ લખો.</h2>
+      </div>
+      <div class="p-4 space-y-3">
+        <div class="rxn-box">
+          <div class="rxn-title">(A) સેન્ડમેયર &amp; ગાટરમેન પ્રક્રિયા (Replacement of –N<sub>2</sub><sup>+</sup>Cl<sup>−</sup> by Cl, Br, CN)</div>
+          <div class="rxn-row">
+            <div class="mol">
+              <svg class="chem" width="60" height="58" viewBox="0 0 60 58">
+                <text x="30" y="9" text-anchor="middle" font-size="8.5" font-weight="700" class="sub-r">N₂⁺Cl⁻</text>
+                <line x1="30" y1="12" x2="30" y2="19" stroke-width="1.5" />
+                <polygon points="30,19 46,28 46,44 30,53 14,44 14,28" fill="none" stroke-width="1.6" />
+                <circle class="ring" cx="30" cy="36" r="10" stroke-width="1.2" />
+              </svg>
+              <div class="mol-lbl">Benzene Diazonium Cl</div>
+            </div>
+            <div class="arrow-col"><span>Cu₂Cl₂ / HCl</span><span class="sym">→</span><span class="sub">Sandmeyer</span></div>
+            <div class="mol">
+              <svg class="chem" width="52" height="58" viewBox="0 0 52 58">
+                <text x="26" y="9" text-anchor="middle" font-size="9" font-weight="700" class="sub-g">Cl</text>
+                <line x1="26" y1="12" x2="26" y2="19" stroke-width="1.5" />
+                <polygon points="26,19 42,28 42,44 26,53 10,44 10,28" fill="none" stroke-width="1.6" />
+                <circle class="ring" cx="26" cy="36" r="10" stroke-width="1.2" />
+              </svg>
+              <div class="mol-lbl">Chlorobenzene</div>
+            </div>
+            <div class="prod-pill">+ N<sub>2</sub>↑</div>
+          </div>
+          <div class="rxn-row mt-2">
+            <div class="mol">
+              <svg class="chem" width="60" height="58" viewBox="0 0 60 58">
+                <text x="30" y="9" text-anchor="middle" font-size="8.5" font-weight="700" class="sub-r">N₂⁺Cl⁻</text>
+                <line x1="30" y1="12" x2="30" y2="19" stroke-width="1.5" />
+                <polygon points="30,19 46,28 46,44 30,53 14,44 14,28" fill="none" stroke-width="1.6" />
+                <circle class="ring" cx="30" cy="36" r="10" stroke-width="1.2" />
+              </svg>
+              <div class="mol-lbl">Benzene Diazonium Cl</div>
+            </div>
+            <div class="arrow-col"><span>Cu₂Br₂ / HBr</span><span class="sym">→</span><span class="sub">અથવા CuCN/KCN</span></div>
+            <div class="mol">
+              <svg class="chem" width="52" height="58" viewBox="0 0 52 58">
+                <text x="26" y="9" text-anchor="middle" font-size="9" font-weight="700" class="sub-g">Br</text>
+                <line x1="26" y1="12" x2="26" y2="19" stroke-width="1.5" />
+                <polygon points="26,19 42,28 42,44 26,53 10,44 10,28" fill="none" stroke-width="1.6" />
+                <circle class="ring" cx="26" cy="36" r="10" stroke-width="1.2" />
+              </svg>
+              <div class="mol-lbl">Bromobenzene</div>
+            </div>
+            <span class="text-xs font-bold text-slate-500">અથવા</span>
+            <div class="mol">
+              <svg class="chem" width="52" height="58" viewBox="0 0 52 58">
+                <text x="26" y="9" text-anchor="middle" font-size="9" font-weight="700" class="sub-b">CN</text>
+                <line x1="26" y1="12" x2="26" y2="19" stroke-width="1.5" />
+                <polygon points="26,19 42,28 42,44 26,53 10,44 10,28" fill="none" stroke-width="1.6" />
+                <circle class="ring" cx="26" cy="36" r="10" stroke-width="1.2" />
+              </svg>
+              <div class="mol-lbl">Benzonitrile</div>
+            </div>
+          </div>
+          <p class="text-xs mt-2"><strong>ગાટરમેન:</strong> Cu<sub>2</sub>Cl<sub>2</sub> ની જગ્યાએ <strong>Cu / HCl</strong> અથવા <strong>Cu / HBr</strong> વાપરતા Cl કે Br દાખલ થાય છે.</p>
+        </div>
+
+        <div class="rxn-box space-y-2">
+          <div class="rxn-title">અન્ય મહત્ત્વની વિસ્થાપન પ્રક્રિયાઓ (I, F, OH, H, NO<sub>2</sub>)</div>
+          <div class="text-sm space-y-1.5">
+            <div>• <strong>આયોડોબેન્ઝિન (I):</strong> PhN<sub>2</sub><sup>+</sup>Cl<sup>−</sup> + KI (Δ) → <strong>Ph–I</strong> + KCl + N<sub>2</sub>↑</div>
+            <div>• <strong>ફ્લોરોબેન્ઝિન (F — Balz-Schiemann):</strong> PhN<sub>2</sub><sup>+</sup>Cl<sup>−</sup> + HBF<sub>4</sub> (Δ) → <strong>Ph–F</strong> + BF<sub>3</sub> + N<sub>2</sub>↑</div>
+            <div>• <strong>ફિનોલ (OH):</strong> PhN<sub>2</sub><sup>+</sup>Cl<sup>−</sup> + H<sub>2</sub>O (Δ) → <strong>Ph–OH</strong> + N<sub>2</sub>↑ + HCl</div>
+            <div>• <strong>બેન્ઝિન બનાવવા (H):</strong> ArN<sub>2</sub><sup>+</sup>Cl<sup>−</sup> + H<sub>3</sub>PO<sub>2</sub> + H<sub>2</sub>O (અથવા C<sub>2</sub>H<sub>5</sub>OH) → <strong>Ar–H</strong> + N<sub>2</sub>↑ + H<sub>3</sub>PO<sub>3</sub> + HCl</div>
+            <div>• <strong>નાઇટ્રોબેન્ઝિન (NO<sub>2</sub>):</strong> ArN<sub>2</sub><sup>+</sup>Cl<sup>−</sup> + HBF<sub>4</sub> → ArN<sub>2</sub><sup>+</sup>BF<sub>4</sub><sup>−</sup> →<sup>(NaNO<sub>2</sub> / Cu, Δ)</sup> <strong>Ar–NO<sub>2</sub></strong> + N<sub>2</sub>↑ + NaBF<sub>4</sub></div>
+          </div>
+        </div>
+
+        <div class="rxn-box space-y-2">
+          <div class="rxn-title">(B) યુગ્મન પ્રક્રિયાઓ (Coupling Reactions — Azo Dyes, N<sub>2</sub> બહાર નથી જતું!)</div>
+          <div class="rxn-row">
+            <div class="prod-pill">Ph–N<sub>2</sub><sup>+</sup>Cl<sup>−</sup> + Phenol (OH)</div>
+            <div class="arrow-col"><span>OH⁻ (pH 9–10)</span><span class="sym">→</span><span class="sub">0–5°C</span></div>
+            <div class="prod-pill">Ph–N=N–Ph–OH<br /><span class="text-[10px] font-medium text-amber-700 dark:text-amber-300">p-Hydroxyazobenzene (નારંગી રંગક)</span></div>
+          </div>
+          <div class="rxn-row">
+            <div class="prod-pill">Ph–N<sub>2</sub><sup>+</sup>Cl<sup>−</sup> + Aniline (NH<sub>2</sub>)</div>
+            <div class="arrow-col"><span>H⁺ (pH 4–5)</span><span class="sym">→</span><span class="sub">0–5°C</span></div>
+            <div class="prod-pill">Ph–N=N–Ph–NH<sub>2</sub><br /><span class="text-[10px] font-medium text-yellow-700 dark:text-yellow-300">p-Aminoazobenzene (પીળો રંગક)</span></div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- UNIT 2(B) Q2 CONVERSIONS -->
+    <article id="conv" class="unit-anchor q-card">
+      <div class="q-head">
+        <div class="q-badge">Unit 2(B) · Q-2 · 5 Marks · All Conversions from Pages 2 &amp; 17</div>
+        <h2 class="font-bold text-base mt-0.5">મહત્ત્વના બેન્ઝિન પરિવર્તનો (Conversions with Ring Structures).</h2>
+      </div>
+      <div class="p-4 space-y-3">
+        <div class="rxn-box">
+          <div class="rxn-title">(1) m-ડાયનાઇટ્રોબેન્ઝિન → m-ડાયક્લોરોબેન્ઝિન</div>
+          <div class="rxn-row">
+            <div class="prod-pill">m-Dinitrobenzene<br /><span class="text-[10px] font-normal">(1,3-NO<sub>2</sub>)</span></div>
+            <div class="arrow-col"><span>Sn / HCl</span><span class="sym">→</span><span class="sub">Reduction</span></div>
+            <div class="prod-pill">m-Diaminobenzene<br /><span class="text-[10px] font-normal">(1,3-NH<sub>2</sub>)</span></div>
+            <div class="arrow-col"><span>i) NaNO₂+HCl</span><span class="sym">→</span><span class="sub">ii) CuCl/HCl</span></div>
+            <div class="prod-pill">m-Dichlorobenzene<br /><span class="text-[10px] font-normal">(1,3-Cl)</span></div>
+          </div>
+        </div>
+        <div class="rxn-box">
+          <div class="rxn-title">(2) એનિલીન → 1,3,5-ટ્રાયબ્રોમોબેન્ઝિન</div>
+          <div class="rxn-row">
+            <div class="mol">
+              <svg class="chem" width="52" height="58" viewBox="0 0 52 58">
+                <text x="26" y="9" text-anchor="middle" font-size="9" font-weight="700" class="sub-b">NH₂</text>
+                <line x1="26" y1="12" x2="26" y2="19" stroke-width="1.5" />
+                <polygon points="26,19 42,28 42,44 26,53 10,44 10,28" fill="none" stroke-width="1.6" />
+                <circle class="ring" cx="26" cy="36" r="10" stroke-width="1.2" />
+              </svg>
+              <div class="mol-lbl">Aniline</div>
+            </div>
+            <div class="arrow-col"><span>3Br₂ / H₂O</span><span class="sym">→</span><span class="sub">Bromination</span></div>
+            <div class="mol">
+              <svg class="chem" width="68" height="62" viewBox="0 0 68 62">
+                <text x="34" y="9" text-anchor="middle" font-size="8.5" font-weight="700" class="sub-b">NH₂</text>
+                <line x1="34" y1="12" x2="34" y2="19" stroke-width="1.4" />
+                <polygon points="34,19 49,27 49,43 34,51 19,43 19,27" fill="none" stroke-width="1.6" />
+                <circle class="ring" cx="34" cy="35" r="9.5" stroke-width="1.2" />
+                <text x="9" y="29" font-size="8.5" font-weight="700" class="sub-g">Br</text>
+                <text x="52" y="29" font-size="8.5" font-weight="700" class="sub-g">Br</text>
+                <text x="34" y="60" text-anchor="middle" font-size="8.5" font-weight="700" class="sub-g">Br</text>
+              </svg>
+              <div class="mol-lbl">2,4,6-Tribromoaniline</div>
+            </div>
+            <div class="arrow-col"><span>i) NaNO₂+HCl</span><span class="sym">→</span><span class="sub">ii) H₃PO₂</span></div>
+            <div class="mol">
+              <svg class="chem" width="68" height="62" viewBox="0 0 68 62">
+                <polygon points="34,19 49,27 49,43 34,51 19,43 19,27" fill="none" stroke-width="1.6" />
+                <circle class="ring" cx="34" cy="35" r="9.5" stroke-width="1.2" />
+                <text x="9" y="29" font-size="8.5" font-weight="700" class="sub-g">Br</text>
+                <text x="52" y="29" font-size="8.5" font-weight="700" class="sub-g">Br</text>
+                <text x="34" y="60" text-anchor="middle" font-size="8.5" font-weight="700" class="sub-g">Br</text>
+              </svg>
+              <div class="mol-lbl">1,3,5-Tribromobenzene</div>
+            </div>
+          </div>
+        </div>
+        <div class="rxn-box">
+          <div class="rxn-title">(3) m-ક્લોરોએનિલીન → 3-ક્લોરોફિનોલ</div>
+          <div class="rxn-row">
+            <div class="prod-pill">m-Chloroaniline<br /><span class="text-[10px] font-normal">(1-NH<sub>2</sub>, 3-Cl)</span></div>
+            <div class="arrow-col"><span>i) NaNO₂+HCl</span><span class="sym">→</span><span class="sub">ii) H₂O, Δ</span></div>
+            <div class="prod-pill">3-Chlorophenol<br /><span class="text-[10px] font-normal">(1-OH, 3-Cl)</span></div>
+          </div>
+        </div>
+        <div class="rxn-box">
+          <div class="rxn-title">(4) એનિલીન → નાઇટ્રોબેન્ઝિન</div>
+          <div class="rxn-row">
+            <div class="prod-pill">Aniline<br /><span class="text-[10px] font-normal">Ph–NH<sub>2</sub></span></div>
+            <div class="arrow-col"><span>i) NaNO₂+HCl</span><span class="sym">→</span><span class="sub">0–5°C</span></div>
+            <div class="prod-pill">Benzene Diazonium Cl<br /><span class="text-[10px] font-normal">Ph–N<sub>2</sub><sup>+</sup>Cl<sup>−</sup></span></div>
+            <div class="arrow-col"><span>i) HBF₄</span><span class="sym">→</span><span class="sub">ii) NaNO₂/Cu, Δ</span></div>
+            <div class="prod-pill">Nitrobenzene<br /><span class="text-[10px] font-normal">Ph–NO<sub>2</sub></span></div>
+          </div>
+        </div>
+        <div class="rxn-box">
+          <div class="rxn-title">(5) p-ટોલ્યુઇડિન → m-બ્રોમોટોલ્યુઇન (p. 17 Notebook Conversion)</div>
+          <div class="rxn-row">
+            <div class="prod-pill">p-Toluidine<br /><span class="text-[10px] font-normal">(1-CH<sub>3</sub>, 4-NH<sub>2</sub>)</span></div>
+            <div class="arrow-col"><span>i) Ac₂O ii) Br₂</span><span class="sym">→</span><span class="sub">iii) H₃O⁺</span></div>
+            <div class="prod-pill">2-Bromo-4-methyl<br />aniline<br /><span class="text-[10px] font-normal">Intermediate</span></div>
+            <div class="arrow-col"><span>i) NaNO₂+HCl</span><span class="sym">→</span><span class="sub">ii) H₃PO₂</span></div>
+            <div class="prod-pill">m-Bromotoluene<br /><span class="text-[10px] font-normal">(1-CH<sub>3</sub>, 3-Br)</span></div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- UNIT 3 Q1 -->
+    <article id="u3" class="unit-anchor q-card">
+      <div class="q-head">
+        <div class="q-badge">Unit 3 · Q-1 · 5 Marks</div>
+        <h2 class="font-bold text-base mt-0.5">પાયરોલમાં ઇલેક્ટ્રોનઅનુરાગી વિસ્થાપન પ્રક્રિયા (S<sub>E</sub>) કયા સ્થાને થાય છે તે સસ્પંદન વડે સમજાવો.</h2>
+      </div>
+      <div class="p-4 space-y-2.5">
+        <p>પાયરોલમાં <strong>C-2 (α-સ્થાન)</strong> પર ઇલેક્ટ્રોનઅનુરાગી (E<sup>+</sup>) નો હુમલો થાય છે, કારણ કે C-2 હુમલાથી <strong>3 સ્થાયી સસ્પંદન બંધારણો</strong> મળે છે, જ્યારે C-3 (β-સ્થાન) પર માત્ર <strong>2 બંધારણો</strong> મળે છે.</p>
+        <div class="rxn-box space-y-2">
+          <div class="rxn-title">C-2 (α-Attack) → 3 સસ્પંદન બંધારણો (વધુ સ્થાયી!)</div>
+          <div class="rxn-row">
+            <div class="mol">
+              <svg class="chem" width="48" height="46" viewBox="0 0 48 46">
+                <polygon points="24,6 42,18 35,38 13,38 6,18" fill="none" stroke-width="1.6" />
+                <text x="24" y="42" text-anchor="middle" font-size="9" font-weight="700" class="sub-b">NH</text>
+              </svg>
+              <div class="mol-lbl">Pyrrole (6π)</div>
+            </div>
+            <div class="arrow-col"><span>+ E⁺</span><span class="sym">→</span><span class="sub">C-2</span></div>
+            <div class="prod-pill">Res. I (C-3<sup>+</sup>)<br /><span class="text-[10px] font-normal">H/E at C-2</span></div>
+            <span class="font-bold text-amber-600">↔</span>
+            <div class="prod-pill">Res. II (C-5<sup>+</sup>)<br /><span class="text-[10px] font-normal">H/E at C-2</span></div>
+            <span class="font-bold text-amber-600">↔</span>
+            <div class="prod-pill">Res. III (N<sup>+</sup>)<br /><span class="text-[10px] font-normal">H/E at C-2</span></div>
+          </div>
+          <div class="rxn-title pt-2">C-3 (β-Attack) → માત્ર 2 સસ્પંદન બંધારણો (ઓછું સ્થાયી)</div>
+          <div class="rxn-row">
+            <div class="prod-pill">Res. I (C-2<sup>+</sup>)<br /><span class="text-[10px] font-normal">H/E at C-3</span></div>
+            <span class="font-bold text-amber-600">↔</span>
+            <div class="prod-pill">Res. II (N<sup>+</sup>)<br /><span class="text-[10px] font-normal">H/E at C-3</span></div>
+            <div class="arrow-col"><span>−H⁺</span><span class="sym">→</span><span class="sub">Major = C-2</span></div>
+            <div class="prod-pill">2-Nitropyrrole<br /><span class="text-[10px] font-normal">C-2 product</span></div>
+          </div>
+        </div>
+        <p class="text-sm"><strong>પાયરોલની મુખ્ય C-2 વિસ્થાપન પ્રક્રિયાઓ:</strong> (1) <strong>નાઇટ્રેશન:</strong> (CH<sub>3</sub>CO)<sub>2</sub>O / HNO<sub>3</sub> → 2-નાઇટ્રોપાયરોલ; (2) <strong>સલ્ફોનેશન:</strong> Py·SO<sub>3</sub> → પાયરોલ-2-સલ્ફોનિક એસિડ; (3) <strong>હેલોજિનેશન:</strong> SO<sub>2</sub>Cl<sub>2</sub> → 2-ક્લોરોપાયરોલ; (4) <strong>એસાઇલેશન:</strong> Ac<sub>2</sub>O / SnCl<sub>4</sub> → 2-એસિટાઇલપાયરોલ; (5) <strong>ફોર્માઇલેશન:</strong> CHCl<sub>3</sub> + KOH → 2-ફોર્માઇલપાયરોલ; (6) <strong>ડાયઝોનિયમ યુગ્મન:</strong> PhN<sub>2</sub><sup>+</sup>Cl<sup>−</sup> → 2-ફિનાઇલએઝોપાયરોલ.</p>
+      </div>
+    </article>
+
+    <!-- UNIT 3 Q2 -->
+    <article id="u3q2" class="unit-anchor q-card">
+      <div class="q-head">
+        <div class="q-badge">Unit 3 · Q-2 · 5 Marks</div>
+        <h2 class="font-bold text-base mt-0.5">પિરિડીનમાં ઇલેક્ટ્રોનઅનુરાગી (C-3) અને કેન્દ્રાનુરાગી (C-2) વિસ્થાપન પ્રક્રિયાઓ સમજાવો.</h2>
+      </div>
+      <div class="p-4 space-y-2.5">
+        <p>પિરિડીનમાં N ની વધુ વિદ્યુતઋણતાને કારણે C-2, C-4 અને C-6 પર + વીજભાર હોય છે. તેથી:</p>
+        <ul class="list-disc pl-5 space-y-1">
+          <li><strong>ઇલેક્ટ્રોનઅનુરાગી (E<sup>+</sup>) → C-3 સ્થાને</strong> જોડાય છે (N પર + વીજભાર આવતો નથી).</li>
+          <li><strong>કેન્દ્રાનુરાગી (Nu<sup>−</sup>) → C-2 અથવા C-4 સ્થાને</strong> જોડાય છે (Chichibabin પ્રક્રિયા).</li>
+        </ul>
+        <div class="rxn-box space-y-2">
+          <div class="rxn-title">પિરિડીનની મુખ્ય પ્રક્રિયાઓ (C-3 S<sub>E</sub> અને C-2 S<sub>N</sub> / Chichibabin)</div>
+          <div class="rxn-row">
+            <div class="prod-pill">Pyridine<br /><span class="text-[10px] font-normal">(sp<sup>2</sup> l.p.)</span></div>
+            <div class="arrow-col"><span>KNO₃ / H₂SO₄</span><span class="sym">→</span><span class="sub">300°C</span></div>
+            <div class="prod-pill">3-Nitropyridine<br /><span class="text-[10px] font-normal">(C-3)</span></div>
+            <div class="arrow-col"><span>H₂SO₄ / HgSO₄</span><span class="sym">→</span><span class="sub">Sulfonation</span></div>
+            <div class="prod-pill">Pyridine-3-sulfonic<br /><span class="text-[10px] font-normal">(C-3)</span></div>
+          </div>
+          <div class="rxn-row">
+            <div class="prod-pill">Pyridine<br /><span class="text-[10px] font-normal">(sp<sup>2</sup> l.p.)</span></div>
+            <div class="arrow-col"><span>NaNH₂, Δ</span><span class="sym">→</span><span class="sub">Chichibabin</span></div>
+            <div class="prod-pill">2-Aminopyridine<br /><span class="text-[10px] font-normal">(C-2)</span></div>
+            <div class="arrow-col"><span>KOH / NaOH</span><span class="sym">→</span><span class="sub">320°C</span></div>
+            <div class="prod-pill">2-Pyridone<br /><span class="text-[10px] font-normal">(C-2)</span></div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- UNIT 3 Q3 & Q4 -->
+    <article id="u3q3" class="unit-anchor q-card">
+      <div class="q-head short">
+        <div class="q-badge">Unit 3 · Q-3 &amp; Q-4 · Short / 3 Marks Each</div>
+        <h2 class="font-bold text-base mt-0.5">Knorr-Pyrrole સંશ્લેષણ અને “પાયરોલ કરતાં પિરિડીન વધુ બેઝિક છે” સમજાવો.</h2>
+      </div>
+      <div class="p-4 space-y-2.5">
+        <p><strong>Knorr-Pyrrole સંશ્લેષણ:</strong> α-એમિનો કીટોન (R<sub>1</sub>CO–CH(NH<sub>2</sub>)–R<sub>2</sub>) અને β-કીટોએસ્ટર / β-ડાયકીટોન વચ્ચે એસિડિક માધ્યમમાં સંઘનન થઈને પ્રતિસ્થાપિત પાયરોલ વ્યુત્પન્ન મળે છે.</p>
+        <p><strong>બેઝિસિટી તુલના (Pyridine &gt; Pyrrole):</strong></p>
+        <ul class="list-disc pl-5 space-y-1">
+          <li><strong>પિરિડીન (pK<sub>a</sub> = 5.25):</strong> N નું અબંધિત ઇલેક્ટ્રોન યુગ્મ sp<sup>2</sup> કક્ષકમાં હોય છે અને તે એરોમેટિક 6π ચક્રમાં ભાગ લેતું નથી → પ્રોટોન (H<sup>+</sup>) આપવા માટે સરળતાથી ઉપલબ્ધ છે (<strong>વધુ બેઝિક</strong>).</li>
+          <li><strong>પાયરોલ (pK<sub>a</sub> = 0.4):</strong> N નું અબંધિત ઇલેક્ટ્રોન યુગ્મ 6π એરોમેટિક ષષ્ટકમાં સસ્પંદનમાં વપરાય છે → H<sup>+</sup> માટે ઉપલબ્ધ નથી (<strong>અતિ નબળો બેઝ</strong>).</li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- UNIT 4(A) -->
+    <article id="u4" class="unit-anchor q-card">
+      <div class="q-head">
+        <div class="q-badge">Unit 4(A) · Q-1, Q-2 &amp; Q-3 · 5 Marks</div>
+        <h2 class="font-bold text-base mt-0.5">માર્કોનિકોવ નિયમ, પેરોક્સાઇડ અસર (ખારાશ અસર) અને ઓક્સિમર્ક્યુરેશન–ડિમર્ક્યુરેશન સમજાવો.</h2>
+      </div>
+      <div class="p-4 space-y-2.5">
+        <p><strong>1. માર્કોનિકોવ નિયમ (Markovnikov’s Rule):</strong> અસંમિત આલ્કીનમાં અસંમિત પ્રક્રિયક (HX, H<sub>2</sub>O) ઉમેરાય ત્યારે H<sup>+</sup> વધુ H ધરાવતા કાર્બન પર અને ઋણ ભાગ (X<sup>−</sup>) ઓછા H ધરાવતા કાર્બન પર જોડાય છે. કારણ: વધુ સ્થાયી કાર્બોકેટાયન (3° &gt; 2° &gt; 1°).</p>
+        <div class="eq-box">CH<sub>3</sub>–CH=CH<sub>2</sub> + HBr → CH<sub>3</sub>–CH(Br)–CH<sub>3</sub> (2-Bromopropane — મુખ્ય નીપજ)</div>
+        <p><strong>2. પ્રતિ-માર્કોનિકોવ / પેરોક્સાઇડ અસર (Anti-Markovnikov / Kharasch Effect):</strong> માત્ર HBr ની હાજરીમાં ઓર્ગેનિક પેરોક્સાઇડ (R–O–O–R) ઉમેરતા મુક્તમૂલક (Free Radical) ક્રિયાવિધિ દ્વારા Br<sup>•</sup> વધુ H ધરાવતા કાર્બન પર જોડાય છે.</p>
+        <div class="eq-box">CH<sub>3</sub>–CH=CH<sub>2</sub> + HBr →<sup>(R–O–O–R)</sup> CH<sub>3</sub>–CH<sub>2</sub>–CH<sub>2</sub>–Br (1-Bromopropane)</div>
+        <p><strong>3. ઓક્સિમર્ક્યુરેશન–ડિમર્ક્યુરેશન (Oxymercuration–Demercuration):</strong> આલ્કીનની Hg(CH<sub>3</sub>COO)<sub>2</sub> / H<sub>2</sub>O, THF સાથે પ્રક્રિયા કરી NaBH<sub>4</sub> વડે રિડક્શન કરતાં પુનર્વિન્યાસ વગર માર્કોનિકોવ આલ્કોહોલ મળે છે.</p>
+        <div class="eq-box">CH<sub>3</sub>–CH=CH<sub>2</sub> →<sup>(i) Hg(OAc)<sub>2</sub>, H<sub>2</sub>O, THF</sup> →<sup>(ii) NaBH<sub>4</sub></sup> CH<sub>3</sub>–CH(OH)–CH<sub>3</sub> (Propan-2-ol)</div>
+      </div>
+    </article>
+
+    <!-- UNIT 4(B) -->
+    <article id="u4b" class="unit-anchor q-card">
+      <div class="q-head">
+        <div class="q-badge">Unit 4(B) · Q-1, Q-2 &amp; Q-3 · 5 Marks</div>
+        <h2 class="font-bold text-base mt-0.5">આલ્કાઇનની હેલોજિનેશન, હાઇડ્રેશન (પાણી ઉમેરણ) અને ઓઝોનાલિસિસ પ્રક્રિયાઓ સમજાવો.</h2>
+      </div>
+      <div class="p-4 space-y-2.5">
+        <p><strong>1. હેલોજિનેશન / હાઇડ્રોહેલોજિનેશન (Addition of HX):</strong> આલ્કાઇન સાથે 2 મોલ HX માર્કોનિકોવ નિયમ મુજબ ઉમેરાઈને જેમિનલ ડાયહેલાઇડ આપે છે.</p>
+        <div class="eq-box">CH<sub>3</sub>–C≡CH + HX → CH<sub>3</sub>–C(X)=CH<sub>2</sub> →<sup>(+ HX)</sup> CH<sub>3</sub>–C(X)<sub>2</sub>–CH<sub>3</sub> (Gem-dihalide)</div>
+        <p><strong>2. પાણી ઉમેરણ / હાઇડ્રેશન (Hydration of Alkynes):</strong> મંદ H<sub>2</sub>SO<sub>4</sub> + HgSO<sub>4</sub> ની હાજરીમાં આલ્કાઇનમાં H<sub>2</sub>O ઉમેરાય છે → અસ્થાયી ઇનોલ → કીટો-ઇનોલ ચલરૂપકતા (Tautomerism) → આલ્ડિહાઇડ / કીટોન.</p>
+        <div class="eq-box">HC≡CH + H<sub>2</sub>O →<sup>(H<sub>2</sub>SO<sub>4</sub> / HgSO<sub>4</sub>)</sup> [CH<sub>2</sub>=CH–OH] ⇌ CH<sub>3</sub>–CHO (એસિટાલ્ડિહાઇડ)<br />CH<sub>3</sub>–C≡CH + H<sub>2</sub>O →<sup>(H<sub>2</sub>SO<sub>4</sub> / HgSO<sub>4</sub>)</sup> [CH<sub>3</sub>–C(OH)=CH<sub>2</sub>] ⇌ CH<sub>3</sub>–CO–CH<sub>3</sub> (એસિટોન)</div>
+        <p><strong>3. આલ્કાઇનનું ઓઝોનાલિસિસ (Ozonolysis):</strong> આલ્કાઇન + O<sub>3</sub> → ઓઝોનાઇડ → H<sub>2</sub>O વડે વિઘટન → કાર્બોક્સિલિક એસિડ (અથવા H<sub>2</sub>O<sub>2</sub> દૂર કરતાં ડાયકીટોન).</p>
+        <div class="eq-box">R<sub>1</sub>–C≡C–R<sub>2</sub> + O<sub>3</sub> → Ozonide →<sup>(H<sub>2</sub>O)</sup> R<sub>1</sub>–COOH + R<sub>2</sub>–COOH<br />HC≡CH + O<sub>3</sub> → Ozonide →<sup>(H<sub>2</sub>O)</sup> CHO–CHO (ગ્લાયોક્ઝલ) →<sup>(+ H<sub>2</sub>O<sub>2</sub>)</sup> HOOC–COOH (ઓક્ઝેલિક એસિડ)</div>
+      </div>
+    </article>
+  </main>
+
+  <script>
+    const THEME_KEY = 'daxesh_bsc_study_theme';
+    const FONT_KEY = 'daxesh_studyhub_note_font';
+    const isAndroidApp = typeof window.StudyHubAndroid === 'object' && window.StudyHubAndroid !== null;
+    function syncAndroidTheme(isDark) {
+      if (isAndroidApp && typeof window.StudyHubAndroid.setTheme === 'function') {
+        try { window.StudyHubAndroid.setTheme(!!isDark); } catch (e) {}
+      }
+    }
+    function initTheme() {
+      let isDark = false;
+      try {
+        if (localStorage.getItem(THEME_KEY) === 'dark') {
+          document.documentElement.classList.add('dark');
+          document.getElementById('themeIcon').textContent = '☀️';
+          isDark = true;
+        }
+      } catch (e) {}
+      syncAndroidTheme(isDark);
+    }
+    document.getElementById('themeBtn').addEventListener('click', () => {
+      const isDark = document.documentElement.classList.toggle('dark');
+      document.getElementById('themeIcon').textContent = isDark ? '☀️' : '🌙';
+      try { localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light'); } catch (e) {}
+      syncAndroidTheme(isDark);
+    });
+    let fontSize = 15;
+    try { const s = parseInt(localStorage.getItem(FONT_KEY) || '15', 10); if (s >= 12 && s <= 22) fontSize = s; } catch (e) {}
+    function applyFontSize() {
+      document.documentElement.style.setProperty('--note-scale', fontSize + 'px');
+      try { localStorage.setItem(FONT_KEY, String(fontSize)); } catch (e) {}
+    }
+    document.getElementById('fontMinusBtn').addEventListener('click', () => { fontSize = Math.max(12, fontSize - 1); applyFontSize(); });
+    document.getElementById('fontPlusBtn').addEventListener('click', () => { fontSize = Math.min(22, fontSize + 1); applyFontSize(); });
+    function goBack() { location.href = './index.html#sem3'; }
+    document.getElementById('backHomeBtn').addEventListener('click', goBack);
+    window.__studyHubHandleBack = function() { goBack(); return true; };
+    initTheme();
+    applyFontSize();
+  </script>
+</body>
+</html>

@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sem 2 English — Unit 1 Notes &amp; Grammar</title>
+  <meta name="theme-color" content="#047857" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Study Hub" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/png" href="./icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+  <link rel="stylesheet" href="./tailwind.css">
+  <style>
+    @font-face {
+      font-family: 'Inter';
+      font-style: normal;
+      font-weight: 400 800;
+      font-display: swap;
+      src: url('./inter-latin.woff2') format('woff2');
+    }
+    * { box-sizing: border-box; font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    html { scroll-behavior: smooth; }
+    html.dark { background-color: #0b1120; }
+    body { margin: 0; transition: background-color 0.2s ease, color 0.2s ease; -webkit-tap-highlight-color: transparent; overscroll-behavior-y: none; }
+    .dark body { background-color: #0b1120; color: #e2e8f0; }
+    .hide-scrollbar::-webkit-scrollbar { display: none; }
+    .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .note-prose { font-size: var(--note-scale, 15px); line-height: 1.7; }
+    .unit-heading {
+      border-left: 5px solid #0d9488;
+      background: linear-gradient(90deg, rgba(13, 148, 136, 0.12), transparent);
+      padding: 10px 14px;
+      border-radius: 0 12px 12px 0;
+      scroll-margin-top: 118px;
+    }
+    .dark .unit-heading { border-left-color: #2dd4bf; background: linear-gradient(90deg, rgba(45, 212, 191, 0.16), transparent); }
+    .summary-box {
+      background: #f0fdfa;
+      border: 1px solid #99f6e4;
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+    .dark .summary-box { background: rgba(17, 94, 89, 0.25); border-color: rgba(45, 212, 191, 0.35); }
+    .toc-row { display: block; padding: 10px 12px; border-bottom: 1px solid #e2e8f0; }
+    .dark .toc-row { border-bottom-color: #1e293b; }
+    .toc-row:last-child { border-bottom: none; }
+    table.study-table { width: 100%; border-collapse: collapse; overflow: hidden; border-radius: 12px; font-size: 0.9em; }
+    table.study-table th { background: #0f766e; color: #fff; text-align: left; padding: 9px 10px; font-weight: 700; }
+    .dark table.study-table th { background: #115e59; }
+    table.study-table td { padding: 8px 10px; border-bottom: 1px solid #e2e8f0; vertical-align: top; }
+    .dark table.study-table td { border-bottom-color: #334155; }
+    table.study-table tr:nth-child(even) td { background: #f8fafc; }
+    .dark table.study-table tr:nth-child(even) td { background: rgba(30, 41, 59, 0.5); }
+    table.study-table tr:last-child td { border-bottom: none; }
+    .q-title { font-weight: 700; color: #0f766e; margin-bottom: 4px; }
+    .dark .q-title { color: #5eead4; }
+    .note-tip { font-size: 0.85em; color: #92400e; background: #fef3c7; border-left: 3px solid #f59e0b; padding: 4px 8px; border-radius: 0 6px 6px 0; margin-top: 4px; }
+    .dark .note-tip { color: #fcd34d; background: rgba(120, 53, 15, 0.35); border-left-color: #fbbf24; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen antialiased">
+  <header class="sticky top-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-3xl mx-auto px-3 sm:px-5 h-14 flex items-center justify-between gap-2">
+      <button id="backHomeBtn" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-100 transition shrink-0">← Sem 2</button>
+      <div class="min-w-0 text-center">
+        <div class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white truncate">Sem 2 English Notes</div>
+        <div class="text-[10px] text-slate-500 dark:text-slate-400 truncate">Stories · WH-Questions · Grammar</div>
+      </div>
+      <div class="flex items-center gap-1 shrink-0">
+        <button id="fontMinusBtn" class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-bold">A-</button>
+        <button id="fontPlusBtn" class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-bold">A+</button>
+        <button id="themeBtn" class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-sm flex items-center justify-center"><span id="themeIcon">🌙</span></button>
+      </div>
+    </div>
+    <div class="max-w-3xl mx-auto px-3 sm:px-5 pb-2 flex items-center gap-1.5 overflow-x-auto hide-scrollbar">
+      <a href="#toc" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 whitespace-nowrap">Contents</a>
+      <a href="#living-dead" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-teal-100 dark:bg-teal-950/70 text-teal-800 dark:text-teal-300 whitespace-nowrap">1 · Living or Dead?</a>
+      <a href="#the-letter" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-cyan-100 dark:bg-cyan-950/70 text-cyan-800 dark:text-cyan-300 whitespace-nowrap">2 · The Letter</a>
+      <a href="#woodcutter" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-100 dark:bg-emerald-950/70 text-emerald-800 dark:text-emerald-300 whitespace-nowrap">3 · Woodcutter</a>
+      <a href="#wh-q" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-blue-100 dark:bg-blue-950/70 text-blue-800 dark:text-blue-300 whitespace-nowrap">4 · WH-Questions</a>
+      <a href="#modals" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-indigo-100 dark:bg-indigo-950/70 text-indigo-800 dark:text-indigo-300 whitespace-nowrap">5 · Modals</a>
+      <a href="#tenses" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-violet-100 dark:bg-violet-950/70 text-violet-800 dark:text-violet-300 whitespace-nowrap">6 · Tenses</a>
+    </div>
+  </header>
+
+  <main class="max-w-3xl mx-auto px-4 sm:px-5 py-5 pb-16 space-y-6 note-prose">
+    <section class="rounded-2xl p-5 sm:p-6 text-white shadow-sm bg-gradient-to-br from-teal-700 via-cyan-700 to-slate-800">
+      <div class="text-[10px] sm:text-[11px] font-bold uppercase tracking-widest text-teal-100/90 mb-2">B.Sc. Semester 2 · CNPF Dabhoi (SGGU)</div>
+      <h1 class="text-2xl sm:text-3xl font-extrabold leading-tight">English Notes — Clean Typed Edition</h1>
+      <p class="text-xs sm:text-sm text-teal-50/90 mt-2 leading-relaxed">Complete Unit 1 study edition with story summaries, Q&amp;As from your 8-page notebook, WH-Questions, Modal Auxiliaries &amp; Tenses.</p>
+    </section>
+
+    <section id="toc" class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden" style="scroll-margin-top:118px">
+      <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-800/80 text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">Contents</div>
+      <a href="#living-dead" class="toc-row"><span class="font-bold text-teal-700 dark:text-teal-400">1.</span> Living or Dead? — Rabindranath Tagore (Summary + 10 Q&amp;As)</a>
+      <a href="#the-letter" class="toc-row"><span class="font-bold text-teal-700 dark:text-teal-400">2.</span> The Letter — Dhumketu (Summary + 9 Q&amp;As)</a>
+      <a href="#woodcutter" class="toc-row"><span class="font-bold text-teal-700 dark:text-teal-400">3.</span> Short Story: The Honest Woodcutter</a>
+      <a href="#wh-q" class="toc-row"><span class="font-bold text-teal-700 dark:text-teal-400">4.</span> WH-Questions (One-Sentence Responses)</a>
+      <a href="#modals" class="toc-row"><span class="font-bold text-teal-700 dark:text-teal-400">5.</span> Grammar I: Modal Auxiliaries (1–30)</a>
+      <a href="#tenses" class="toc-row"><span class="font-bold text-teal-700 dark:text-teal-400">6.</span> Grammar II: Tenses (1–14)</a>
+    </section>
+
+    <!-- 1. Living or Dead? -->
+    <section id="living-dead" class="space-y-4">
+      <div class="unit-heading">
+        <div class="text-[10px] font-bold uppercase tracking-wider text-teal-700 dark:text-teal-300">Unit 1 · Short Story</div>
+        <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">1) Living or Dead? — Rabindranath Tagore</h2>
+      </div>
+
+      <div class="summary-box space-y-2.5 text-sm">
+        <div class="text-xs font-extrabold uppercase tracking-wider text-teal-800 dark:text-teal-300">Story Summary (Written 1892)</div>
+        <p>Kadambini is a childless widow living with her brother-in-law Saradasankar, a zamindar of Ranihat. With no parents or husband left, she devotes herself entirely to caring for Saradasankar’s young son. One night, her heart temporarily stops and she is mistakenly declared dead. Fearful of police trouble, four Brahmin servants rush her body to a hut near the burning ground to wait for firewood.</p>
+        <p>When Kadambini regains consciousness, two servants (Bidhu and Banmali) panic and flee, thinking she is a ghost. Later, all four servants find the empty bed and falsely report that her body has been cremated. Confused and believing she can never return home as a living woman, Kadambini walks away and seeks refuge at her childhood friend Jogmaya’s house in Nisindapur. After a month, Jogmaya’s husband Sripati visits Ranihat and discovers that Kadambini is officially dead. When Kadambini reveals her identity, Jogmaya faints in terror.</p>
+        <p>Heartbroken, Kadambini returns to Saradasankar’s house to see her beloved nephew. When the family refuses to believe she is alive—even after she strikes her forehead with a bronze vessel until it bleeds—she cries out, “I did not die!” and throws herself into the courtyard well, tragically proving she was alive by dying.</p>
+        <div class="pt-2 border-t border-teal-200 dark:border-teal-800/70 text-xs text-teal-900 dark:text-teal-200">
+          <strong>Key Characters:</strong> Kadambini · Saradasankar (brother-in-law) · Saradasankar’s young son · Jogmaya &amp; Sripati · Servants (Bidhu, Banmali, Nitai, Gurucharan).<br />
+          <strong>Themes:</strong> Widow isolation, superstition, identity vs. society.
+        </div>
+      </div>
+
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 space-y-4">
+        <div>
+          <div class="q-title">1. What was Kadambini’s relationship with the Saradasankar family?</div>
+          <p>Kadambini was the widow of Saradasankar’s younger brother. As per societal customs, she lived in her in-laws’ house, where she was dependent on them for shelter and support. She played a significant role in the household, particularly as a loving and caring figure to Saradasankar’s young son, whom she treated as her own child. However, despite her dedication, she had little personal identity or autonomy within the family.</p>
+        </div>
+        <div>
+          <div class="q-title">2. Why does Kadambini love her brother-in-law’s son so much?</div>
+          <p>Kadambini was a childless widow who found solace and purpose in caring for her brother-in-law’s son. She developed a deep emotional attachment to him, treating him as her own child and experiencing the joy of motherhood through him.</p>
+        </div>
+        <div>
+          <div class="q-title">3. Why did the servants go back to the house and say that they had burnt Kadambini’s body?</div>
+          <p>After Kadambini was mistakenly declared dead, the servants took her body to be cremated. However, when she unexpectedly woke up, they panicked and fled, assuming they had encountered a ghost. Out of fear and social pressure, they returned and falsely reported that the cremation had been completed.</p>
+        </div>
+        <div>
+          <div class="q-title">4. Why did Kadambini go to her friend’s house?</div>
+          <p>After regaining consciousness, Kadambini found herself unwelcome and feared by society. Seeking refuge, she went to her childhood friend’s house, hoping to find warmth and support. However, her presence frightened her friend’s family, reinforcing her isolation.</p>
+        </div>
+        <div>
+          <div class="q-title">5. How does the story reflect the mindset of society towards widows?</div>
+          <p>The story portrays the rigid and oppressive treatment of widows in traditional Indian society. Kadambini, despite being alive, is treated as a burden devoid of identity and value. Her struggle highlights the deep-rooted prejudices against widows, who were expected to live in the shadows of social norms.</p>
+        </div>
+        <div>
+          <div class="q-title">6. Explain Kadambini’s fear about returning to the home of Saradasankar.</div>
+          <p>Kadambini feared returning to Saradasankar’s home because she had been mistakenly declared dead. She knew that if she returned, she would not be accepted as a living person, but rather feared as a ghost. This fear stemmed from society’s superstitions and their rigid perception of life and death.</p>
+        </div>
+        <div>
+          <div class="q-title">7. Is the title “Living or Dead?” appropriate? Justify the title in your own words.</div>
+          <p>Yes, the title “Living or Dead?” is highly appropriate as it encapsulates the central conflict of the story—Kadambini’s struggle between life and death. Although she is physically alive, society refuses to accept her as a living person. She exists in a liminal state, neither fully accepted in the world of the living nor in the world of the dead. The title aptly reflects this dilemma.</p>
+        </div>
+        <div class="space-y-2">
+          <div class="q-title">8. Highlight the irony and pathos in the story.</div>
+          <div class="font-bold text-sm text-slate-800 dark:text-slate-100">Irony</div>
+          <ol class="list-decimal pl-5 space-y-1.5">
+            <li><strong>Alive yet treated as dead:</strong> The greatest irony in the story is that Kadambini is alive, but society refuses to accept her. She is physically present, yet everyone believes she is a ghost, reinforcing the idea that society’s perception can be stronger than reality.</li>
+            <li><strong>Death as proof of life:</strong> Kadambini ultimately chooses to jump into a well to prove she was truly alive—she dies to convince others that she existed.</li>
+            <li><strong>Fear of a harmless widow:</strong> Instead of welcoming Kadambini back with relief, people react with fear. Even though she poses no threat, their blind superstition turns a once-loving woman into a feared “ghost.”</li>
+            <li><strong>Servants’ lies:</strong> The servants, too frightened to tell the truth, falsely claim they have cremated Kadambini’s body. This ironic situation fuels the belief that she is a supernatural being.</li>
+          </ol>
+          <div class="font-bold text-sm text-slate-800 dark:text-slate-100 pt-1">Pathos</div>
+          <ol class="list-decimal pl-5 space-y-1.5">
+            <li><strong>Kadambini’s isolation:</strong> She is abandoned by her family and society simply because of a mistaken belief. The reader sympathizes with her desperate attempts to be accepted.</li>
+            <li><strong>Rejection by a friend:</strong> When Kadambini seeks refuge in her childhood friend’s house, even they refuse to believe she is alive. This deepens her sorrow and loneliness.</li>
+            <li><strong>Tragic fate of widows:</strong> The story reflects the sorrow of widows in traditional society—deprived of identity, rights, and love. Kadambini’s emotional pain mirrors the real-life suffering of countless women.</li>
+            <li><strong>Her final act:</strong> Kadambini’s desperate decision to jump into the well is heartbreaking. She is not seeking death, but trying to prove her existence, making her fate all the more tragic.</li>
+          </ol>
+        </div>
+        <div>
+          <div class="q-title">9. Why does Kadambini end her life by jumping into the well?</div>
+          <p>Kadambini realizes that she cannot convince society of her existence. She chooses to embrace death on her own terms by jumping into the well, proving that she was indeed alive—because only the living can die. This act is her final assertion of identity and defiance against societal rejection.</p>
+        </div>
+        <div>
+          <div class="q-title">10. Trace the journey of Kadambini from a loving, caring aunt to a dead, dreadful ghost.</div>
+          <p>Kadambini starts as a devoted widow who finds purpose in caring for her nephew. However, when she is mistakenly declared dead and abandoned, her existence becomes a cruel paradox—alive, yet unaccepted. Society’s fear isolates her, and even her attempt to seek solace in her friend fails. Finally, unable to bear her tragic fate, she chooses to end her life, proving that she was living all along. The story masterfully critiques societal attitudes toward widows, superstition, and the rigid boundaries between life and death.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. The Letter -->
+    <section id="the-letter" class="space-y-4">
+      <div class="unit-heading">
+        <div class="text-[10px] font-bold uppercase tracking-wider text-teal-700 dark:text-teal-300">Unit 1 · Short Story</div>
+        <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">2) The Letter — Dhumketu</h2>
+      </div>
+
+      <div class="summary-box space-y-2.5 text-sm">
+        <div class="text-xs font-extrabold uppercase tracking-wider text-teal-800 dark:text-teal-300">Story Summary</div>
+        <p>Coachman Ali, once a famous and ruthless hunter, undergoes a profound change of heart when his only daughter, Mariam, marries a soldier and moves far away to Punjab. Experiencing the deep pain of separation for the first time, Ali realizes the suffering he once caused innocent birds and animals, and gives up hunting forever.</p>
+        <p>For five long years, poor and lonely, Ali walks to the post office every single morning in all weather, sitting quietly in a corner with unshakable hope of receiving a letter from Mariam. The clerks and the postmaster routinely mock and dismiss him as a nuisance. One day, weak and close to death, Ali gives his five guineas to the clerk Lakshmi Das, begging him to deliver Mariam’s letter to his grave if it ever arrives after he is gone.</p>
+        <p>Months later, the postmaster’s own daughter falls ill in another town. As he waits anxiously for news, he finally understands Ali’s agony. One morning he discovers a letter addressed to Coachman Ali and feels deep remorse. When Lakshmi Das informs him that Ali died three months earlier, the humbled postmaster goes with Lakshmi Das to place Mariam’s letter respectfully on Ali’s grave—realizing that every letter carries a living human heart.</p>
+        <div class="pt-2 border-t border-teal-200 dark:border-teal-800/70 text-xs text-teal-900 dark:text-teal-200">
+          <strong>Key Characters:</strong> Coachman Ali · Mariam (daughter) · The Postmaster · Lakshmi Das (post office clerk).<br />
+          <strong>Themes:</strong> Parental love, patience &amp; faith, suffering and empathy.
+        </div>
+      </div>
+
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 space-y-4">
+        <div>
+          <div class="q-title">1. Who was Ali? Where did he go daily?</div>
+          <p>Ali was an old hunter who later became a devoted father. He went to the post office daily, waiting for a letter from his daughter, Mariam.</p>
+        </div>
+        <div>
+          <div class="q-title">2. Why did Ali give up hunting?</div>
+          <p>Ali gave up hunting after realizing the pain of separation when his daughter got married and left him. He understood the suffering he had inflicted on innocent animals.</p>
+        </div>
+        <div>
+          <div class="q-title">3. How do you know Ali was a familiar figure at the post office?</div>
+          <p>Ali was a familiar figure at the post office because he had been visiting it every single day for five years, waiting for a letter from his daughter, Mariam. The post office staff, including the clerks and the postmaster, knew him well and often mocked or dismissed him. His routine of sitting quietly in a corner, filled with hope and patience, made him a well-known presence in the post office.</p>
+        </div>
+        <div>
+          <div class="q-title">4. What impression do you form of the postmaster after reading the story “The Letter”?</div>
+          <p>The postmaster initially appears as an indifferent and impatient man who lacks empathy for Ali’s pain. He dismisses Ali as a nuisance and does not understand his deep longing for a letter from his daughter. However, his attitude changes when he experiences the same anxiety while waiting for news from his own daughter. This personal experience makes him realize Ali’s suffering, leading to regret and sympathy. Ultimately, the postmaster’s transformation highlights the theme that one truly understands another’s pain only when they go through it themselves.</p>
+        </div>
+        <div>
+          <div class="q-title">5. Why, according to Dhumketu, was the post office a sacred place for Ali?</div>
+          <p>For Ali, the post office was sacred because it was the only place where he could hope to receive a letter from his daughter, whom he dearly missed. It symbolized his faith, love, and patience.</p>
+        </div>
+        <div>
+          <div class="q-title">6. Why did Ali go to the post office every day?</div>
+          <p>Ali went to the post office every day with the hope of receiving a letter from his daughter, Mariam, despite never receiving one in five years.</p>
+        </div>
+        <div>
+          <div class="q-title">7. Who was Lakshmi Das? Why did Ali give him money?</div>
+          <p>Lakshmi Das was a clerk at the post office. Ali gave him money to ensure that if his letter arrived after his death, it would still reach him.</p>
+        </div>
+        <div>
+          <div class="q-title">8. Justify the title “The Letter”.</div>
+          <p>The title “The Letter” is justified because the entire story revolves around Ali’s unwavering hope for a letter from his daughter and the postmaster’s realization of its emotional significance. The letter symbolizes love, patience, and human emotions.</p>
+        </div>
+        <div>
+          <div class="q-title">9. How did the postmaster’s attitude towards Ali eventually change?</div>
+          <p>The postmaster initially dismissed Ali as an old fool. However, when he himself anxiously waited for a letter from his own daughter, he realized Ali’s pain and became remorseful for his past insensitivity.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. The Honest Woodcutter -->
+    <section id="woodcutter" class="space-y-4">
+      <div class="unit-heading">
+        <div class="text-[10px] font-bold uppercase tracking-wider text-teal-700 dark:text-teal-300">Short Story</div>
+        <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">3) The Honest Woodcutter</h2>
+      </div>
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 space-y-3">
+        <p class="text-xs italic text-slate-500 dark:text-slate-400">Note: Opening paragraphs added to complete the classic fable; the ending matches page 6 of your scanned PDF.</p>
+        <p>Once upon a time, a poor woodcutter lived near a thick forest. Every day he went into the woods to cut trees and sold the firewood in the village to earn his living. One afternoon, while cutting a tree near a deep river, his old iron axe slipped from his hands and fell into the water. Having no money to buy another axe, the poor man sat by the riverbank and began to weep bitterly.</p>
+        <p>Hearing his cries, the river god appeared and asked why he was sad. The woodcutter told him that he had lost his only iron axe in the river. The god decided to help him. He dived into the river and came back with a golden axe. “Is this your axe?” he asked.</p>
+        <p>The woodcutter looked at the shiny golden axe but shook his head and said, “No, this is not mine.” Finally, the god dived once more and brought back the woodcutter’s old iron axe. The woodcutter’s face lit up with joy. “Yes! This is my axe,” he said happily.</p>
+        <p>The god was very pleased with the woodcutter’s honesty. As a reward, he gave him not only his iron axe but also the gold and silver axes. The woodcutter thanked the god and went home happily, living a prosperous life thereafter.</p>
+        <div class="pt-2 border-t border-slate-200 dark:border-slate-800 font-bold text-teal-700 dark:text-teal-400">Moral: Honesty is always rewarded.</div>
+      </div>
+    </section>
+
+    <!-- 4. WH-Questions -->
+    <section id="wh-q" class="space-y-4">
+      <div class="unit-heading">
+        <div class="text-[10px] font-bold uppercase tracking-wider text-teal-700 dark:text-teal-300">Communication</div>
+        <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">4) WH-Questions (Responses in One Sentence)</h2>
+      </div>
+      <p class="text-xs text-slate-600 dark:text-slate-400">Covering: <em>what, when, where, which, who, whom, whose, how</em> (notebook examples below).</p>
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-x-auto">
+        <table class="study-table">
+          <thead>
+            <tr><th>WH-Word</th><th>Question</th><th>Response</th></tr>
+          </thead>
+          <tbody>
+            <tr><td rowspan="7" class="font-bold">Who</td><td>Who is that?</td><td>That is our new teacher.</td></tr>
+            <tr><td>Who is he?</td><td>He is my friend.</td></tr>
+            <tr><td>Who are you?</td><td>I’m Rahul; I am a student.</td></tr>
+            <tr><td>Who did you invite to your party?</td><td>I invited Manoj, Rahul, and Abdul to the party.</td></tr>
+            <tr><td>Who is your best friend?</td><td>My best friend is Paresh.</td></tr>
+            <tr><td>Who is the sarpanch in your village?</td><td>Mr. Raju Rastogi is the sarpanch in my village.</td></tr>
+            <tr><td>Who is your favorite teacher?</td><td>My PT teacher is my favorite teacher.</td></tr>
+            <tr><td rowspan="6" class="font-bold">What</td><td>What is your favorite movie?</td><td>I love <em>The Shawshank Redemption</em>.</td></tr>
+            <tr><td>What did you do last night?</td><td>I did my homework.</td></tr>
+            <tr><td>What time is it?</td><td>It is 12 o’clock.</td></tr>
+            <tr><td>What do you want?</td><td>I want an ice cream.</td></tr>
+            <tr><td>What is the name of your village?</td><td>Dabhoi is the name of my village.</td></tr>
+            <tr><td>What time does the show start?</td><td>It starts at 8:00 PM.</td></tr>
+            <tr><td rowspan="3" class="font-bold">Where</td><td>Where do you come from?</td><td>I come from Vadodara.</td></tr>
+            <tr><td>Where do you live?</td><td>I live in Dabhoi.</td></tr>
+            <tr><td>Where is your school?</td><td>It’s on Sinor Road.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 5. Modal Auxiliaries -->
+    <section id="modals" class="space-y-4">
+      <div class="unit-heading">
+        <div class="text-[10px] font-bold uppercase tracking-wider text-teal-700 dark:text-teal-300">Grammar · I</div>
+        <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">5) Modal Auxiliaries (1–30)</h2>
+      </div>
+      <p class="text-xs text-slate-600 dark:text-slate-400">Choose the correct modal from the bracket (reordered so 1–27 precede 28–30).</p>
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm">
+        <div><strong>1)</strong> I <strong>will</strong> come.</div>
+        <div><strong>2)</strong> I say you <strong>shall</strong> not go.</div>
+        <div><strong>3)</strong> I promise I <strong>shall</strong> give you a reward.</div>
+        <div><strong>4)</strong> I <strong>will</strong> win the match.</div>
+        <div><strong>5)</strong> He does not <strong>need</strong> rest.</div>
+        <div><strong>6)</strong> How <strong>dare</strong> you speak like this!</div>
+        <div><strong>7)</strong> We <strong>should</strong> obey our parents.</div>
+        <div><strong>8)</strong> If it <strong>should</strong> rain, we shall cancel the match.</div>
+        <div><strong>9)</strong> <strong>Would</strong> you lend me your book?</div>
+        <div><strong>10)</strong> I <strong>could</strong> swim across the river when I was young.</div>
+        <div><strong>11)</strong> Anyone <strong>can</strong> make a mistake.</div>
+        <div><strong>12)</strong> He <strong>may</strong> step down as a minister.<div class="note-tip">Notebook says “minister” — likely meant “mistake.”</div></div>
+        <div><strong>13)</strong> I <strong>might</strong> participate in the competition.</div>
+        <div><strong>14)</strong> <strong>Could</strong> you call him this weekend?</div>
+        <div><strong>15)</strong> Police <strong>must</strong> participate in the competition.</div>
+        <div><strong>16)</strong> You <strong>should</strong> have told about your financial loss.</div>
+        <div><strong>17)</strong> We <strong>should</strong> consult the doctor.</div>
+        <div><strong>18)</strong> The boy <strong>dare</strong> not enter the principal’s room.</div>
+        <div><strong>19)</strong> You <strong>must</strong> obey the laws.</div>
+        <div><strong>20)</strong> <strong>Would</strong> you please inform him about the event?</div>
+        <div><strong>21)</strong> The breeze is cool; it <strong>may</strong> rain soon.</div>
+        <div><strong>22)</strong> <strong>May</strong> he live long!</div>
+        <div><strong>23)</strong> <strong>Could</strong> I speak to the director?</div>
+        <div><strong>24)</strong> We all are sure you <strong>will</strong> pass.</div>
+        <div><strong>25)</strong> They <strong>could</strong> finish this work yesterday.</div>
+        <div><strong>26)</strong> Be careful lest you <strong>should</strong> fail.</div>
+        <div><strong>27)</strong> You <strong>may</strong> go now.</div>
+        <div><strong>28)</strong> You <strong>ought to</strong> work hard if you want to pass.</div>
+        <div><strong>29)</strong> <strong>Can</strong> I write to him?</div>
+        <div><strong>30)</strong> The film <strong>ought to</strong> be a great success.</div>
+      </div>
+    </section>
+
+    <!-- 6. Tenses -->
+    <section id="tenses" class="space-y-4">
+      <div class="unit-heading">
+        <div class="text-[10px] font-bold uppercase tracking-wider text-teal-700 dark:text-teal-300">Grammar · II</div>
+        <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">6) Tenses (Sentences 1–14)</h2>
+      </div>
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm">
+        <div><strong>1)</strong> We <strong>pray</strong> to God daily.</div>
+        <div><strong>2)</strong> My family always <strong>helps</strong> me.</div>
+        <div><strong>3)</strong> Sita <strong>sings</strong> a song every evening.</div>
+        <div><strong>4)</strong> Either Ram or Lakshman <strong>knows</strong> English very well.</div>
+        <div><strong>5)</strong> India seldom <strong>wins</strong> the match.</div>
+        <div><strong>6)</strong> Karan <strong>is teaching</strong> English now.</div>
+        <div><strong>7)</strong> Look! Manju <strong>is singing</strong> a song.</div>
+        <div><strong>8)</strong> Look! The sun <strong>is rising</strong> over the hills.</div>
+        <div><strong>9)</strong> You <strong>are not making</strong> food now.</div>
+        <div><strong>10)</strong> Gayatri <strong>has come</strong> to college just now.</div>
+        <div><strong>11)</strong> Look at the black clouds. It <strong>is going to rain</strong>.</div>
+        <div><strong>12)</strong> My work <strong>has just been finished</strong> by me.<div class="note-tip">Notebook says “has just finished” — passive needs “been.”</div></div>
+        <div><strong>13)</strong> They <strong>have not yet come</strong>.</div>
+        <div><strong>14)</strong> She <strong>has just poured</strong> water into the pot.<div class="note-tip">Word order corrected from “just has poured.”</div></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const THEME_KEY = 'daxesh_bsc_study_theme';
+    const FONT_KEY = 'daxesh_studyhub_note_font';
+    const isAndroidApp = typeof window.StudyHubAndroid === 'object' && window.StudyHubAndroid !== null;
+    function syncAndroidTheme(isDark) {
+      if (isAndroidApp && typeof window.StudyHubAndroid.setTheme === 'function') {
+        try { window.StudyHubAndroid.setTheme(!!isDark); } catch (e) {}
+      }
+    }
+    function initTheme() {
+      let isDark = false;
+      try {
+        if (localStorage.getItem(THEME_KEY) === 'dark') {
+          document.documentElement.classList.add('dark');
+          document.getElementById('themeIcon').textContent = '☀️';
+          isDark = true;
+        }
+      } catch (e) {}
+      syncAndroidTheme(isDark);
+    }
+    document.getElementById('themeBtn').addEventListener('click', () => {
+      const isDark = document.documentElement.classList.toggle('dark');
+      document.getElementById('themeIcon').textContent = isDark ? '☀️' : '🌙';
+      try { localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light'); } catch (e) {}
+      syncAndroidTheme(isDark);
+    });
+    let fontSize = 15;
+    try { const s = parseInt(localStorage.getItem(FONT_KEY) || '15', 10); if (s >= 12 && s <= 22) fontSize = s; } catch (e) {}
+    function applyFontSize() {
+      document.documentElement.style.setProperty('--note-scale', fontSize + 'px');
+      try { localStorage.setItem(FONT_KEY, String(fontSize)); } catch (e) {}
+    }
+    document.getElementById('fontMinusBtn').addEventListener('click', () => { fontSize = Math.max(12, fontSize - 1); applyFontSize(); });
+    document.getElementById('fontPlusBtn').addEventListener('click', () => { fontSize = Math.min(22, fontSize + 1); applyFontSize(); });
+    function goBack() { location.href = './index.html#sem2'; }
+    document.getElementById('backHomeBtn').addEventListener('click', goBack);
+    window.__studyHubHandleBack = function() { goBack(); return true; };
+    initTheme();
+    applyFontSize();
+  </script>
+</body>
+</html>
