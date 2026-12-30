@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sem 6 Botany — Plant Anatomy &amp; Ecology Notes</title>
+  <meta name="theme-color" content="#047857" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Study Hub" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/png" href="./icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+  <link rel="stylesheet" href="./tailwind.css">
+  <style>
+    @font-face { font-family: 'Inter'; font-style: normal; font-weight: 400 800; font-display: swap; src: url('./inter-latin.woff2') format('woff2'); }
+    * { box-sizing: border-box; font-family: 'Inter', 'Noto Sans Gujarati', system-ui, -apple-system, sans-serif; }
+    html { scroll-behavior: smooth; }
+    html.dark { background-color: #0b1120; }
+    body { margin: 0; transition: background-color 0.2s ease, color 0.2s ease; -webkit-tap-highlight-color: transparent; overscroll-behavior-y: none; }
+    .dark body { background-color: #0b1120; color: #e2e8f0; }
+    .hide-scrollbar::-webkit-scrollbar { display: none; }
+    .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .note-prose { font-size: var(--note-scale, 15px); line-height: 1.72; }
+    .unit-heading {
+      border-left: 5px solid #059669;
+      background: linear-gradient(90deg, rgba(5, 150, 105, 0.14), transparent);
+      padding: 10px 14px; border-radius: 0 12px 12px 0; scroll-margin-top: 118px;
+    }
+    .dark .unit-heading { border-left-color: #34d399; background: linear-gradient(90deg, rgba(52, 211, 153, 0.16), transparent); }
+    .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 14px 16px; }
+    .dark .card { background: #0f172a; border-color: #1e293b; }
+    .tip-box {
+      background: #fffbeb; border: 1px solid #fde68a; border-left: 4px solid #f59e0b;
+      border-radius: 10px; padding: 9px 12px; font-size: 0.9em; color: #92400e;
+    }
+    .dark .tip-box { background: rgba(120,53,15,0.28); border-color: rgba(245,158,11,0.38); border-left-color: #fbbf24; color: #fde68a; }
+    .mini-card { background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 10px; padding: 10px 12px; font-size: 0.88em; }
+    .dark .mini-card { background: rgba(6,78,59,0.25); border-color: rgba(52,211,153,0.3); }
+    .toc-row { display: block; padding: 10px 12px; border-bottom: 1px solid #e2e8f0; }
+    .dark .toc-row { border-bottom-color: #1e293b; }
+    .toc-row:last-child { border-bottom: none; }
+    table.study-table { width: 100%; border-collapse: collapse; font-size: 0.88em; }
+    table.study-table th { background: #065f46; color: #fff; text-align: left; padding: 9px 10px; font-weight: 700; }
+    table.study-table td { padding: 8px 10px; border-bottom: 1px solid #e2e8f0; vertical-align: top; }
+    .dark table.study-table td { border-bottom-color: #334155; }
+    table.study-table tr:nth-child(even) td { background: #f8fafc; }
+    .dark table.study-table tr:nth-child(even) td { background: rgba(30,41,59,0.5); }
+    table.study-table tr:last-child td { border-bottom: none; }
+    .unit-anchor { scroll-margin-top: 118px; }
+    .step-pill { background: #ecfdf5; border: 1px solid #a7f3d0; border-radius: 10px; padding: 8px 10px; text-align: center; font-size: 0.82em; }
+    .dark .step-pill { background: rgba(6,78,59,0.3); border-color: rgba(52,211,153,0.35); }
+    svg text { font-family: 'Inter', 'Noto Sans Gujarati', system-ui, sans-serif; }
+    .dark svg .svg-lbl { fill: #e2e8f0; }
+    .dark svg .svg-line { stroke: #94a3b8; }
+    .dark svg .svg-bg { fill: #0f172a; stroke: #334155; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen antialiased">
+  <header class="sticky top-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-3xl mx-auto px-3 sm:px-5 h-14 flex items-center justify-between gap-2">
+      <button id="backHomeBtn" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-100 transition shrink-0">← Sem 6</button>
+      <div class="min-w-0 text-center">
+        <div class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white truncate">Sem 6 Botany Notes</div>
+        <div class="text-[10px] text-slate-500 dark:text-slate-400 truncate">Plant Anatomy &amp; Ecology · Gujarati + English</div>
+      </div>
+      <div class="flex items-center gap-1 shrink-0">
+        <button id="fontMinusBtn" class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-bold">A-</button>
+        <button id="fontPlusBtn" class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-bold">A+</button>
+        <button id="themeBtn" class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-sm flex items-center justify-center"><span id="themeIcon">🌙</span></button>
+      </div>
+    </div>
+    <div class="max-w-3xl mx-auto px-3 sm:px-5 pb-2 flex items-center gap-1.5 overflow-x-auto hide-scrollbar">
+      <a href="#toc" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 whitespace-nowrap">Overview</a>
+      <a href="#u1q1" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-100 dark:bg-emerald-950/70 text-emerald-800 dark:text-emerald-300 whitespace-nowrap">U1 · Meristem &amp; Tunica</a>
+      <a href="#u1q3" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-green-100 dark:bg-green-950/70 text-green-800 dark:text-green-300 whitespace-nowrap">U1 · Tissues</a>
+      <a href="#u1q4" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-teal-100 dark:bg-teal-950/70 text-teal-800 dark:text-teal-300 whitespace-nowrap">U1 · Phloem &amp; Hair</a>
+      <a href="#u1q6" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-cyan-100 dark:bg-cyan-950/70 text-cyan-800 dark:text-cyan-300 whitespace-nowrap">U1 · Salvadora</a>
+      <a href="#u2" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-blue-100 dark:bg-blue-950/70 text-blue-800 dark:text-blue-300 whitespace-nowrap">U2 · MAB &amp; EIA</a>
+      <a href="#u2q3" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-100 dark:bg-amber-950/70 text-amber-800 dark:text-amber-300 whitespace-nowrap">Cheat Sheet</a>
+    </div>
+  </header>
+
+  <main class="max-w-3xl mx-auto px-4 sm:px-5 py-5 pb-16 space-y-5 note-prose">
+    <section class="rounded-2xl p-5 sm:p-6 text-white shadow-sm bg-gradient-to-br from-emerald-800 via-green-700 to-teal-700">
+      <div class="text-[10px] sm:text-[11px] font-bold uppercase tracking-widest text-emerald-100/90 mb-2">B.Sc. Semester-6 • Botany (વનસ્પતિશાસ્ત્ર)</div>
+      <h1 class="text-2xl sm:text-3xl font-extrabold leading-tight">Plant Anatomy &amp; Ecology — Easy Clean Notes</h1>
+      <p class="text-xs sm:text-sm text-emerald-50/90 mt-2 leading-relaxed">તમારી 21-પેજની સ્કેન કરેલી નોટબુક (41 પેજ) માંથી બનાવેલી સરળ, રંગીન અને પરીક્ષામાં ઝડપથી યાદ રહે તેવી ટાઈપ્ડ આવૃત્તિ — આકૃતિઓ, તુલનાત્મક કોષ્ટકો અને “Easy Memory Tip” સાથે.</p>
+    </section>
+
+    <section class="grid grid-cols-3 gap-2.5">
+      <div class="card p-3">
+        <div class="text-[10px] text-slate-500 dark:text-slate-400">કુલ એકમો</div>
+        <div class="text-xs sm:text-sm font-bold text-emerald-700 dark:text-emerald-400 mt-0.5">2 Units</div>
+      </div>
+      <div class="card p-3">
+        <div class="text-[10px] text-slate-500 dark:text-slate-400">ભાષા શૈલી</div>
+        <div class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white mt-0.5">ગુજ + Eng</div>
+      </div>
+      <div class="card p-3">
+        <div class="text-[10px] text-slate-500 dark:text-slate-400">મૂળ નોટબુક</div>
+        <div class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white mt-0.5">41 Pages</div>
+      </div>
+    </section>
+
+    <section id="toc" class="unit-anchor bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden">
+      <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-800/80 text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">અનુક્રમણિકા (Table of Contents)</div>
+      <a href="#u1q1" class="toc-row"><strong class="text-emerald-700 dark:text-emerald-400">U1 Q-1 &amp; Q-2:</strong> વર્ધનશીલ પેશી • ટ્યુનિકા-કોર્પસ સિદ્ધાંત (Schmidt, 1924)</a>
+      <a href="#u1q3" class="toc-row"><strong class="text-emerald-700 dark:text-emerald-400">U1 Q-3:</strong> સ્થૂલકોણોતક (Collenchyma) &amp; દૃઢોતક (Sclerenchyma)</a>
+      <a href="#u1q4" class="toc-row"><strong class="text-emerald-700 dark:text-emerald-400">U1 Q-4 &amp; Q-5:</strong> અન્નવાહક પેશી (Phloem) &amp; રોમ (Trichomes)</a>
+      <a href="#u1q6" class="toc-row"><strong class="text-emerald-700 dark:text-emerald-400">U1 Q-6:</strong> સાલ્વાડોરા (Salvadora) માં અસંગત દ્વિતીય વૃદ્ધિ</a>
+      <a href="#u2" class="toc-row"><strong class="text-emerald-700 dark:text-emerald-400">U2 Q-1 &amp; Q-2:</strong> MAB (UNESCO, 1971) &amp; EIA (2006)</a>
+      <a href="#u2q3" class="toc-row"><strong class="text-emerald-700 dark:text-emerald-400">U2 Q-3 + Cheat Sheet:</strong> વનસ્પતિ સમુદાય અભ્યાસ પદ્ધતિઓ &amp; Last-Minute Box</a>
+    </section>
+
+    <div class="tip-box">
+      <strong>પરીક્ષા પાસ કરવાની સરળ ટ્રિક (Botany Allergy Cure Plan!):</strong> જો આખું યાદ ન રહે, તો પહેલા આ 5 સૌથી સહેલા અને વધુ માર્ક્સ આપતા ટોપિક પાકા કરી લો:
+      <ol class="list-decimal pl-5 mt-1 space-y-0.5 text-sm">
+        <li>વર્ધનશીલ પેશીના લક્ષણો (ફક્ત 8–10 ટૂંકા પોઈન્ટ — ફ્રી માર્ક્સ!).</li>
+        <li>ટ્યુનિકા-કોર્પસ સિદ્ધાંત + નાની આકૃતિ (Tunica = બહાર, Corpus = અંદર).</li>
+        <li>સ્થૂલકોણોતક vs દૃઢોતક કોષ્ટક (જીવંત vs મૃત).</li>
+        <li>MAB (1971) ના 3 ઝોન (Core, Buffer, Transition) અને EIA (2006) ના તબક્કાઓ.</li>
+        <li>Quadrat અને Transect પદ્ધતિ (બસ 3 નાની આકૃતિ દોરો, માર્ક્સ પાક્કા!).</li>
+      </ol>
+    </div>
+
+    <!-- UNIT 1 -->
+    <section id="u1q1" class="unit-anchor space-y-4">
+      <div class="unit-heading"><h2 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">Unit 1: વનસ્પતિ અંતઃસ્થ રચના (Plant Anatomy)</h2></div>
+
+      <div class="card space-y-2.5">
+        <h3 class="font-bold text-emerald-800 dark:text-emerald-300">Q-1. વર્ધનશીલ પેશીના લક્ષણો (Characteristics of Meristematic Tissue)</h3>
+        <p class="text-sm">જે પેશીના કોષો સતત વિભાજન પામવાની શક્તિ ધરાવે અને વનસ્પતિની વૃદ્ધિ કરે તેને <strong>વર્ધનશીલ પેશી (Meristem)</strong> કહે છે.</p>
+        <ul class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 list-disc pl-5 text-sm">
+          <li><strong>સતત વિભાજન:</strong> કોષો સક્રિય રીતે વિભાજિત થાય છે.</li>
+          <li><strong>પાતળી કોષદીવાલ:</strong> માત્ર સેલ્યુલોઝની બનેલી પાતળી દીવાલ.</li>
+          <li><strong>આકાર:</strong> સામાન્ય રીતે ગોળાકાર, અંડાકાર અથવા બહુકોણીય.</li>
+          <li><strong>ઘટ્ટ જીવરસ (Dense cytoplasm):</strong> કોષરસ ભરેલો હોય છે.</li>
+          <li><strong>મોટું કોષકેન્દ્ર:</strong> મધ્યમાં સ્પષ્ટ અને પ્રમાણમાં મોટું કોષકેન્દ્ર.</li>
+          <li><strong>રસધાની (Vacuole):</strong> સામાન્ય રીતે ગેરહાજર (અથવા અત્યંત નાની).</li>
+          <li><strong>આંતરકોષીય અવકાશ:</strong> કોષો વચ્ચે જગ્યા હોતી નથી (સઘન ગોઠવણી).</li>
+          <li><strong>હરિતકણ &amp; સંચિત ખોરાક:</strong> પ્રકાશસંશ્લેષી રંજકદ્રવ્યો અને સ્ટાર્ચ/ચરબી હોતા નથી.</li>
+          <li><strong>ચયાપચય દર:</strong> ખૂબ જ ઊંચો હોય છે.</li>
+          <li><strong>વિભેદન:</strong> પાછળથી આ કોષો સ્થાયી પેશીઓમાં ફેરવાય છે.</li>
+        </ul>
+        <div class="tip-box"><strong>Easy Memory Tip:</strong> “નાના, પાતળા, સતત ભાગ પાડતા કોષો — જેનામાં ન જગ્યા (no space), ન ખાલી ટાંકી (no vacuole), ન ખોરાક (no stored food)!”</div>
+      </div>
+
+      <div class="card space-y-3">
+        <h3 class="font-bold text-emerald-800 dark:text-emerald-300">Q-2. ટ્યુનિકા-કોર્પસ સિદ્ધાંત (Tunica-Corpus Theory) — Schmidt (1924)</h3>
+        <p class="text-sm">પ્રરોહાગ્ર (Shoot Apex) ની રચના સમજાવવા માટે શ્મિટ (Schmidt, 1924) દ્વારા આ સિદ્ધાંત આપવામાં આવ્યો. તેના મુજબ પ્રરોહાગ્ર બે સ્પષ્ટ પ્રદેશોમાં વહેંચાયેલો છે:</p>
+        <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700">
+          <table class="study-table">
+            <thead><tr><th>પ્રદેશ (Zone)</th><th>સ્થાન &amp; સ્તર</th><th>વિભાજનની રીત</th><th>શું બનાવે છે?</th></tr></thead>
+            <tbody>
+              <tr><td class="font-semibold">ટ્યુનિકા (Tunica)</td><td>બહારનું સ્તર (1 થી 5 સ્તરો), નાના કોષો</td><td>માત્ર અરિય / લંબરૂપ (Anticlinal) — ક્ષેત્રફળ વધારે</td><td>અધિસ્તર (Epidermis)</td></tr>
+              <tr><td class="font-semibold">કોર્પસ (Corpus)</td><td>અંદરનો મધ્ય પ્રદેશ, મોટા કોષો</td><td>બધી દિશાઓમાં (Anticlinal + Periclinal) — કદ વધારે</td><td>બાહ્યક, વાહકપેશી, મજ્જા</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Inline SVG: Tunica-Corpus -->
+        <div>
+          <svg viewBox="0 0 420 190" class="w-full max-w-md mx-auto block" role="img" aria-label="Tunica-Corpus Shoot Apex Diagram">
+            <rect x="0" y="0" width="420" height="190" rx="12" fill="#f8fafc" stroke="#cbd5e1" class="svg-bg" />
+            <!-- Leaf primordia -->
+            <path d="M 60 155 Q 72 95 102 108 Q 124 120 120 155 Z" fill="#bbf7d0" stroke="#15803d" stroke-width="1.6" />
+            <path d="M 360 155 Q 348 95 318 108 Q 296 120 300 155 Z" fill="#bbf7d0" stroke="#15803d" stroke-width="1.6" />
+            <!-- Outer Tunica dome -->
+            <path d="M 120 155 Q 124 44 210 44 Q 296 44 300 155 Z" fill="#86efac" stroke="#065f46" stroke-width="2" />
+            <!-- Inner Tunica L2 -->
+            <path d="M 134 155 Q 138 60 210 60 Q 282 60 286 155 Z" fill="#bbf7d0" stroke="#059669" stroke-width="1.2" stroke-dasharray="4,2" />
+            <!-- Corpus core -->
+            <path d="M 148 155 Q 152 80 210 80 Q 268 80 272 155 Z" fill="#fef3c7" stroke="#d97706" stroke-width="1.8" />
+            <!-- Labels -->
+            <text x="210" y="34" text-anchor="middle" font-size="11" font-weight="700" fill="#065f46" class="svg-lbl">Tunica (બહારનું સ્તર - L₁, L₂)</text>
+            <text x="210" y="114" text-anchor="middle" font-size="12" font-weight="800" fill="#b45309">CORPUS</text>
+            <text x="210" y="131" text-anchor="middle" font-size="9.5" font-weight="600" fill="#92400e">(બધી દિશામાં વિભાજન)</text>
+            <text x="58" y="172" text-anchor="middle" font-size="9.5" font-weight="600" fill="#166534" class="svg-lbl">પર્ણઆદિ (Leaf Primordium)</text>
+            <text x="360" y="172" text-anchor="middle" font-size="9.5" font-weight="600" fill="#166534" class="svg-lbl">પર્ણઆદિ (Leaf Primordium)</text>
+          </svg>
+          <p class="text-[11px] text-center text-slate-500 dark:text-slate-400 mt-1">આકૃતિ 1: પ્રરોહાગ્ર (Shoot Apex) નો ટ્યુનિકા-કોર્પસ સિદ્ધાંત (Schmidt, 1924)</p>
+        </div>
+
+        <div class="text-sm space-y-1">
+          <div class="font-bold text-slate-800 dark:text-slate-100">અન્ય વૈજ્ઞાનિકોના મુખ્ય યોગદાન (ટૂંકા પ્રશ્નો માટે):</div>
+          <ul class="list-disc pl-5 space-y-0.5">
+            <li><strong>Foster (1939):</strong> અનાવૃતબીજધારી (Gymnosperms) માં ટ્યુનિકા-કોર્પસ ભેદ સ્પષ્ટ નથી.</li>
+            <li><strong>T. M. Sussex (1955):</strong> બટાકાના પ્રરોહાગ્ર પર પ્રયોગો કરી કોર્પસની ભૂમિકા બતાવી.</li>
+            <li><strong>R. A. Popham &amp; A. P. Chan (1950):</strong> Mantle-Core સિદ્ધાંત આપ્યો (બહારનું આવરણ = Mantle, અંદર = Core).</li>
+            <li><strong>M. Guttenberg (1960):</strong> પ્રરોહાગ્રના વિવિધ વિભાજન પ્રદેશો સમજાવ્યા.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Q3 -->
+    <section id="u1q3" class="unit-anchor space-y-4">
+      <div class="unit-heading"><h2 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">Q-3. સ્થૂલકોણોતક (Collenchyma) vs દૃઢોતક (Sclerenchyma)</h2></div>
+      <div class="card space-y-3">
+        <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700">
+          <table class="study-table">
+            <thead><tr><th>લક્ષણ</th><th>સ્થૂલકોણોતક (Collenchyma)</th><th>દૃઢોતક (Sclerenchyma)</th></tr></thead>
+            <tbody>
+              <tr><td class="font-semibold">કોષોની સ્થિતિ</td><td><strong>જીવંત (Living)</strong> — જીવરસ અને કોષકેન્દ્ર હાજર</td><td><strong>મૃત (Dead)</strong> — જીવરસનો અભાવ, પોલાણ (lumen)</td></tr>
+              <tr><td class="font-semibold">કોષદીવાલ</td><td>અસમાન જાડી — સેલ્યુલોઝ + હેમિસેલ્યુલોઝ + પેક્ટિન</td><td>એકસમાન જાડી — <strong>લિગ્નિન (Lignin)</strong> યુક્ત</td></tr>
+              <tr><td class="font-semibold">મજબૂતાઈનો પ્રકાર</td><td>લવચીક આધાર (Flexibility — તૂટ્યા વગર વળે)</td><td>સખત/કઠણ આધાર (Rigidity &amp; Hardness)</td></tr>
+              <tr><td class="font-semibold">પ્રકાશસંશ્લેષણ</td><td>હરિતકણ હોય ત્યારે કરે છે</td><td>કરતી નથી</td></tr>
+              <tr><td class="font-semibold">સ્થાન / ઉદાહરણ</td><td>કુમળા દ્વિદળી પ્રકાંડ, પર્ણદંડ (એકદળીમાં ગેરહાજર)</td><td>ફળના સખત કવચ, બીજાવરણ, શણ/નારિયેળના રેસા</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="font-bold text-emerald-800 dark:text-emerald-300">સ્થૂલકોણોતક (Collenchyma) ના 3 મુખ્ય પ્રકારો</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          <div class="mini-card"><strong>1. કોણીય (Angular)</strong><br />સ્થૂળતા માત્ર કોષના ખૂણાઓ પર થાય છે. સૌથી સામાન્ય પ્રકાર.<br /><em>ઉદા: Cucurbita, Datura</em></div>
+          <div class="mini-card"><strong>2. સ્તરીય (Lamellar / Plate)</strong><br />સ્થૂળતા સ્પર્શકીય (tangential) દીવાલો પર પટ્ટી રૂપે થાય.<br /><em>ઉદા: સૂર્યમુખી (Sunflower)</em></div>
+          <div class="mini-card"><strong>3. અવકાશી (Lacunar / Tubular)</strong><br />આંતરકોષીય અવકાશની આસપાસ સ્થૂળતા જોવા મળે.<br /><em>ઉદા: Salvia, Malva</em></div>
+        </div>
+
+        <h3 class="font-bold text-emerald-800 dark:text-emerald-300">દૃઢોતક (Sclerenchyma) ના 2 મુખ્ય પ્રકારો</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm">
+          <div class="mini-card"><strong>(1) તંતુઓ (Fibres)</strong><ul class="list-disc pl-4 mt-1 space-y-0.5"><li>લાંબા, સાંકડા અને બંને છેડે અણીદાર.</li><li>દીવાલ ખૂબ જાડી, વચ્ચે નાનું પોલાણ.</li><li>વ્યાપારી ઉપયોગ: શણ (Jute), અળસી (Flax), ભાંગ (Hemp).</li></ul></div>
+          <div class="mini-card"><strong>(2) અષ્ઠિકોષો (Sclereids)</strong><ul class="list-disc pl-4 mt-1 space-y-0.5"><li>ટૂંકા, સખત અને અનિયમિત આકારના મૃત કોષો.</li><li>ફળોના સખત કવચ (અખરોટ, નાળિયેર) અને જામફળના દાણામાં.</li></ul></div>
+        </div>
+
+        <h3 class="font-bold text-emerald-800 dark:text-emerald-300">અષ્ઠિકોષો (Sclereids) ના 4 આકાર આધારિત પ્રકારો</h3>
+        <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700">
+          <table class="study-table">
+            <thead><tr><th>પ્રકાર (Type)</th><th>ગુજરાતી નામ &amp; આકાર</th><th>સરળ ઉદાહરણ</th></tr></thead>
+            <tbody>
+              <tr><td class="font-semibold">Brachysclereids</td><td>અષ્ઠિ/પથ્થર કોષો (Stone cells): સમવ્યાસીય/ગોળાકાર</td><td>જામફળ, ચીકુ, નાસપતી</td></tr>
+              <tr><td class="font-semibold">Macrosclereids</td><td>દંડ કોષો (Rod cells): લાંબા સ્તંભ જેવા</td><td>કઠોળના બીજાવરણ (Seed coat)</td></tr>
+              <tr><td class="font-semibold">Osteosclereids</td><td>અસ્થિ કોષો (Bone cells): હાડકા જેવા (બંને છેડે ફૂલેલા)</td><td><em>Hakea</em> પર્ણ, બીજાવરણ</td></tr>
+              <tr><td class="font-semibold">Astrosclereids</td><td>તારાકાર કોષો (Star cells): તારા જેવા શાખિત</td><td>કમળ (<em>Nymphaea</em>) ના પર્ણદંડ</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="tip-box"><strong>Easy Memory Tip:</strong> <strong>Collen</strong> = Alive + Cellulose + Flexible (જેમ કોમળ ડાળી પવનમાં વળે). <strong>Scleren</strong> = Dead + Lignin + Hard (જેમ નાળિયેરનું કાચલું).</div>
+      </div>
+    </section>
+
+    <!-- Q4 & Q5 -->
+    <section id="u1q4" class="unit-anchor space-y-4">
+      <div class="unit-heading"><h2 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">Q-4. અન્નવાહક પેશી (Phloem) &amp; Q-5. રોમ (Trichomes)</h2></div>
+      <div class="card space-y-3">
+        <p class="text-sm">પર્ણોમાંથી બનાવેલો ખોરાક (શર્કરા) વનસ્પતિના દરેક ભાગ સુધી પહોંચાડતી જટિલ વાહકપેશી (Complex Vascular Tissue).</p>
+        <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700">
+          <table class="study-table">
+            <thead><tr><th>ઘટક (Component)</th><th>સ્થિતિ</th><th>મુખ્ય લક્ષણો</th><th>કાર્ય</th></tr></thead>
+            <tbody>
+              <tr><td class="font-semibold">1. ચાલની ઘટકો (Sieve Elements)</td><td>જીવંત (પુખ્ત: કોષકેન્દ્ર વિના)</td><td>ચાલની કોષો (Gymnosperms) અને ચાલની નલિકાઓ (Angiosperms); છેડે ચાલની પટ્ટી (Sieve plate), Callose &amp; P-protein.</td><td>ખોરાકનું મુખ્ય વહન</td></tr>
+              <tr><td class="font-semibold">2. સાથી કોષો (Companion Cells)</td><td>જીવંત</td><td>પાતળી દીવાલ, મોટું કોષકેન્દ્ર; Gymnosperms માં તેના બદલે Albuminous cells હોય.</td><td>ચાલની નલિકાનું નિયંત્રણ કરે</td></tr>
+              <tr><td class="font-semibold">3. અન્નવાહક મૃદુતક (Phloem Parenchyma)</td><td>જીવંત</td><td>લાંબા કોષો; મોટા ભાગની એકદળી (Monocots) વનસ્પતિમાં ગેરહાજર.</td><td>ખોરાક અને સ્ટાર્ચનો સંગ્રહ</td></tr>
+              <tr><td class="font-semibold">4. અન્નવાહક તંતુઓ (Phloem / Bast Fibres)</td><td><strong>મૃત (Dead)</strong></td><td>લિગ્નિનયુક્ત જાડી દીવાલ; એકમાત્ર મૃત ઘટક. ઉદા. શણ, અળસી (<em>Linum</em>), <em>Cannabis</em>.</td><td>યાંત્રિક આધાર</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm">
+          <div class="mini-card"><strong>ચાલની કોષ (Sieve Cell)</strong><ul class="list-disc pl-4 mt-1 space-y-0.5"><li>ઓછા વિશિષ્ટ, લાંબા, અણીદાર છેડા.</li><li>ચાલની પટ્ટી (Sieve plate) ગેરહાજર.</li><li>અનાવૃતબીજધારી (Gymnosperms) અને ત્રિઅંગીમાં.</li></ul></div>
+          <div class="mini-card"><strong>ચાલની નલિકા (Sieve Tube)</strong><ul class="list-disc pl-4 mt-1 space-y-0.5"><li>વધુ વિશિષ્ટ, એકબીજા પર નળીની જેમ ગોઠવાય.</li><li>આડા છેડે સ્પષ્ટ ચાલની પટ્ટી (Sieve plate).</li><li>આવૃતબીજધારી (Angiosperms) માં.</li></ul></div>
+        </div>
+
+        <h3 class="font-bold text-emerald-800 dark:text-emerald-300 pt-1">Q-5. અધિસ્તરીય બહિરુદ્ભેદો / રોમ (Epidermal Outgrowths / Trichomes)</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 text-sm">
+          <div class="mini-card"><strong>1. એકકોષીય રોમ</strong><br />સાદા, લાંબા, શાખારહિત વાળ. કાર્ય: રક્ષણ, ભેજ જાળવવો.<br /><em>ઉદા: કપાસ (Cotton)</em></div>
+          <div class="mini-card"><strong>2. બહુકોષીય રોમ</strong><br />એકથી વધુ કોષોથી બનેલા, શાખિત અથવા અશાખિત.<br /><em>ઉદા: તુલસી, જાસૂદ</em></div>
+          <div class="mini-card"><strong>3. ડંખ રોમ (Stinging)</strong><br />અણીદાર ટોચમાં ડંખ મારનારું પ્રવાહી (Histamine/Formic acid).<br /><em>ઉદા: Urtica (કૌવચ)</em></div>
+          <div class="mini-card"><strong>4. ગ્રંથિમય રોમ (Glandular)</strong><br />સુગંધી તેલ, ગુંદર અથવા રેઝિનનો સ્ત્રાવ કરે છે.<br /><em>ઉદા: તમાકુ (Nicotiana), Solanaceae</em></div>
+          <div class="mini-card"><strong>5. કીટાહારી ગ્રંથિઓ</strong><br />કીટકોને પકડી પાચક ઉત્સેચકો સ્ત્રાવી પચાવે છે.<br /><em>ઉદા: Drosera, Nepenthes, Pinguicula</em></div>
+          <div class="mini-card"><strong>6. મૂળરોમ (Root Hairs)</strong><br />એકકોષીય, પાતળા, ક્યુટિકલ વિનાના.<br /><em>કાર્ય: પાણી &amp; ક્ષારનું શોષણ</em></div>
+        </div>
+        <div class="tip-box"><strong>Easy Memory Tip:</strong> અન્નવાહકના 4 ઘટકોમાં ફક્ત <strong>તંતુઓ (Fibres)</strong> મૃત છે, બાકીના ત્રણ જીવંત છે!</div>
+      </div>
+    </section>
+
+    <!-- Q6 SALVADORA -->
+    <section id="u1q6" class="unit-anchor space-y-4">
+      <div class="unit-heading"><h2 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">Q-6. Salvadora પ્રકાંડમાં અસંગત દ્વિતીય વૃદ્ધિ</h2></div>
+      <div class="card space-y-3">
+        <p class="text-sm">સામાન્ય દ્વિદળી પ્રકાંડમાં એધા (Cambium) અંદરની તરફ માત્ર જલવાહક (Xylem) અને બહારની તરફ માત્ર અન્નવાહક (Phloem) બનાવે છે. પરંતુ <strong>સાલ્વાડોરા (Salvadora)</strong> માં એક ખાસ અસંગતતા જોવા મળે છે — જેને <strong>આંતરજલવાહક અન્નવાહક (Interxylary / Included Phloem)</strong> કહે છે.</p>
+
+        <!-- Inline SVG: Salvadora Cross Section -->
+        <div>
+          <svg viewBox="0 0 460 220" class="w-full max-w-lg mx-auto block" role="img" aria-label="Salvadora Stem Cross Section">
+            <rect x="0" y="0" width="460" height="220" rx="12" fill="#f8fafc" stroke="#cbd5e1" class="svg-bg" />
+            <!-- Concentric rings centered at (130, 110) -->
+            <circle cx="130" cy="110" r="88" fill="#86efac" stroke="#065f46" stroke-width="2" />
+            <circle cx="130" cy="110" r="76" fill="#dcfce7" stroke="#16a34a" stroke-width="1.2" />
+            <circle cx="130" cy="110" r="64" fill="#a7f3d0" stroke="#0f766e" stroke-width="1.2" />
+            <circle cx="130" cy="110" r="56" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-dasharray="4,2" />
+            <circle cx="130" cy="110" r="50" fill="#fef3c7" stroke="#b45309" stroke-width="1.4" />
+            <!-- Interxylary phloem islands inside xylem -->
+            <ellipse cx="130" cy="74" rx="9" ry="5" fill="#10b981" stroke="#064e3b" stroke-width="1" />
+            <ellipse cx="164" cy="96" rx="5.5" ry="9" fill="#10b981" stroke="#064e3b" stroke-width="1" transform="rotate(20 164 96)" />
+            <ellipse cx="158" cy="136" rx="8" ry="5" fill="#10b981" stroke="#064e3b" stroke-width="1" transform="rotate(-35 158 136)" />
+            <ellipse cx="122" cy="146" rx="9" ry="5" fill="#10b981" stroke="#064e3b" stroke-width="1" />
+            <ellipse cx="94" cy="120" rx="5" ry="9" fill="#10b981" stroke="#064e3b" stroke-width="1" />
+            <ellipse cx="102" cy="84" rx="8" ry="5" fill="#10b981" stroke="#064e3b" stroke-width="1" transform="rotate(35 102 84)" />
+            <!-- Pith -->
+            <circle cx="130" cy="110" r="20" fill="#ffffff" stroke="#b45309" stroke-width="1.3" />
+            <text x="130" y="114" text-anchor="middle" font-size="9.5" font-weight="700" fill="#92400e">મજ્જા</text>
+            <!-- Callout lines -->
+            <line x1="205" y1="62" x2="264" y2="38" stroke="#334155" stroke-width="1" class="svg-line" />
+            <text x="270" y="42" font-size="10.5" font-weight="700" fill="#065f46" class="svg-lbl">1. અધિસ્તર / ત્વચા (Cork)</text>
+            <line x1="201" y1="82" x2="264" y2="68" stroke="#334155" stroke-width="1" class="svg-line" />
+            <text x="270" y="72" font-size="10.5" font-weight="700" fill="#166534" class="svg-lbl">2. બાહ્યક (Cortex)</text>
+            <line x1="191" y1="98" x2="264" y2="98" stroke="#334155" stroke-width="1" class="svg-line" />
+            <text x="270" y="102" font-size="10.5" font-weight="700" fill="#0f766e" class="svg-lbl">3. દ્વિતીય અન્નવાહક</text>
+            <line x1="186" y1="115" x2="264" y2="128" stroke="#dc2626" stroke-width="1" />
+            <text x="270" y="132" font-size="10.5" font-weight="700" fill="#dc2626">4. એધા વલય (Cambium)</text>
+            <line x1="164" y1="138" x2="264" y2="160" stroke="#059669" stroke-width="1.2" />
+            <text x="270" y="160" font-size="10.5" font-weight="800" fill="#059669">5. Interxylary Phloem</text>
+            <text x="270" y="173" font-size="9" fill="#065f46" class="svg-lbl">(જલવાહકમાં ફસાયેલા ટાપુઓ!)</text>
+            <line x1="160" y1="150" x2="264" y2="194" stroke="#b45309" stroke-width="1" />
+            <text x="270" y="198" font-size="10.5" font-weight="700" fill="#b45309">6. દ્વિતીય જલવાહક (Xylem)</text>
+          </svg>
+          <p class="text-[11px] text-center text-slate-500 dark:text-slate-400 mt-1">આકૃતિ 2: સાલ્વાડોરા (Salvadora) પ્રકાંડનો આડો છેદ — Interxylary / Included Phloem Islands</p>
+        </div>
+
+        <h3 class="font-bold text-emerald-800 dark:text-emerald-300">આ પ્રક્રિયા કેવી રીતે થાય છે? (4 સરળ તબક્કા)</h3>
+        <ol class="list-decimal pl-5 text-sm space-y-1">
+          <li><strong>શરૂઆતમાં સામાન્ય કાર્ય:</strong> એધા (Cambium) અંદરની તરફ સામાન્ય દ્વિતીય જલવાહક (Secondary Xylem) બનાવે છે.</li>
+          <li><strong>અચાનક બદલાવ:</strong> એધાના અમુક નાના ભાગો અંદરની તરફ જલવાહકને બદલે <strong>અન્નવાહક (Phloem)</strong> બનાવવા લાગે છે.</li>
+          <li><strong>ફરી સામાન્ય કાર્ય:</strong> થોડા સમય પછી એધા ફરીથી બધી જગ્યાએ જલવાહક બનાવવા લાગે છે — પરિણામે પેલા અન્નવાહકના ટુકડા અંદર ફસાઈ જાય છે.</li>
+          <li><strong>અંતિમ પરિણામ:</strong> દ્વિતીય જલવાહકમાં છૂટાછવાયા લીલા ટાપુઓ જેવા અન્નવાહક બને છે — જેને <strong>Phloem Islands / Interxylary Phloem / Included Phloem</strong> કહેવાય છે.</li>
+        </ol>
+        <div class="mini-card text-sm"><strong>આ અસંગતતાનો ફાયદો શું? (Significance):</strong><ul class="list-disc pl-5 mt-1 space-y-0.5"><li>અન્નવાહક પેશી કઠણ જલવાહકની વચ્ચે <strong>સુરક્ષિત (protected)</strong> રહે છે.</li><li>ગરમ/સૂકા પ્રદેશની વનસ્પતિ (જેમ કે <em>Salvadora</em> / પીળુ) માં ખોરાકનું વહન અને સંગ્રહ વધુ અસરકારક બને છે.</li><li>અન્ય ઉદાહરણ: <strong><em>Strychnos</em> (ઝેરકોચલું)</strong>.</li></ul></div>
+        <div class="tip-box"><strong>Easy Memory Tip:</strong> “Xylem ની વચ્ચે ફસાયેલા Phloem ના ટાપુઓ = Salvadora!”</div>
+      </div>
+    </section>
+
+    <!-- UNIT 2: MAB & EIA -->
+    <section id="u2" class="unit-anchor space-y-4">
+      <div class="unit-heading"><h2 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">Unit 2: પર્યાવરણશાસ્ત્ર (Ecology) — MAB &amp; EIA</h2></div>
+
+      <div class="card space-y-3">
+        <h3 class="font-bold text-emerald-800 dark:text-emerald-300">Q-1. MAB — Man and Biosphere Programme (UNESCO, 1971)</h3>
+        <p class="text-sm">UNESCO દ્વારા 1971 માં શરૂ કરાયેલો આંતરરાષ્ટ્રીય કાર્યક્રમ. તેનો મુખ્ય ઉદ્દેશ્ય <strong>“માનવ વિકાસ અને પર્યાવરણ સંરક્ષણ વચ્ચે સંતુલન”</strong> (Sustainable Development) છે.</p>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 items-center">
+          <ul class="sm:col-span-2 list-disc pl-5 text-sm space-y-1">
+            <li><strong>Core Zone (મધ્ય વિસ્તાર):</strong> સંપૂર્ણ સુરક્ષિત; કોઈ માનવ પ્રવૃત્તિ કે પ્રવેશ નહીં (વનસ્પતિ &amp; પ્રાણી સંરક્ષણ).</li>
+            <li><strong>Buffer Zone (મધ્યવર્તી વિસ્તાર):</strong> મર્યાદિત સંશોધન, શિક્ષણ, પર્યટન (Eco-tourism) અને તાલીમ માટે છૂટ.</li>
+            <li><strong>Transition Zone (સંક્રમણ વિસ્તાર):</strong> બહારનો વિસ્તાર; માનવ વસવાટ, ખેતી અને ટકાઉ વિકાસની પ્રવૃત્તિઓ.</li>
+            <li><strong>ભારતના મુખ્ય ઉદાહરણ:</strong> નીલગિરી, નંદાદેવી, સુંદરવન, ગીર/કચ્છ.</li>
+          </ul>
+          <div class="text-center">
+            <svg viewBox="0 0 150 150" class="w-36 h-36 mx-auto" role="img" aria-label="Biosphere Reserve 3 Zones">
+              <circle cx="75" cy="75" r="70" fill="#dcfce7" stroke="#16a34a" stroke-width="2" stroke-dasharray="4,3" />
+              <circle cx="75" cy="75" r="49" fill="#86efac" stroke="#059669" stroke-width="2" />
+              <circle cx="75" cy="75" r="27" fill="#065f46" />
+              <text x="75" y="21" text-anchor="middle" font-size="8.5" font-weight="800" fill="#166534">TRANSITION</text>
+              <text x="75" y="42" text-anchor="middle" font-size="8.5" font-weight="800" fill="#064e3b">BUFFER</text>
+              <text x="75" y="79" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">CORE</text>
+            </svg>
+            <div class="text-[11px] font-bold text-slate-600 dark:text-slate-300 mt-1">બાયોસ્ફિયર રિઝર્વના 3 ઝોન</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card space-y-3">
+        <h3 class="font-bold text-emerald-800 dark:text-emerald-300">Q-2. EIA — Environmental Impact Assessment (પર્યાવરણીય અસર મૂલ્યાંકન)</h3>
+        <p class="text-sm">કોઈ પણ મોટો પ્રોજેક્ટ (ફેક્ટરી, ડેમ, હાઈવે, ખાણ) બનાવતા પહેલાં તેની પર્યાવરણ પર થતી હકારાત્મક અને નકારાત્મક અસરોનો વૈજ્ઞાનિક અભ્યાસ એટલે EIA. ભારતમાં તે <strong>EIA Notification, 2006</strong> (Environment Protection Act, 1986 હેઠળ) લાગુ છે.</p>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+          <div class="step-pill"><strong>1. Screening</strong><br />Cat-A: MoEFCC<br />Cat-B: SEIAA</div>
+          <div class="step-pill"><strong>2. Scoping</strong><br />TOR નક્કી</div>
+          <div class="step-pill"><strong>3. Baseline Data</strong><br />હવા, પાણી, માટી, વનસ્પતિ</div>
+          <div class="step-pill"><strong>4. Impact &amp; Mitigation</strong><br />ETP, ESP ઉપાય</div>
+          <div class="step-pill"><strong>5. Public Hearing</strong><br />જાહેર સુનાવણી</div>
+          <div class="step-pill col-span-1 sm:col-span-2"><strong>6. EIA Report &amp; EC</strong><br />પર્યાવરણીય મંજૂરી (Clearance)</div>
+          <div class="step-pill"><strong>7. Monitoring</strong><br />કામ પછી નિરીક્ષણ</div>
+        </div>
+        <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700">
+          <table class="study-table">
+            <thead><tr><th>પદ્ધતિ (Method)</th><th>સરળ સમજૂતી</th><th>ખાસિયત / મર્યાદા</th></tr></thead>
+            <tbody>
+              <tr><td class="font-semibold">1. એડ-હોક (Ad-hoc)</td><td>નિષ્ણાતોની ટીમ પોતાના અનુભવથી તાત્કાલિક અસરનો અંદાજ આપે.</td><td>ઝડપી, પરંતુ ઊંડો અભ્યાસ નહીં</td></tr>
+              <tr><td class="font-semibold">2. ચેકલિસ્ટ (Checklist)</td><td>પર્યાવરણીય પરિબળોની યાદી બનાવીને (✓/✗) તપાસ કરવામાં આવે.</td><td>સરળ અને વ્યવસ્થિત યાદી</td></tr>
+              <tr><td class="font-semibold">3. મેટ્રિક્સ (Matrix)</td><td><strong>Leopold Matrix:</strong> પ્રોજેક્ટની ક્રિયાઓ અને પરિબળો વચ્ચેનો સંબંધ કોષ્ટકમાં દર્શાવે.</td><td>કારણ-અસર સ્પષ્ટ દેખાય</td></tr>
+              <tr><td class="font-semibold">4. ઓવરલે (Overlay / GIS)</td><td>હવા, પાણી, વનસ્પતિના નકશાઓ એકબીજા પર મૂકીને અસર વિસ્તાર શોધાય.</td><td>ભૌગોલિક નકશા માટે ઉત્તમ</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="tip-box"><strong>Easy Memory Tip:</strong> MAB = 1971 + 3 Zones (Core = No Entry, Buffer = Study, Transition = People). EIA = 2006 + Check before you build!</div>
+      </div>
+    </section>
+
+    <!-- Q3 SAMPLING & CHEAT BOX -->
+    <section id="u2q3" class="unit-anchor space-y-4">
+      <div class="unit-heading"><h2 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">Q-3. વનસ્પતિ સમુદાય અભ્યાસ પદ્ધતિઓ &amp; Last-Minute Sheet</h2></div>
+      <div class="card space-y-3">
+        <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700">
+          <table class="study-table">
+            <thead><tr><th>પદ્ધતિ (Method)</th><th>કેવી રીતે કરાય?</th><th>આકૃતિ (Draw in Exam!)</th></tr></thead>
+            <tbody>
+              <tr>
+                <td class="font-semibold">1. ચોરસ પદ્ધતિ (Quadrat Method)</td>
+                <td>ચોક્કસ માપનો ચોરસ બનાવી અંદરની વનસ્પતિની ગણતરી કરવી.<br />• ઘાસ: 1 × 1 m<br />• ઝાડી/છોડ: 5 × 5 m / 10 × 10 m<br />• વૃક્ષ/જંગલ: 20 × 20 m / 100 × 100 m</td>
+                <td>
+                  <svg viewBox="0 0 110 74" class="w-24 mx-auto">
+                    <rect x="20" y="6" width="70" height="50" fill="#ecfdf5" stroke="#059669" stroke-width="2" />
+                    <circle cx="38" cy="22" r="3" fill="#065f46" /><circle cx="62" cy="18" r="3" fill="#065f46" />
+                    <circle cx="48" cy="36" r="3" fill="#065f46" /><circle cx="72" cy="40" r="3" fill="#065f46" />
+                    <circle cx="32" cy="44" r="3" fill="#065f46" />
+                    <text x="55" y="68" text-anchor="middle" font-size="8.5" font-weight="700" fill="#065f46" class="svg-lbl">Quadrat (1×1m)</text>
+                  </svg>
+                </td>
+              </tr>
+              <tr>
+                <td class="font-semibold">2. ટ્રાન્સેક્ટ પદ્ધતિ (Transect Method)</td>
+                <td>• <strong>Line Transect:</strong> એક સીધી દોરી/ટેપ ખેંચીને તેને સ્પર્શતી વનસ્પતિ નોંધવી.<br />• <strong>Belt Transect:</strong> ચોક્કસ પહોળાઈના લાંબા પટ્ટા (Strip) ની અંદરની વનસ્પતિનો અભ્યાસ.</td>
+                <td>
+                  <svg viewBox="0 0 110 74" class="w-24 mx-auto">
+                    <line x1="10" y1="16" x2="100" y2="16" stroke="#059669" stroke-width="2" />
+                    <circle cx="25" cy="16" r="3" fill="#065f46" /><circle cx="55" cy="16" r="3" fill="#065f46" /><circle cx="85" cy="16" r="3" fill="#065f46" />
+                    <text x="55" y="29" text-anchor="middle" font-size="8" font-weight="600" fill="#065f46" class="svg-lbl">Line Transect</text>
+                    <rect x="10" y="38" width="90" height="16" fill="#d1fae5" stroke="#059669" stroke-width="1.6" />
+                    <circle cx="28" cy="46" r="2.5" fill="#065f46" /><circle cx="58" cy="44" r="2.5" fill="#065f46" /><circle cx="82" cy="48" r="2.5" fill="#065f46" />
+                    <text x="55" y="67" text-anchor="middle" font-size="8" font-weight="600" fill="#065f46" class="svg-lbl">Belt Transect</text>
+                  </svg>
+                </td>
+              </tr>
+              <tr>
+                <td class="font-semibold">3. પોઈન્ટ / બિંદુ પદ્ધતિ (Point-Centered Quarter)</td>
+                <td>સીધી રેખા પર ચોક્કસ અંતરે બિંદુ નક્કી કરી તેની આસપાસ 4 ચતુર્થાંશ (Quarters) બનાવવા અને દરેકમાં સૌથી નજીકના છોડનું અંતર માપવું.</td>
+                <td>
+                  <svg viewBox="0 0 110 74" class="w-24 mx-auto">
+                    <line x1="15" y1="32" x2="95" y2="32" stroke="#059669" stroke-width="1.5" stroke-dasharray="3,2" />
+                    <line x1="55" y1="6" x2="55" y2="58" stroke="#059669" stroke-width="1.5" stroke-dasharray="3,2" />
+                    <circle cx="55" cy="32" r="3" fill="#dc2626" />
+                    <circle cx="38" cy="18" r="2.5" fill="#065f46" /><circle cx="75" cy="20" r="2.5" fill="#065f46" />
+                    <circle cx="34" cy="48" r="2.5" fill="#065f46" /><circle cx="72" cy="46" r="2.5" fill="#065f46" />
+                    <text x="55" y="69" text-anchor="middle" font-size="8" font-weight="700" fill="#065f46" class="svg-lbl">4 Quarters (Q₁–Q₄)</text>
+                  </svg>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="font-bold text-emerald-800 dark:text-emerald-300 pt-2">Last-Minute Exam Cheat Box (એક નજરમાં આખો Sem-6 Botany!)</h3>
+        <div class="overflow-x-auto rounded-xl border border-emerald-300 dark:border-emerald-800">
+          <table class="study-table">
+            <thead><tr><th>ટોપિક</th><th>યાદ રાખવા જેવો 1-લાઈન સાર (Exam Keyword)</th></tr></thead>
+            <tbody>
+              <tr><td class="font-semibold">વર્ધનશીલ પેશી</td><td>સતત વિભાજન, પાતળી સેલ્યુલોઝ દીવાલ, મોટું કોષકેન્દ્ર, રસધાની &amp; અવકાશ નહીં.</td></tr>
+              <tr><td class="font-semibold">ટ્યુનિકા-કોર્પસ (1924)</td><td>Schmidt: Tunica (બહાર, Anticlinal → અધિસ્તર) | Corpus (અંદર, બધી દિશામાં → વાહકપેશી/મજ્જા).</td></tr>
+              <tr><td class="font-semibold">સ્થૂલકોણોતક vs દૃઢોતક</td><td>Collenchyma = જીવંત, પેક્ટિન, લવચીક (Angular/Lamellar/Lacunar) | Sclerenchyma = મૃત, લિગ્નિન, સખત (તંતુ &amp; અષ્ઠિકોષ).</td></tr>
+              <tr><td class="font-semibold">અન્નવાહક (Phloem)</td><td>ચાલની ઘટકો + સાથી કોષ + મૃદુતક (જીવંત) અને તંતુઓ (મૃત). ચાલની નલિકા = Angiosperms.</td></tr>
+              <tr><td class="font-semibold">રોમ (Trichomes)</td><td>એકકોષીય (કપાસ), ડંખ (Urtica), ગ્રંથિમય (તમાકુ), કીટાહારી (Drosera/Nepenthes), મૂળરોમ (શોષણ).</td></tr>
+              <tr><td class="font-semibold">Salvadora અસંગત વૃદ્ધિ</td><td>દ્વિતીય જલવાહકમાં ફસાયેલા અન્નવાહકના ટાપુઓ = Interxylary / Included Phloem.</td></tr>
+              <tr><td class="font-semibold">MAB (1971, UNESCO)</td><td>ટકાઉ વિકાસ; 3 ઝોન — Core (સંપૂર્ણ રક્ષણ), Buffer (સંશોધન), Transition (માનવ વસવાટ).</td></tr>
+              <tr><td class="font-semibold">EIA (2006)</td><td>EPA 1986 હેઠળ. પદ્ધતિઓ: Ad-hoc, Checklist, Matrix (Leopold), Overlay (GIS). 7 તબક્કા.</td></tr>
+              <tr><td class="font-semibold">વનસ્પતિ અભ્યાસ પદ્ધતિ</td><td>Quadrat (ચોરસ), Line/Belt Transect (દોરી/પટ્ટો), Point-Centered Quarter (4 ચતુર્થાંશ).</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const THEME_KEY = 'daxesh_bsc_study_theme';
+    const FONT_KEY = 'daxesh_studyhub_note_font';
+    const isAndroidApp = typeof window.StudyHubAndroid === 'object' && window.StudyHubAndroid !== null;
+    function syncAndroidTheme(isDark) { if (isAndroidApp && typeof window.StudyHubAndroid.setTheme === 'function') { try { window.StudyHubAndroid.setTheme(!!isDark); } catch (e) {} } }
+    function initTheme() { let d = false; try { if (localStorage.getItem(THEME_KEY) === 'dark') { document.documentElement.classList.add('dark'); document.getElementById('themeIcon').textContent = '☀️'; d = true; } } catch (e) {} syncAndroidTheme(d); }
+    document.getElementById('themeBtn').addEventListener('click', () => { const d = document.documentElement.classList.toggle('dark'); document.getElementById('themeIcon').textContent = d ? '☀️' : '🌙'; try { localStorage.setItem(THEME_KEY, d ? 'dark' : 'light'); } catch (e) {} syncAndroidTheme(d); });
+    let fontSize = 15; try { const s = parseInt(localStorage.getItem(FONT_KEY) || '15', 10); if (s >= 12 && s <= 22) fontSize = s; } catch (e) {}
+    function applyFontSize() { document.documentElement.style.setProperty('--note-scale', fontSize + 'px'); try { localStorage.setItem(FONT_KEY, String(fontSize)); } catch (e) {} }
+    document.getElementById('fontMinusBtn').addEventListener('click', () => { fontSize = Math.max(12, fontSize - 1); applyFontSize(); });
+    document.getElementById('fontPlusBtn').addEventListener('click', () => { fontSize = Math.min(22, fontSize + 1); applyFontSize(); });
+    function goBack() { location.href = './index.html#sem6'; }
+    document.getElementById('backHomeBtn').addEventListener('click', goBack);
+    window.__studyHubHandleBack = function() { goBack(); return true; };
+    initTheme(); applyFontSize();
+  </script>
+</body>
+</html>

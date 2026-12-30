@@ -479,16 +479,24 @@
 
     const SEMESTERS = [
       { id: 'sem1', code: 'SEM 1', name: 'Semester 1', desc: 'Foundation Chemistry, Botany & electives', grad: 'from-slate-600 to-slate-800', accent: 'slate' },
-      { id: 'sem2', code: 'SEM 2', name: 'Semester 2', desc: 'English notes, Digital Electronics & Instrumentation papers', grad: 'from-teal-600 to-cyan-800', accent: 'teal' },
+      { id: 'sem2', code: 'SEM 2', name: 'Semester 2', desc: 'Chemistry, English, Digital Electronics & Instrumentation', grad: 'from-teal-600 to-cyan-800', accent: 'teal' },
       { id: 'sem3', code: 'SEM 3', name: 'Semester 3', desc: 'Organic (BS23MJ3CH1) & Physical (BS23MJ3CH2) notes & papers', grad: 'from-blue-600 to-indigo-800', accent: 'blue' },
       { id: 'sem4', code: 'SEM 4', name: 'Semester 4', desc: 'Analytical Chemistry (BS23MJ4CH2) notes & 5-mark answers', grad: 'from-violet-600 to-purple-800', accent: 'violet' },
       { id: 'sem5', code: 'SEM 5', name: 'Semester 5', desc: 'Core Chemistry, Botany & practical notes', grad: 'from-amber-600 to-orange-700', accent: 'amber' },
-      { id: 'sem6', code: 'SEM 6', name: 'Semester 6', desc: 'Physical & Organic Chemistry notes', grad: 'from-emerald-600 to-green-900', accent: 'emerald' },
+      { id: 'sem6', code: 'SEM 6', name: 'Semester 6', desc: 'Botany Anatomy/Ecology & Physical/Organic Chemistry notes', grad: 'from-emerald-600 to-green-900', accent: 'emerald' },
       { id: 'lab',  code: 'LAB',   name: 'Internship & QC Lab', desc: 'Vital Care Pvt. Ltd. STPs & practical procedures', grad: 'from-rose-600 to-pink-800', accent: 'rose' }
     ];
 
     const DEFAULT_ITEMS = [
       // Sem 2
+      {
+        id: 's2-1', sem: 'sem2', type: 'PDF Notes', subject: 'Chemistry',
+        title: 'Sem-2 Chemistry — Physical & Organic Notes',
+        url: '',
+        builtInPage: './sem2_chemistry.html',
+        note: 'Built-in full offline notes (6 pages, Gujarati + English) from Bsc_sem_2_chemistry.pdf:\n\n• Unit 1: Thermodynamics & Kinetics (Entropy, Mixing, 2nd Order Graphs, Q-4 Numerical)\n• Unit 2: Ionic Equilibrium (pH Scale, Salt Hydrolysis Derivations)\n• Unit 3: Alcohols, Phenols, Aldehydes & Ketones (Lucas Test Table, Oxidation, Cannizzaro, Rosenmund, CdR₂)\n• Unit 4: Polynuclear Hydrocarbons & Resonance (Haworth Synthesis, α-attack, Carboxylate vs Phenoxide Diagram)',
+        done: false
+      },
       {
         id: 's2-4', sem: 'sem2', type: 'PDF Notes', subject: 'English',
         title: 'Sem-2 English — Unit 1 Notes & Grammar',
@@ -573,6 +581,14 @@
       },
       // Sem 6
       {
+        id: 's6-1', sem: 'sem6', type: 'PDF Notes', subject: 'Botany',
+        title: 'Botany Sem-6 — Plant Anatomy & Ecology',
+        url: '',
+        builtInPage: './sem6_botany.html',
+        note: 'Built-in full offline notes (7 pages, Gujarati + English) with SVG diagrams & memory tips:\n\n• Unit 1 (Plant Anatomy): Meristematic tissue, Tunica-Corpus (Schmidt 1924, SVG), Collenchyma vs Sclerenchyma, Phloem, Trichomes, Salvadora anomalous secondary growth (SVG)\n• Unit 2 (Ecology): MAB (UNESCO 1971, 3-zone SVG), EIA (2006, 7 steps & 4 methods), Quadrat / Transect / Point-Centered Quarter (SVGs) + Last-Minute Exam Cheat Box!',
+        done: false
+      },
+      {
         id: 's6-3', sem: 'sem6', type: 'PDF Notes', subject: 'Chemistry',
         title: 'Sem-6 Chemistry — Physical & Organic Notes',
         url: '',
@@ -630,7 +646,7 @@
                 s6Chem.note = 'Built-in full offline notes (6 pages, Gujarati + English) from your 18-page notebook:\n\n• Unit 1: Thermodynamics & Kinetics (Entropy, Mixing, 2nd Order Graphs, Q-4 Numerical)\n• Unit 2: Ionic Equilibrium (pH Scale, Salt Hydrolysis Derivations)\n• Unit 3: Alcohols, Phenols, Aldehydes & Ketones (Lucas Test Table, Oxidation, Cannizzaro, Rosenmund, CdR₂)\n• Unit 4: Polynuclear Hydrocarbons & Resonance (Haworth Synthesis, α-attack, Carboxylate vs Phenoxide Diagram)';
               }
             }
-            const builtInIds = ['s2-4', 's2-qp1', 's2-qp2', 's3-3', 's3-4', 's3-1', 's3-2', 's4-2', 's4-3', 's4-1'];
+            const builtInIds = ['s2-1', 's2-4', 's2-qp1', 's2-qp2', 's3-3', 's3-4', 's3-1', 's3-2', 's4-2', 's4-3', 's4-1', 's6-1'];
             builtInIds.forEach(bid => {
               const def = DEFAULT_ITEMS.find(d => d.id === bid);
               if (!def) return;
@@ -1429,14 +1445,14 @@
 
       // Update version badge + hide APK-only GitHub manifest URL input on the web PWA
       const badge = document.getElementById('appVersionBadge');
-      if (badge) badge.textContent = 'Web v1.0.6';
+      if (badge) badge.textContent = 'Web v1.0.7';
       if (!isAndroidApk) {
         const updSec = document.getElementById('updateSection');
         if (updSec) {
           updSec.innerHTML =
             '<div class="flex items-center justify-between gap-2">' +
               '<h4 class="font-bold text-sm text-slate-900 dark:text-white">Offline Web App (PWA)</h4>' +
-              '<span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-300">v1.0.6</span>' +
+              '<span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-300">v1.0.7</span>' +
             '</div>' +
             '<p class="text-xs text-slate-600 dark:text-slate-400">All notes and question papers are cached automatically for offline use. Updates apply silently whenever you open Study Hub online.</p>' +
             '<div class="flex flex-wrap gap-2">' +
@@ -1456,7 +1472,7 @@
                     reg.waiting.postMessage({ type: 'SKIP_WAITING' });
                     st.textContent = 'Updating to latest version...';
                   } else {
-                    st.textContent = 'You are on the latest version (v1.0.6).';
+                    st.textContent = 'You are on the latest version (v1.0.7).';
                   }
                   return;
                 }

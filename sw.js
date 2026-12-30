@@ -1,11 +1,12 @@
-// Study Hub Offline Service Worker — study-hub-v1.0.6-20261230052007
-const CACHE_NAME = "study-hub-v1.0.6-20261230052007";
+// Study Hub Offline Service Worker — study-hub-v1.0.7-20261230054710
+const CACHE_NAME = "study-hub-v1.0.7-20261230054710";
 const PRECACHE_URLS = [
   "./",
   "./index.html",
   "./tailwind.css",
   "./inter-latin.woff2",
   "./manifest.webmanifest",
+  "./sem2_chemistry.html",
   "./sem2_english.html",
   "./sem2_qp_digital_electronics.html",
   "./sem2_qp_instrumentation.html",
@@ -16,6 +17,7 @@ const PRECACHE_URLS = [
   "./sem4_analytical_5marks.html",
   "./sem4_analytical_clean.html",
   "./sem4_qp_analytical.html",
+  "./sem6_botany.html",
   "./sem6_chemistry.html",
   "./icons/apple-touch-icon.png",
   "./icons/icon-192.png",
