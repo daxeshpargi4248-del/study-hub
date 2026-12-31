@@ -491,7 +491,7 @@
       // Sem 2
       {
         id: 's2-1', sem: 'sem2', type: 'PDF Notes', subject: 'Chemistry',
-        title: 'Sem-2 Chemistry — Physical & Organic Notes',
+        title: 'Sem-2 Chemistry',
         url: '',
         builtInPage: './sem2_chemistry.html',
         note: 'Built-in full offline notes (6 pages, Gujarati + English) from Bsc_sem_2_chemistry.pdf:\n\n• Unit 1: Thermodynamics & Kinetics (Entropy, Mixing, 2nd Order Graphs, Q-4 Numerical)\n• Unit 2: Ionic Equilibrium (pH Scale, Salt Hydrolysis Derivations)\n• Unit 3: Alcohols, Phenols, Aldehydes & Ketones (Lucas Test Table, Oxidation, Cannizzaro, Rosenmund, CdR₂)\n• Unit 4: Polynuclear Hydrocarbons & Resonance (Haworth Synthesis, α-attack, Carboxylate vs Phenoxide Diagram)',
@@ -638,6 +638,10 @@
         if (raw) {
           const parsed = JSON.parse(raw);
           if (Array.isArray(parsed)) {
+            const s2Chem = parsed.find(i => i.id === 's2-1');
+            if (s2Chem && s2Chem.title === 'Sem-2 Chemistry — Physical & Organic Notes') {
+              s2Chem.title = 'Sem-2 Chemistry';
+            }
             const s6Chem = parsed.find(i => i.id === 's6-3');
             if (s6Chem) {
               const s6Def = DEFAULT_ITEMS.find(d => d.id === 's6-3');
@@ -1450,14 +1454,14 @@
 
       // Update version badge + hide APK-only GitHub manifest URL input on the web PWA
       const badge = document.getElementById('appVersionBadge');
-      if (badge) badge.textContent = 'Web v1.0.8';
+      if (badge) badge.textContent = 'Web v1.0.9';
       if (!isAndroidApk) {
         const updSec = document.getElementById('updateSection');
         if (updSec) {
           updSec.innerHTML =
             '<div class="flex items-center justify-between gap-2">' +
               '<h4 class="font-bold text-sm text-slate-900 dark:text-white">Offline Web App (PWA)</h4>' +
-              '<span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-300">v1.0.8</span>' +
+              '<span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-300">v1.0.9</span>' +
             '</div>' +
             '<p class="text-xs text-slate-600 dark:text-slate-400">All notes and question papers are cached automatically for offline use. Updates apply silently whenever you open Study Hub online.</p>' +
             '<div class="flex flex-wrap gap-2">' +
@@ -1477,7 +1481,7 @@
                     reg.waiting.postMessage({ type: 'SKIP_WAITING' });
                     st.textContent = 'Updating to latest version...';
                   } else {
-                    st.textContent = 'You are on the latest version (v1.0.8).';
+                    st.textContent = 'You are on the latest version (v1.0.9).';
                   }
                   return;
                 }
