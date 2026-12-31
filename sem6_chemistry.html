@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sem 6 Chemistry — Physical &amp; Organic Notes</title>
+  <title>Sem 6 Chemistry — Organic &amp; Physical Notes</title>
   <meta name="theme-color" content="#047857" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -99,35 +99,88 @@
     .dark .toc-row { border-bottom-color: #1e293b; }
     .toc-row:last-child { border-bottom: none; }
     .toc-row:active { background: rgba(16, 185, 129, 0.1); }
-    table.lucas-table { width: 100%; border-collapse: collapse; overflow: hidden; border-radius: 12px; font-size: 0.9em; }
-    table.lucas-table th {
+    table.chem-table { width: 100%; min-width: 420px; border-collapse: collapse; overflow: hidden; border-radius: 12px; font-size: 0.88em; }
+    table.chem-table th {
       background: #0f4c5c;
       color: #ffffff;
       text-align: left;
-      padding: 9px 10px;
+      padding: 8px 9px;
       font-weight: 700;
     }
-    .dark table.lucas-table th { background: #115e59; }
-    table.lucas-table td {
-      padding: 9px 10px;
+    .dark table.chem-table th { background: #115e59; }
+    table.chem-table td {
+      padding: 8px 9px;
       border-bottom: 1px solid #e2e8f0;
       vertical-align: top;
     }
-    .dark table.lucas-table td { border-bottom-color: #334155; }
-    table.lucas-table tr:last-child td { border-bottom: none; }
-    table.lucas-table tr:nth-child(even) td { background: #f8fafc; }
-    .dark table.lucas-table tr:nth-child(even) td { background: rgba(30, 41, 59, 0.5); }
+    .dark table.chem-table td { border-bottom-color: #334155; }
+    table.chem-table tr:last-child td { border-bottom: none; }
+    table.chem-table tr:nth-child(even) td { background: #f8fafc; }
+    .dark table.chem-table tr:nth-child(even) td { background: rgba(30, 41, 59, 0.5); }
+    .ex-card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 12px;
+    }
+    .dark .ex-card {
+      background: rgba(15, 23, 42, 0.7);
+      border-color: #334155;
+    }
+    .ex-ans {
+      margin-top: 8px;
+      background: #ecfdf5;
+      border-left: 3px solid #0f766e;
+      border-radius: 8px;
+      padding: 6px 10px;
+      color: #065f46;
+      font-weight: 600;
+      font-size: 0.92em;
+    }
+    .dark .ex-ans {
+      background: rgba(6, 78, 59, 0.35);
+      border-left-color: #2dd4bf;
+      color: #a7f3d0;
+    }
+    .imp-badge {
+      display: inline-block;
+      margin-left: 6px;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: #fef3c7;
+      color: #92400e;
+      font-size: 0.72em;
+      font-weight: 700;
+      vertical-align: middle;
+    }
+    .dark .imp-badge {
+      background: rgba(180, 83, 9, 0.35);
+      color: #fcd34d;
+    }
+    .fig-box {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 12px;
+      margin: 12px 0;
+      overflow-x: auto;
+    }
+    .dark .fig-box {
+      background: rgba(15, 23, 42, 0.72);
+      border-color: #334155;
+    }
     svg text { font-family: 'Inter', 'Noto Sans Gujarati', system-ui, sans-serif; }
-    .dark svg line[stroke="#334155"],
-    .dark svg line[stroke="#1e293b"],
-    .dark svg polygon[stroke="#1e293b"] { stroke: #cbd5e1; }
-    .dark svg text[fill="#1e293b"] { fill: #e2e8f0; }
-    .dark svg text[fill="#475569"] { fill: #94a3b8; }
-    .dark svg polyline[stroke="#64748b"] { stroke: #94a3b8; }
-    .dark svg line[stroke="#0d9488"],
-    .dark svg circle[stroke="#0d9488"] { stroke: #2dd4bf; }
-    .dark svg text[fill="#0d9488"] { fill: #2dd4bf; }
-    .dark svg text[fill="#dc2626"] { fill: #f87171; }
+    .dark svg .stroke-ink { stroke: #cbd5e1; }
+    .dark svg .fill-ink { fill: #e2e8f0; }
+    .dark svg .fill-muted { fill: #94a3b8; }
+    .dark svg .stroke-muted { stroke: #94a3b8; }
+    .dark svg .stroke-teal { stroke: #2dd4bf; }
+    .dark svg .fill-teal { fill: #2dd4bf; }
+    .dark svg .stroke-red { stroke: #f87171; }
+    .dark svg .fill-red { fill: #f87171; }
+    .dark svg .fill-panel { fill: rgba(30, 41, 59, 0.85); }
+    .dark svg .stroke-panel { stroke: #475569; }
+    .dark svg .fill-ring { fill: rgba(15, 118, 110, 0.25); }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-900 min-h-screen antialiased">
@@ -140,7 +193,7 @@
       </button>
       <div class="min-w-0 text-center">
         <div class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white truncate">Sem 6 Chemistry Notes</div>
-        <div class="text-[10px] text-slate-500 dark:text-slate-400 truncate">Physical &amp; Organic · Gujarati + English</div>
+        <div class="text-[10px] text-slate-500 dark:text-slate-400 truncate">NMR, Photo, Terpenoids &amp; Stereochem</div>
       </div>
       <div class="flex items-center gap-1 shrink-0">
         <button id="fontMinusBtn" title="Smaller text" class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-bold">A-</button>
@@ -153,10 +206,10 @@
     <!-- Quick Unit Jump Strip -->
     <div class="max-w-3xl mx-auto px-3 sm:px-5 pb-2 flex items-center gap-1.5 overflow-x-auto hide-scrollbar">
       <a href="#toc" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 whitespace-nowrap">Overview</a>
-      <a href="#unit1" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-100 dark:bg-emerald-950/70 text-emerald-800 dark:text-emerald-300 whitespace-nowrap">Unit 1 · Thermo &amp; Kinetics</a>
-      <a href="#unit2" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-teal-100 dark:bg-teal-950/70 text-teal-800 dark:text-teal-300 whitespace-nowrap">Unit 2 · Ionic Eq.</a>
-      <a href="#unit3" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-blue-100 dark:bg-blue-950/70 text-blue-800 dark:text-blue-300 whitespace-nowrap">Unit 3 · Organic</a>
-      <a href="#unit4" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-violet-100 dark:bg-violet-950/70 text-violet-800 dark:text-violet-300 whitespace-nowrap">Unit 4 · Resonance</a>
+      <a href="#unit2" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-100 dark:bg-emerald-950/70 text-emerald-800 dark:text-emerald-300 whitespace-nowrap">Unit 2 · NMR</a>
+      <a href="#unit3" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-teal-100 dark:bg-teal-950/70 text-teal-800 dark:text-teal-300 whitespace-nowrap">Unit 3 · Photochem</a>
+      <a href="#unit4" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-blue-100 dark:bg-blue-950/70 text-blue-800 dark:text-blue-300 whitespace-nowrap">Unit 4 · Terpenoids</a>
+      <a href="#ch1" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-violet-100 dark:bg-violet-950/70 text-violet-800 dark:text-violet-300 whitespace-nowrap">Ch. 01 · Stereochem</a>
     </div>
   </header>
 
@@ -165,29 +218,29 @@
     <!-- HERO COVER -->
     <section class="rounded-2xl p-5 sm:p-6 text-white shadow-sm bg-gradient-to-br from-emerald-900 via-teal-800 to-emerald-600">
       <div class="text-[10px] sm:text-[11px] font-bold uppercase tracking-widest text-emerald-100/90 mb-2">
-        B.Sc. Chemistry • Part 2 • Gujarati + English Study Notes
+        B.Sc. Chemistry • Sem 6 • Gujarati + English Study Notes
       </div>
       <h1 class="text-2xl sm:text-3xl font-extrabold leading-tight">
-        Thermodynamics, Ionic Equilibrium &amp; Organic Chemistry Notes
+        Organic &amp; Physical Chemistry — સંપૂર્ણ ક્લિન ટાઈપ્ડ નોંધો
       </h1>
       <p class="text-xs sm:text-sm text-emerald-50/90 mt-2 leading-relaxed">
-        તમારી 18-પેજ હાથલખેલી નોટબુકમાંથી તૈયાર કરેલી સ્વચ્છ, ટાઈપ્ડ આવૃત્તિ — સંપૂર્ણ વ્યુત્પત્તિઓ, આલેખો, pH સમીકરણો, પ્રક્રિયાઓ અને સંસ્પંદન આકૃતિઓ સાથે.
+        હાથલખેલી 36-પેજ નોટબુકમાંથી વ્યવસ્થિત કરેલી સ્પષ્ટ નોંધો — સૂત્રો, કોષ્ટકો, 18 ઉકેલાયેલા NMR દાખલાઓ, રાસાયણિક પ્રક્રિયાઓ અને સ્વચ્છ આકૃતિઓ સાથે.
       </p>
     </section>
 
     <!-- INFO STRIP -->
     <section class="grid grid-cols-3 gap-2.5">
       <div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-3">
-        <div class="text-[10px] text-slate-500 dark:text-slate-400">કુલ એકમો</div>
-        <div class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white mt-0.5">4 Units (1–4)</div>
+        <div class="text-[10px] text-slate-500 dark:text-slate-400">વિષય / કુલ એકમો</div>
+        <div class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white mt-0.5">4 Units (Ch. 1–4)</div>
       </div>
       <div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-3">
         <div class="text-[10px] text-slate-500 dark:text-slate-400">ભાષા શૈલી</div>
         <div class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white mt-0.5">ગુજરાતી + English</div>
       </div>
       <div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-3">
-        <div class="text-[10px] text-slate-500 dark:text-slate-400">મૂળ નોટબુક</div>
-        <div class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white mt-0.5">18 Pages</div>
+        <div class="text-[10px] text-slate-500 dark:text-slate-400">નોટબુક તારીખ ગાળો</div>
+        <div class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white mt-0.5">18 Nov – 17 Dec</div>
       </div>
     </section>
 
@@ -197,398 +250,842 @@
         <h2 class="text-base font-extrabold text-teal-900 dark:text-teal-300">અનુક્રમણિકા (Table of Contents)</h2>
       </div>
       <div>
-        <a href="#unit1" class="toc-row">
-          <div class="flex items-start justify-between gap-2">
-            <div class="font-bold text-sm text-slate-900 dark:text-white">Unit 1: ઉષ્માગતિશાસ્ત્ર &amp; રાસાયણિક ગતિકી (Thermodynamics &amp; Kinetics)</div>
-            <span class="text-[11px] font-semibold text-teal-700 dark:text-teal-400 shrink-0">pp. 1–6</span>
-          </div>
-          <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">પ્રતિવર્તી/અપ્રતિવર્તી એન્ટ્રોપી ફેરફાર • વાયુ મિશ્રણ એન્ટ્રોપી • દ્વિતીયક્રમ પ્રક્રિયા &amp; આલેખ • પ્રથમ ક્રમનો દાખલો</div>
-        </a>
         <a href="#unit2" class="toc-row">
           <div class="flex items-start justify-between gap-2">
-            <div class="font-bold text-sm text-slate-900 dark:text-white">Unit 2: આયોનિક સંતુલન (Ionic Equilibrium)</div>
-            <span class="text-[11px] font-semibold text-teal-700 dark:text-teal-400 shrink-0">pp. 7–9</span>
+            <div class="font-bold text-sm text-slate-900 dark:text-white">Unit 2: NMR સ્પેક્ટ્રોસ્કોપી (NMR Spectroscopy)</div>
+            <span class="text-[11px] font-semibold text-teal-700 dark:text-teal-400 shrink-0">pp. 1–10</span>
           </div>
-          <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">pH માપક્રમ (Sorensen, 1909) • નિર્બળ એસિડ + પ્રબળ બેઈઝ ક્ષાર pH • નિર્બળ એસિડ + નિર્બળ બેઈઝ ક્ષાર pH</div>
+          <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">Multiplicity Codes • 15 સંયોજનોનું કોષ્ટક • 18 દાખલાઓ • Shielding/Deshielding • TMS • Chemical Shift • Spin-Spin Coupling • Deuterium Labeling</div>
         </a>
         <a href="#unit3" class="toc-row">
           <div class="flex items-start justify-between gap-2">
-            <div class="font-bold text-sm text-slate-900 dark:text-white">Unit 3: આલ્કોહોલ, ફિનોલ, આલ્ડિહાઈડ અને કિટોન</div>
-            <span class="text-[11px] font-semibold text-teal-700 dark:text-teal-400 shrink-0">pp. 10–15</span>
+            <div class="font-bold text-sm text-slate-900 dark:text-white">Unit 3: ફોટો કેમેસ્ટ્રી (Photochemistry)</div>
+            <span class="text-[11px] font-semibold text-teal-700 dark:text-teal-400 shrink-0">pp. 11–16</span>
           </div>
-          <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">ફિનોલ હેલોજીનેશન/નાઈટ્રેશન • લ્યુકાસ કસોટી • ઓક્સિડેશન • કેનિઝારો પ્રક્રિયા • રોઝનમંડ &amp; ડાયઆલ્કાઈલ કેડમિયમ</div>
+          <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">આઈન્સ્ટાઈનનો નિયમ &amp; ઊર્જા સમીકરણ • ક્વોન્ટમ કાર્યક્ષમતા (Φ) • પ્રસ્ફુરણ • પાશ્ચાદ સ્ફુરણ • રાસાયણિક સ્ફુરણ • પ્રકાશ સંવેદિત પ્રક્રિયાઓ</div>
         </a>
         <a href="#unit4" class="toc-row">
           <div class="flex items-start justify-between gap-2">
-            <div class="font-bold text-sm text-slate-900 dark:text-white">Unit 4: પોલીન્યુક્લિયર હાઈડ્રોકાર્બન &amp; સંસ્પંદન (Resonance)</div>
-            <span class="text-[11px] font-semibold text-teal-700 dark:text-teal-400 shrink-0">pp. 15–18</span>
+            <div class="font-bold text-sm text-slate-900 dark:text-white">Unit 4: ટર્પિનોઈડ્સ અને આલ્કલોઈડ્સ (Terpenoids &amp; Alkaloids)</div>
+            <span class="text-[11px] font-semibold text-teal-700 dark:text-teal-400 shrink-0">pp. 16–33</span>
           </div>
-          <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">હાવર્થ સંશ્લેષણ (નેફ્થેલીન) • α-આક્રમણ સંસ્પંદન • ફિનોલ vs આલ્કોહોલ • કાર્બોક્સિલેટ vs ફિનોક્સાઈડ આયન</div>
+          <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">આઈસોપ્રિન નિયમ • સિટ્રાલ • α-ટર્પિનીઓલ • કેમ્ફર • કોનિન • નિકોટીન • એટ્રોપિન (ટ્રોપિક એસિડ અને ટ્રોપિન)</div>
+        </a>
+        <a href="#ch1" class="toc-row">
+          <div class="flex items-start justify-between gap-2">
+            <div class="font-bold text-sm text-slate-900 dark:text-white">Ch. 01: અવકાશ રસાયણ (Stereochemistry)</div>
+            <span class="text-[11px] font-semibold text-teal-700 dark:text-teal-400 shrink-0">pp. 33–36</span>
+          </div>
+          <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">એલિન સંયોજનો • બાયફિનાઈલ સંયોજનો (Atropisomerism) • સ્પાયરિન સંયોજનોની પ્રકાશક્રિયાશીલતા</div>
         </a>
       </div>
     </section>
 
     <div class="eq-soft text-xs sm:text-sm">
-      <div class="font-bold text-teal-800 dark:text-teal-300 mb-1">પરીક્ષા માટે ખાસ નોંધ</div>
-      દરેક સમીકરણ, વ્યુત્પત્તિ, આલેખ અને રાસાયણિક પ્રક્રિયા તમારી મૂળ નોટબુક મુજબ ક્રમબદ્ધ રીતે ગોઠવેલી છે. Q-4 દાખલામાં રાઉન્ડિંગ તફાવત (<strong>166.11 s vs 166.16 s</strong>) સ્પષ્ટ નોંધ્યો છે.
+      <div class="font-bold text-teal-800 dark:text-teal-300 mb-1">પરીક્ષા માટે ઉપયોગી સૂચના</div>
+      <p class="m-0 text-slate-700 dark:text-slate-300">આ PDF માં તમારી નોટબુકના દરેક મુદ્દા, સૂત્રો અને દાખલાઓને ક્રમબદ્ધ રીતે રાખવામાં આવ્યા છે. જ્યાં હાથલખેલા અક્ષરોમાં નાની સ્પેલિંગ ભૂલો હતી (જેમ કે Singlate → Singlet, Quatrate → Quartet), ત્યાં સાચાં રાસાયણિક અંગ્રેજી શબ્દો મૂક્યા છે અને ગુજરાતી સમજૂતી અકબંધ રાખી છે.</p>
     </div>
 
-    <!-- UNIT 1 -->
-    <section id="unit1" class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-6 space-y-5 shadow-sm">
-      <h2 class="unit-heading text-lg sm:text-xl font-extrabold text-teal-900 dark:text-teal-300">
-        Unit 1: ઉષ્માગતિશાસ્ત્ર &amp; રાસાયણિક ગતિકી (Thermodynamics &amp; Kinetics)
+    <!-- ==================== UNIT 2 ==================== -->
+    <section id="unit2" class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-6 shadow-sm space-y-5">
+      <h2 class="unit-heading text-lg sm:text-xl font-extrabold text-teal-900 dark:text-teal-200">
+        Unit 2: NMR સ્પેક્ટ્રોસ્કોપી (NMR Spectroscopy)
       </h2>
 
-      <!-- U1 Q1 -->
-      <div class="space-y-2.5">
-        <h3 class="text-base font-bold text-teal-800 dark:text-teal-400">Q-1. પ્રતિવર્તી અને અપ્રતિવર્તી પરિવર્તન દરમિયાન એન્ટ્રોપી ફેરફાર સમજાવો</h3>
-        <p>
-          <strong>(1) પ્રતિવર્તી ફેરફાર (Reversible Process):</strong> ધારો કે વજન અને ઘર્ષણરહિત પિસ્ટન ધરાવતા નળાકારમાં આદર્શ વાયુનું કદ V<sub>1</sub> છે. તેને T કેલ્વિન તાપમાન ધરાવતા ઉષ્મા પ્રાપ્તિસ્થાન પર મૂકી સમતાપી પ્રતિવર્તી પ્રસરણ (V<sub>1</sub> → V<sub>2</sub>) કરાતાં વાયુ q<sub>r</sub> જેટલી ઉષ્મા મેળવે છે અને પ્રાપ્તિસ્થાન q<sub>r</sub> જેટલી ઉષ્મા ગુમાવે છે:
-        </p>
-        <ul class="list-disc pl-5 space-y-1.5">
-          <li>નળાકારના વાયુની એન્ટ્રોપીમાં વધારો: <strong>ΔS<sub>A</sub> = +q<sub>r</sub> / T</strong></li>
-          <li>ઉષ્મા પ્રાપ્તિસ્થાનની એન્ટ્રોપીમાં ઘટાડો: <strong>ΔS<sub>B</sub> = −q<sub>r</sub> / T</strong></li>
-          <li>પ્રસરણ દરમિયાન કુલ એન્ટ્રોપી ફેરફાર: <strong>ΔS<sub>1</sub> = ΔS<sub>A</sub> + ΔS<sub>B</sub> = q<sub>r</sub>/T − q<sub>r</sub>/T = 0</strong></li>
-        </ul>
-        <p>હવે તે જ વાયુનું T તાપમાને સમતાપી પ્રતિવર્તી સંકોચન (V<sub>2</sub> → V<sub>1</sub>) કરાતાં વાયુ q<sub>r</sub> ઉષ્મા ગુમાવે છે અને પ્રાપ્તિસ્થાન મેળવે છે:</p>
-        <ul class="list-disc pl-5">
-          <li>સંકોચન દરમિયાન કુલ ફેરફાર: <strong>ΔS<sub>2</sub> = ΔS<sub>A</sub>′ + ΔS<sub>B</sub>′ = −q<sub>r</sub>/T + q<sub>r</sub>/T = 0</strong></li>
-        </ul>
-        <div class="eq-box font-semibold">
-          પરિણામ: પ્રતિવર્તી ચક્રીય પ્રક્રિયામાં કુલ એન્ટ્રોપી ફેરફાર <strong>ΔS<sub>1</sub> + ΔS<sub>2</sub> = 0</strong> (એટલે કે એન્ટ્રોપી અચળ રહે છે).
-        </div>
-
-        <p>
-          <strong>(2) અપ્રતિવર્તી ફેરફાર (Irreversible Process):</strong> ધારો કે પ્રણાલી-1 નું તાપમાન T<sub>1</sub> અને પ્રણાલી-2 નું તાપમાન T<sub>2</sub> છે (T<sub>1</sub> &gt; T<sub>2</sub>). બંનેને ઉષ્મીય સંપર્કમાં લાવતાં Q જેટલી ઉષ્મા T<sub>1</sub> માંથી T<sub>2</sub> માં વહે છે:
-        </p>
-        <div class="eq-soft">
-          <div class="font-bold mb-2">ΔS<sub>1</sub> = −Q / T<sub>1</sub> &nbsp;|&nbsp; ΔS<sub>2</sub> = +Q / T<sub>2</sub></div>
-          <div class="text-center font-semibold py-1">
-            ΔS = ΔS<sub>1</sub> + ΔS<sub>2</sub> =
-            <span class="math-frac"><span>−Q</span><span>T<sub>1</sub></span></span> +
-            <span class="math-frac"><span>Q</span><span>T<sub>2</sub></span></span> =
-            Q (<span class="math-frac"><span>T<sub>1</sub> − T<sub>2</sub></span><span>T<sub>1</sub>T<sub>2</sub></span></span>) = +ve &nbsp; (T<sub>1</sub> &gt; T<sub>2</sub>)
-          </div>
-        </div>
-        <p>આમ, કુદરતમાં ચાલતી બધી જ સ્વયંસ્ફુરિત (અપ્રતિવર્તી) પ્રક્રિયાઓ દરમિયાન <strong>એન્ટ્રોપીમાં વધારો</strong> થાય છે.</p>
-      </div>
-
-      <!-- U1 Q2 -->
-      <div class="space-y-2.5 pt-3 border-t border-slate-100 dark:border-slate-800">
-        <h3 class="text-base font-bold text-teal-800 dark:text-teal-400">Q-2. બે આદર્શ વાયુઓને મિશ્ર કરવાથી એન્ટ્રોપીમાં થતા ફેરફારનું સમીકરણ</h3>
-        <p>
-          અચળ તાપમાન અને દબાણે બે આદર્શ વાયુઓને મિશ્ર કરતાં તેઓ આપમેળે સમાંગ મિશ્રણ બનાવે છે (શક્તિમાં ફેરફાર થતો નથી). ધારો કે પ્રથમ વાયુના n<sub>1</sub> મોલ V<sub>1</sub> કદ અને બીજા વાયુના n<sub>2</sub> મોલ V<sub>2</sub> કદ રોકે છે; મિશ્રણનું કુલ કદ <strong>V<sub>1</sub> + V<sub>2</sub></strong> થાય છે.
-        </p>
-        <ul class="list-disc pl-5 space-y-1.5">
-          <li>પ્રથમ વાયુ માટે: <strong>ΔS<sub>1</sub> = n<sub>1</sub> R ln[(V<sub>1</sub> + V<sub>2</sub>) / V<sub>1</sub>]</strong></li>
-          <li>બીજા વાયુ માટે: <strong>ΔS<sub>2</sub> = n<sub>2</sub> R ln[(V<sub>1</sub> + V<sub>2</sub>) / V<sub>2</sub>]</strong></li>
-          <li>કુલ ફેરફાર: <strong>ΔS<sub>mix</sub> = n<sub>1</sub> R ln[(V<sub>1</sub>+V<sub>2</sub>)/V<sub>1</sub>] + n<sub>2</sub> R ln[(V<sub>1</sub>+V<sub>2</sub>)/V<sub>2</sub>]</strong></li>
-        </ul>
-        <p>મોલઅંશ <strong>x<sub>1</sub> = n<sub>1</sub>/(n<sub>1</sub>+n<sub>2</sub>) = V<sub>1</sub>/(V<sub>1</sub>+V<sub>2</sub>)</strong> અને <strong>x<sub>2</sub> = n<sub>2</sub>/(n<sub>1</sub>+n<sub>2</sub>) = V<sub>2</sub>/(V<sub>1</sub>+V<sub>2</sub>)</strong> મુકતાં:</p>
-        <div class="eq-box text-center font-bold">
-          ΔS<sub>mix</sub> = −R ( n<sub>1</sub> ln x<sub>1</sub> + n<sub>2</sub> ln x<sub>2</sub> ) = −R ∑ n<sub>m</sub> ln x<sub>m</sub>
+      <!-- 2.1 Multiplicity Codes -->
+      <div>
+        <h3 class="text-base font-bold text-slate-900 dark:text-white mb-2">1. Multiplicity Codes (સિગ્નલ વિભાજનના પ્રકાર)</h3>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs sm:text-sm">
+          <div class="bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 rounded-lg px-2.5 py-2 text-center font-semibold">1. Singlet (સિંગ્લેટ)</div>
+          <div class="bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 rounded-lg px-2.5 py-2 text-center font-semibold">2. Doublet (ડબ્લેટ)</div>
+          <div class="bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 rounded-lg px-2.5 py-2 text-center font-semibold">3. Triplet (ટ્રિપ્લેટ)</div>
+          <div class="bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 rounded-lg px-2.5 py-2 text-center font-semibold">4. Quartet (ક્વાર્ટેટ)</div>
+          <div class="bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 rounded-lg px-2.5 py-2 text-center font-semibold">5. Quintet (ક્વિન્ટેટ)</div>
+          <div class="bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 rounded-lg px-2.5 py-2 text-center font-semibold">6. Sextet / Hexet</div>
+          <div class="bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 rounded-lg px-2.5 py-2 text-center font-semibold">7. Septet (સેપ્ટેટ)</div>
+          <div class="bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 rounded-lg px-2.5 py-2 text-center font-semibold">8. Multiplet (મલ્ટિપ્લેટ)</div>
         </div>
       </div>
 
-      <!-- U1 Q3 -->
-      <div class="space-y-2.5 pt-3 border-t border-slate-100 dark:border-slate-800">
-        <h3 class="text-base font-bold text-teal-800 dark:text-teal-400">Q-3. દ્વિતીયક્રમની પ્રક્રિયા (Second Order Reaction) માટે વેગ અચળાંક k અને લાક્ષણિકતાઓ</h3>
-        <p>જે પ્રક્રિયામાં પ્રક્રિયકના બે અણુ કે બે પરમાણુની સાંદ્રતામાં ફેરફાર થાય તેને દ્વિતીયક્રમની પ્રક્રિયા કહે છે (<strong>A + A → P</strong> અથવા <strong>A + B → P</strong>).</p>
-        <div class="eq-box space-y-2">
-          <div><strong>(a) સમાન સાંદ્રતા હોય ત્યારે:</strong> dx / (a−x)<sup>2</sup> = k dt → સંકલન: 1/(a−x) = kt + c; t=0 એ x=0 → c = 1/a:</div>
-          <div class="text-center font-semibold">
-            k = <span class="math-frac"><span>1</span><span>at</span></span> · <span class="math-frac"><span>x</span><span>a − x</span></span>
-          </div>
-          <div class="pt-1 border-t border-emerald-200 dark:border-emerald-800/70"><strong>(b) જુદી-જુદી સાંદ્રતા:</strong></div>
-          <div class="text-center font-semibold">
-            k = <span class="math-frac"><span>2.303</span><span>t (a − b)</span></span> log <span class="math-frac"><span>b (a − x)</span><span>a (b − x)</span></span>
-          </div>
-        </div>
-        <ul class="list-disc pl-5 space-y-1.5">
-          <li><strong>લાક્ષણિકતા (1) એકમ:</strong> વેગ અચળાંક k નો એકમ <strong>સાંદ્રતા<sup>−1</sup> · સમય<sup>−1</sup> (L mol<sup>−1</sup> s<sup>−1</sup>)</strong> થાય.</li>
-          <li><strong>લાક્ષણિકતા (2) આલેખ પરથી k ની ગણતરી:</strong> નીચે મુજબ બે સુરેખ આલેખ મળે છે (y = mx + c સ્વરૂપ).</li>
-          <li><strong>લાક્ષણિકતા (3) અર્ધ-આયુષ્ય સમય (t<sub>1/2</sub>):</strong> x = a/2 મુકતાં <strong>t<sub>1/2</sub> = 1 / (a·k) → t<sub>1/2</sub> ∝ 1/a</strong> (પ્રારંભિક સાંદ્રતાના વ્યસ્ત પ્રમાણમાં).</li>
-        </ul>
-
-        <!-- Figure 1: SVG Linear Plots -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
-          <div class="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 p-3">
-            <div class="text-center text-[11px] font-bold text-slate-800 dark:text-slate-200 mb-1">(a) સમાન સાંદ્રતા: 1/(a−x) vs t</div>
-            <svg viewBox="0 0 260 150" class="w-full h-auto">
-              <line x1="48" y1="122" x2="240" y2="122" stroke="#334155" stroke-width="2"/>
-              <line x1="48" y1="122" x2="48" y2="18" stroke="#334155" stroke-width="2"/>
-              <line x1="48" y1="92" x2="225" y2="32" stroke="#0d9488" stroke-width="2.5"/>
-              <polyline points="118,68 182,68 182,46" fill="none" stroke="#64748b" stroke-width="1.3" stroke-dasharray="4 3"/>
-              <text x="187" y="61" font-size="10" font-weight="600" fill="#0d9488">ઢાળ = AB/BC = k</text>
-              <text x="55" y="108" font-size="10" font-weight="600" fill="#dc2626">આંતરછેદ = 1/a</text>
-              <text x="4" y="75" font-size="10" fill="#475569">1/(a−x)</text>
-              <text x="135" y="140" font-size="10" fill="#475569">t →</text>
-            </svg>
-          </div>
-          <div class="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 p-3">
-            <div class="text-center text-[11px] font-bold text-slate-800 dark:text-slate-200 mb-1">(b) જુદી સાંદ્રતા: log[(a−x)/(b−x)] vs t</div>
-            <svg viewBox="0 0 260 150" class="w-full h-auto">
-              <line x1="52" y1="122" x2="240" y2="122" stroke="#334155" stroke-width="2"/>
-              <line x1="52" y1="122" x2="52" y2="18" stroke="#334155" stroke-width="2"/>
-              <line x1="52" y1="94" x2="228" y2="34" stroke="#0d9488" stroke-width="2.5"/>
-              <polyline points="122,70 186,70 186,48" fill="none" stroke="#64748b" stroke-width="1.3" stroke-dasharray="4 3"/>
-              <text x="135" y="30" font-size="10" font-weight="600" fill="#0d9488">ઢાળ = (a−b)k/2.303</text>
-              <text x="58" y="110" font-size="10" font-weight="600" fill="#dc2626">આંતરછેદ = log(a/b)</text>
-              <text x="2" y="72" font-size="8.5" fill="#475569">log(a−x)/(b−x)</text>
-              <text x="138" y="140" font-size="10" fill="#475569">t →</text>
-            </svg>
-          </div>
-        </div>
-        <div class="text-center text-xs text-slate-500 dark:text-slate-400">આકૃતિ 1: દ્વિતીયક્રમની પ્રક્રિયા માટે k શોધવાના સુરેખ આલેખો</div>
-      </div>
-
-      <!-- U1 Q4 -->
-      <div class="space-y-2.5 pt-3 border-t border-slate-100 dark:border-slate-800">
-        <h3 class="text-base font-bold text-teal-800 dark:text-teal-400">Q-4. દાખલો (પ્રથમ ક્રમની પ્રક્રિયા)</h3>
-        <div class="eq-soft">
-          <div class="font-bold text-teal-800 dark:text-teal-300 text-xs mb-1">રકમ:</div>
-          પ્રથમ ક્રમની એક પ્રક્રિયા માટે અર્ધ-આયુષ્ય સમય (t<sub>1/2</sub>) 50 સેકંડ છે. આ પ્રક્રિયા 90% પૂર્ણ થવા માટે કેટલો સમય જોઈશે?
-        </div>
-        <div class="font-bold text-sm">ઉકેલ:</div>
-        <ul class="list-disc pl-5 space-y-1.5">
-          <li><strong>પગલું 1 (k શોધવો):</strong> k = (2.303 / t) log[a / (a−x)] = (2.303 / 50) log(100 / 50) = 0.04606 × 0.3010 = <strong>1.3864 × 10<sup>−2</sup> s<sup>−1</sup></strong></li>
-          <li><strong>પગલું 2 (90% પૂર્ણ થવાનો સમય):</strong> t = (2.303 / 1.3864×10<sup>−2</sup>) log(100 / 10) = (2.303 / 1.3864×10<sup>−2</sup>) × 1 = <strong>166.11 s</strong> (નોટબુકમાં રાઉન્ડિંગ મુજબ <em>166.16 s</em> લખેલ છે).</li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- UNIT 2 -->
-    <section id="unit2" class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-6 space-y-5 shadow-sm">
-      <h2 class="unit-heading text-lg sm:text-xl font-extrabold text-teal-900 dark:text-teal-300">
-        Unit 2: આયોનિક સંતુલન (Ionic Equilibrium)
-      </h2>
-
-      <div class="space-y-2">
-        <h3 class="text-base font-bold text-teal-800 dark:text-teal-400">Q-1. pH માપક્રમ સમજાવો</h3>
-        <ul class="list-disc pl-5 space-y-1.5">
-          <li>1909 માં સોરેન્સન (<strong>Sørensen</strong>) નામના વૈજ્ઞાનિકે અલ્પ સાંદ્રતાવાળા H<sup>+</sup> આયનોની સાંદ્રતા રજૂ કરવા માટે pH માપક્રમ દાખલ કર્યો.</li>
-          <li><strong>વ્યાખ્યા:</strong> દ્રાવણના હાઈડ્રોજન આયનોની સાંદ્રતાના ઋણ લઘુગુણકને દ્રાવણનો pH કહેવાય છે: <strong>pH = −log[H<sup>+</sup>] = log(1 / [H<sup>+</sup>])</strong>.</li>
-          <li>25°C એ પાણીનો આયનિક ગુણાકાર <strong>K<sub>w</sub> = [H<sup>+</sup>][OH<sup>−</sup>] = 1.0 × 10<sup>−14</sup></strong> છે. તટસ્થ/શુદ્ધ પાણી માટે <strong>[H<sup>+</sup>] = [OH<sup>−</sup>] = 10<sup>−7</sup></strong> હોવાથી <strong>pH = log(10<sup>7</sup>) = 7</strong> થાય.</li>
-        </ul>
-      </div>
-
-      <div class="space-y-2 pt-3 border-t border-slate-100 dark:border-slate-800">
-        <h3 class="text-base font-bold text-teal-800 dark:text-teal-400">Q-2. નિર્બળ એસિડ અને પ્રબળ બેઈઝના ક્ષારના જળવિભાજનથી પ્રાપ્ત દ્રાવણનું pH</h3>
-        <p>ક્ષાર MA માટે સંતુલન સમીકરણ: <strong>A<sup>−</sup> + H<sub>2</sub>O ⇌ OH<sup>−</sup> + HA</strong></p>
-        <ul class="list-disc pl-5 space-y-1.5">
-          <li>જળવિભાજન અચળાંક: <strong>K<sub>h</sub> = [OH<sup>−</sup>][HA] / [A<sup>−</sup>] = K<sub>w</sub> / K<sub>a</sub></strong></li>
-          <li>જો ક્ષારની સાંદ્રતા c હોય અને [HA] = [OH<sup>−</sup>] હોય તો: <strong>[OH<sup>−</sup>]<sup>2</sup> / c = K<sub>w</sub> / K<sub>a</sub> → [OH<sup>−</sup>] = √(cK<sub>w</sub> / K<sub>a</sub>)</strong></li>
-          <li>[H<sup>+</sup>][OH<sup>−</sup>] = K<sub>w</sub> મુકતાં: <strong>K<sub>w</sub> / [H<sup>+</sup>] = √(cK<sub>w</sub> / K<sub>a</sub>) → [H<sup>+</sup>] = √(K<sub>a</sub>K<sub>w</sub> / c)</strong></li>
-        </ul>
-        <div class="eq-box font-bold">બંને બાજુ −log લેતાં: &nbsp; pH = ½ pK<sub>a</sub> + ½ pK<sub>w</sub> + ½ log c</div>
-      </div>
-
-      <div class="space-y-2 pt-3 border-t border-slate-100 dark:border-slate-800">
-        <h3 class="text-base font-bold text-teal-800 dark:text-teal-400">Q-3. નિર્બળ એસિડ અને નિર્બળ બેઈઝના ક્ષારનું જળવિભાજન અને pH</h3>
-        <p>સંતુલન પ્રક્રિયા: <strong>M<sup>+</sup> + A<sup>−</sup> + H<sub>2</sub>O ⇌ MOH + HA</strong></p>
-        <ul class="list-disc pl-5 space-y-1.5">
-          <li><strong>K<sub>h</sub> = [MOH][HA] / ([M<sup>+</sup>][A<sup>−</sup>]); K<sub>w</sub> = [H<sup>+</sup>][OH<sup>−</sup>]; K<sub>a</sub> = [H<sup>+</sup>][A<sup>−</sup>]/[HA]; K<sub>b</sub> = [M<sup>+</sup>][OH<sup>−</sup>]/[MOH]</strong></li>
-          <li>તેથી <strong>K<sub>w</sub> / (K<sub>a</sub>K<sub>b</sub>) = [MOH][HA] / ([M<sup>+</sup>][A<sup>−</sup>]) = K<sub>h</sub></strong></li>
-          <li>જળવિભાજન માત્રા (h): <strong>K<sub>h</sub> = (ch × ch) / [c(1−h)·c(1−h)] → √K<sub>h</sub> = h / (1−h) ≈ h</strong> (સાંદ્રતા c થી સ્વતંત્ર).</li>
-          <li>pH ગણતરી: <strong>[H<sup>+</sup>] = K<sub>a</sub>[HA]/[A<sup>−</sup>] = K<sub>a</sub>·h = K<sub>a</sub>√K<sub>h</sub> = √(K<sub>w</sub>K<sub>a</sub> / K<sub>b</sub>)</strong></li>
-        </ul>
-        <div class="eq-box font-bold">બંને બાજુ −log લેતાં: &nbsp; pH = ½ pK<sub>w</sub> + ½ pK<sub>a</sub> − ½ pK<sub>b</sub></div>
-      </div>
-    </section>
-
-    <!-- UNIT 3 -->
-    <section id="unit3" class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-6 space-y-5 shadow-sm">
-      <h2 class="unit-heading text-lg sm:text-xl font-extrabold text-teal-900 dark:text-teal-300">
-        Unit 3: (a) આલ્કોહોલ, ફિનોલ (b) આલ્ડિહાઈડ, કિટોન
-      </h2>
-
-      <!-- U3 Q1 -->
-      <div class="space-y-2.5">
-        <h3 class="text-base font-bold text-teal-800 dark:text-teal-400">Q-1. ફિનોલની હેલોજીનેશન અને નાઈટ્રેશન પ્રક્રિયાઓ</h3>
-        <ul class="list-disc pl-5 space-y-2">
-          <li><strong>હેલોજીનેશન (બ્રોમિનેશન):</strong> બેન્ઝીન રિંગ પર –OH સમૂહ પ્રબળ સક્રિયકારક હોવાથી જલીય Br<sub>2</sub> સાથે તરત જ <strong>2,4,6-ટ્રાયબ્રોમો ફિનોલ</strong> મળે છે.</li>
-        </ul>
-        <div class="eq-soft font-medium">
-          C<sub>6</sub>H<sub>5</sub>–OH + 3 Br<sup>+</sup> → 2,4,6-Tribromophenol + 3 H<sup>+</sup> &nbsp;|&nbsp;
-          C<sub>6</sub>H<sub>5</sub>–OH + Br<sub>2</sub>/CS<sub>2</sub> (0°C, Fe) → p-બ્રોમો ફિનોલ (મુખ્ય) + o-બ્રોમો ફિનોલ
-        </div>
-        <p>આયોડિનેશન માટે <strong>આયોડિન મોનોક્લોરાઈડ (ICl)</strong> વપરાય છે.</p>
-        <ul class="list-disc pl-5">
-          <li><strong>નાઈટ્રેશન:</strong> HNO<sub>3</sub> + H<sub>2</sub>SO<sub>4</sub> ની હાજરીમાં NO<sub>2</sub><sup>+</sup> (નાઈટ્રોનિયમ આયન) બનીને <strong>o-નાઈટ્રો ફિનોલ</strong> અને <strong>p-નાઈટ્રો ફિનોલ</strong> આપે છે. વધુ નાઈટ્રેશન કરતાં → <strong>2,4-ડાયનાઈટ્રો ફિનોલ</strong> → <strong>2,4,6-ટ્રાયનાઈટ્રો ફિનોલ (પિક્રિક એસિડ)</strong> બને છે.</li>
-        </ul>
-      </div>
-
-      <!-- U3 Q2 -->
-      <div class="space-y-3 pt-3 border-t border-slate-100 dark:border-slate-800">
-        <h3 class="text-base font-bold text-teal-800 dark:text-teal-400">Q-2. ટૂંક નોંધ: (a) લ્યુકાસ કસોટી (b) આલ્કોહોલનું ઓક્સિડેશન</h3>
-        <p>
-          <strong>(a) લ્યુકાસ કસોટી (Lucas Test):</strong> આલ્કોહોલની હેલોજન એસિડ સાથે નિર્જળ ZnCl<sub>2</sub> / conc. HCl ની હાજરીમાં પ્રક્રિયા કરતાં આલ્કાઈલ હેલાઈડ બને છે (<strong>R–OH + HCl → R–Cl + H<sub>2</sub>O</strong>):
-        </p>
+      <!-- 2.2 15 Compounds Table -->
+      <div>
+        <h3 class="text-base font-bold text-slate-900 dark:text-white mb-2">2. પ્રોટોનના પ્રકાર અને NMR સિગ્નલ કોષ્ટક (15 સંયોજનો)</h3>
         <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700">
-          <table class="lucas-table">
+          <table class="chem-table">
             <thead>
               <tr>
-                <th>આલ્કોહોલનો પ્રકાર</th>
-                <th>પ્રક્રિયા પરિણામ (નિર્જળ ZnCl<sub>2</sub> + conc. HCl)</th>
-                <th>ઉદાહરણ</th>
+                <th>ક્રમ</th>
+                <th>બંધારણ (Structure)</th>
+                <th>પ્રોટોનના પ્રકાર</th>
+                <th>NMR Signal</th>
               </tr>
             </thead>
             <tbody>
-              <tr>
-                <td><strong>3° આલ્કોહોલ (તૃતીયક)</strong></td>
-                <td>ઓરડાના તાપમાને <strong>તરત જ</strong> દૂધિયું દ્રાવણ આપે છે.</td>
-                <td>3°-બ્યુટાઈલ આલ્કોહોલ → 3°-બ્યુટાઈલ ક્લોરાઈડ</td>
-              </tr>
-              <tr>
-                <td><strong>2° આલ્કોહોલ (દ્વિતીયક)</strong></td>
-                <td><strong>થોડીવાર (આશરે 5 મિનિટ)</strong> પછી દૂધિયું દ્રાવણ આપે છે.</td>
-                <td>2-પ્રોપેનોલ + સાંદ્ર HBr → 2-બ્રોમો પ્રોપેન</td>
-              </tr>
-              <tr>
-                <td><strong>1° આલ્કોહોલ (પ્રાથમિક)</strong></td>
-                <td>સામાન્ય તાપમાને પ્રક્રિયા થતી નથી (ઊંચા તાપમાને R–Cl).</td>
-                <td>1-બ્યુટેનોલ → 1-ક્લોરો બ્યુટેન (ગરમ કરતાં)</td>
-              </tr>
+              <tr><td>1</td><td><b>CH<sub>3</sub><sup>(a)</sup>–Cl</b></td><td>a – 3H</td><td>a – Singlet</td></tr>
+              <tr><td>2</td><td><b>CH<sub>3</sub><sup>(a)</sup>–CH<sub>2</sub><sup>(b)</sup>–Cl</b></td><td>a – 3H, b – 2H</td><td>a – Triplet, b – Quartet</td></tr>
+              <tr><td>3</td><td><b>CH<sub>3</sub><sup>(a)</sup>–CH<sub>2</sub><sup>(b)</sup>–CH<sub>2</sub><sup>(c)</sup>–Cl</b></td><td>a – 3H, b – 2H, c – 2H</td><td>a – Triplet, b – Sextet (Hexet), c – Triplet</td></tr>
+              <tr><td>4</td><td><b>CH<sub>3</sub><sup>(a)</sup>–O–CH<sub>3</sub><sup>(a)</sup></b></td><td>a – 6H</td><td>a – Singlet</td></tr>
+              <tr><td>5</td><td><b>CH<sub>3</sub><sup>(a)</sup>–CH<sub>2</sub><sup>(b)</sup>–O–CH<sub>3</sub><sup>(c)</sup></b></td><td>a – 3H, b – 2H, c – 3H</td><td>a – Triplet, b – Quartet, c – Singlet</td></tr>
+              <tr><td>6</td><td><b>CH<sub>3</sub><sup>(a)</sup>–CH<sub>2</sub><sup>(b)</sup>–O–CH<sub>2</sub><sup>(b)</sup>–CH<sub>3</sub><sup>(a)</sup></b></td><td>a – 6H, b – 4H*</td><td>a – Triplet, b – Quartet</td></tr>
+              <tr><td>7</td><td><b>(CH<sub>3</sub><sup>(a)</sup>)<sub>2</sub>CH<sup>(b)</sup>–Cl</b></td><td>a – 6H, b – 1H</td><td>a – Doublet, b – Septet (નોટબુકમાં singlet લખેલ)</td></tr>
+              <tr><td>8</td><td><b>(CH<sub>3</sub><sup>(a)</sup>)<sub>3</sub>C–Cl</b></td><td>a – 9H</td><td>a – Singlet</td></tr>
+              <tr><td>9</td><td><b>CH<sub>3</sub><sup>(a)</sup>–OH<sup>(b)</sup></b></td><td>a – 3H*, b – 1H</td><td>a – Singlet, b – Singlet</td></tr>
+              <tr><td>10</td><td><b>CH<sub>3</sub><sup>(a)</sup>–CH<sub>2</sub><sup>(b)</sup>–OH<sup>(c)</sup></b></td><td>a – 3H, b – 2H, c – 1H</td><td>a – Triplet, b – Quartet, c – Singlet</td></tr>
+              <tr><td>11</td><td><b>(CH<sub>3</sub><sup>(a)</sup>)<sub>2</sub>CH<sup>(b)</sup>–O–CH<sub>2</sub><sup>(c)</sup>–CH<sub>3</sub><sup>(d)</sup></b></td><td>a – 6H, b – 1H, c – 2H, d – 3H</td><td>a – Doublet, b – Septet, c – Quartet, d – Triplet</td></tr>
+              <tr><td>12</td><td><b>(CH<sub>3</sub><sup>(a)</sup>)<sub>3</sub>C–O–CH<sub>2</sub><sup>(b)</sup>–CH<sub>3</sub><sup>(c)</sup></b></td><td>a – 9H, b – 2H, c – 3H</td><td>a – Singlet, b – Quartet, c – Triplet</td></tr>
+              <tr><td>13</td><td><b>C<sub>6</sub>H<sub>5</sub><sup>(b)</sup>–CH<sub>3</sub><sup>(a)</sup></b> (Toluene)</td><td>a – 3H, b – 5H</td><td>a – Singlet, b – Singlet</td></tr>
+              <tr><td>14</td><td><b>C<sub>6</sub>H<sub>5</sub><sup>(c)</sup>–CH<sub>2</sub><sup>(b)</sup>–CH<sub>3</sub><sup>(a)</sup></b> (Ethylbenzene)</td><td>a – 3H, b – 2H, c – 5H</td><td>a – Triplet, b – Quartet, c – Singlet</td></tr>
+              <tr><td>15</td><td><b>C<sub>6</sub>H<sub>5</sub><sup>(c)</sup>–CH<sup>(b)</sup>(CH<sub>3</sub><sup>(a)</sup>)<sub>2</sub></b> (Cumene)</td><td>a – 6H, b – 1H, c – 5H</td><td>a – Doublet, b – Septet, c – Singlet</td></tr>
             </tbody>
           </table>
         </div>
-
-        <p class="pt-2"><strong>(b) આલ્કોહોલનું ઓક્સિડેશન (K<sub>2</sub>Cr<sub>2</sub>O<sub>7</sub>+H<sub>2</sub>SO<sub>4</sub>, CrO<sub>3</sub>, KMnO<sub>4</sub>, HNO<sub>3</sub>):</strong></p>
-        <ul class="list-disc pl-5 space-y-1.5">
-          <li><strong>1° આલ્કોહોલ:</strong> પ્રથમ તેટલા જ કાર્બનવાળો <strong>આલ્ડિહાઈડ</strong> અને આગળ એસિડ આપે છે (<strong>CH<sub>3</sub>CH<sub>2</sub>OH → CH<sub>3</sub>CHO → CH<sub>3</sub>COOH</strong>). KMnO<sub>4</sub> વડે સીધો જ એસિડ બને છે.</li>
-          <li><strong>2° આલ્કોહોલ:</strong> પ્રથમ તેટલા જ કાર્બનવાળો <strong>કિટોન</strong> (દા.ત., 2-પ્રોપેનોલ → એસિટોન) અને પ્રબળ ઓક્સિડેશન (CrO<sub>3</sub>/HNO<sub>3</sub>) થી ઓછા કાર્બનવાળો એસિડ (CH<sub>3</sub>COOH + CO<sub>2</sub> + H<sub>2</sub>O).</li>
-          <li><strong>3° આલ્કોહોલ:</strong> α-H ગેરહાજર હોવાથી સહેલાઈથી ઓક્સિડેશન થતું નથી; પ્રબળ CrO<sub>3</sub>/HNO<sub>3</sub> થી ઓછા કાર્બનવાળો કિટોન (એસિટોન) અને પછી એસિટિક એસિડ મળે છે.</li>
-        </ul>
+        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1.5 italic">*નોંધ: ક્રમ 6 માં બે CH<sub>2</sub> સમૂહના કુલ 4H અને ક્રમ 9 માં CH<sub>3</sub> ના 3H હોય છે (નોટબુકમાં 2H લખાયા હતા).</p>
       </div>
 
-      <!-- U3 Q3 -->
-      <div class="space-y-2.5 pt-3 border-t border-slate-100 dark:border-slate-800">
-        <h3 class="text-base font-bold text-teal-800 dark:text-teal-400">Q-3. કેનિઝારો પ્રક્રિયા (Cannizzaro Reaction)</h3>
-        <p><strong>α-હાઈડ્રોજન ન ધરાવતા</strong> આલ્ડિહાઈડ (જેમ કે ફોર્માલ્ડિહાઈડ, બેન્ઝાલ્ડિહાઈડ) ને સાંદ્ર (50%) જલીય આલ્કલી સાથે ગરમ કરતાં એક અણુનું ઓક્સિડેશન (કાર્બોક્સિલિક એસિડનો સોડિયમ ક્ષાર) અને બીજા અણુનું રિડક્શન (આલ્કોહોલ) થાય છે.</p>
-        <div class="eq-soft space-y-1">
-          <div>2 HCHO + NaOH (50%) → CH<sub>3</sub>OH (મિથેનોલ) + HCOONa (સોડિયમ ફોર્મેટ)</div>
-          <div>2 C<sub>6</sub>H<sub>5</sub>CHO + NaOH (50%) → C<sub>6</sub>H<sub>5</sub>CH<sub>2</sub>OH (બેન્ઝાઈલ આલ્કોહોલ) + C<sub>6</sub>H<sub>5</sub>COONa (સોડિયમ બેન્ઝોએટ)</div>
-          <div><strong>ક્રોસ કેનિઝારો:</strong> C<sub>6</sub>H<sub>5</sub>CHO + HCHO + NaOH → HCOONa + C<sub>6</sub>H<sub>5</sub>CH<sub>2</sub>OH</div>
+      <!-- 2.3 Chemical Shift Table -->
+      <div>
+        <h3 class="text-base font-bold text-slate-900 dark:text-white mb-2">3. અગત્યના Chemical Shift (δ ppm) મૂલ્યો</h3>
+        <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700">
+          <table class="chem-table">
+            <thead>
+              <tr><th>પ્રોટોનનો પ્રકાર</th><th>δ મૂલ્ય (ppm)</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Aromatic Proton (એરોમેટિક પ્રોટોન)</td><td>δ = 6.5 – 8.8 ppm</td></tr>
+              <tr><td>Ester (R<sub>2</sub>–COO–R<sub>1</sub>)</td><td>R<sub>1</sub> (–O–CH) = 3.7 – 4.1 ppm; R<sub>2</sub> (–CO–CH) = 2.0 – 2.2 ppm</td></tr>
+              <tr><td>Aldehyde Proton (આલ્ડિહાઈડ –CHO)</td><td>δ = 9.0 – 10.0 ppm</td></tr>
+              <tr><td>Acid Proton (કાર્બોક્સિલિક એસિડ –COOH)</td><td>δ = 10.5 – 12.0 ppm</td></tr>
+            </tbody>
+          </table>
         </div>
-        <p><strong>સંયુક્ત ઉદાહરણ (પેન્ટાઈરીથ્રીટોલ):</strong> બેઈઝની હાજરીમાં CH<sub>3</sub>CHO + 3 HCHO (CaCO<sub>3</sub>/OH<sup>−</sup>) → 3 વખત આલ્ડોલ સંઘનન → કેનિઝારો પ્રક્રિયા → <strong>C(CH<sub>2</sub>OH)<sub>4</sub> (પેન્ટાઈરીથ્રીટોલ)</strong> (પ્લાસ્ટિક અને રેઝીનની બનાવટમાં ઉપયોગી).</p>
       </div>
 
-      <!-- U3 Q4 -->
-      <div class="space-y-2.5 pt-3 border-t border-slate-100 dark:border-slate-800">
-        <h3 class="text-base font-bold text-teal-800 dark:text-teal-400">Q-4. આલ્ડિહાઈડ અને કિટોનની બનાવટ</h3>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div class="rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50 p-3.5 space-y-1.5">
-            <div class="font-bold text-teal-800 dark:text-teal-300">(1) રોઝનમંડ પ્રક્રિયા (આલ્ડિહાઈડ)</div>
-            <p class="text-xs sm:text-sm">એસિડ ક્લોરાઈડની BaSO<sub>4</sub> પર રાખેલ Pd ઉદ્દીપક (S અથવા ક્વિનોલીન ઝેર) ની હાજરીમાં H<sub>2</sub> સાથે પ્રક્રિયા:</p>
-            <div class="font-bold text-xs sm:text-sm">R–COCl + H<sub>2</sub> → R–CHO + HCl</div>
-            <ul class="list-disc pl-4 text-xs sm:text-sm space-y-0.5">
-              <li>CH<sub>3</sub>COCl → CH<sub>3</sub>CHO (એસિટાલ્ડિહાઈડ)</li>
-              <li>C<sub>6</sub>H<sub>5</sub>COCl → C<sub>6</sub>H<sub>5</sub>CHO (બેન્ઝાલ્ડિહાઈડ)</li>
+      <!-- 2.4 Solved Examples 1-18 -->
+      <div class="space-y-3">
+        <h3 class="text-base font-bold text-slate-900 dark:text-white">4. ઉકેલાયેલા NMR બંધારણ દાખલાઓ (Examples 1 – 18)</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
+          <div class="ex-card">
+            <div class="font-bold text-teal-800 dark:text-teal-300 mb-1">Ex. 1: C<sub>8</sub>H<sub>8</sub>O</div>
+            <ul class="list-disc pl-4 space-y-0.5 m-0">
+              <li>δ = 7.3 (5H) Singlet → C<sub>6</sub>H<sub>5</sub></li>
+              <li>δ = 2.2 (3H) Singlet → CH<sub>3</sub></li>
+              <li>બાકી: C<sub>8</sub>H<sub>8</sub>O − C<sub>7</sub>H<sub>8</sub> = –CO–</li>
             </ul>
+            <div class="ex-ans">C<sub>6</sub>H<sub>5</sub>–CO–CH<sub>3</sub> (એસીટોફિનોન / Acetophenone)</div>
           </div>
-          <div class="rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50 p-3.5 space-y-1.5">
-            <div class="font-bold text-teal-800 dark:text-teal-300">(2) ડાયઆલ્કાઈલ કેડમિયમ વડે (કિટોન)</div>
-            <p class="text-xs sm:text-sm">એસિડ ક્લોરાઈડની ડાયઆલ્કાઈલ કેડમિયમ સાથે પ્રક્રિયા:</p>
-            <div class="font-bold text-xs sm:text-sm">2 RCOCl + CdR′<sub>2</sub> → 2 RCOR′ + CdCl<sub>2</sub></div>
-            <ul class="list-disc pl-4 text-xs sm:text-sm space-y-0.5">
-              <li>2 CH<sub>3</sub>COCl + (CH<sub>3</sub>)<sub>2</sub>Cd → 2 CH<sub>3</sub>COCH<sub>3</sub> (એસિટોન) + CdCl<sub>2</sub></li>
+
+          <div class="ex-card">
+            <div class="font-bold text-teal-800 dark:text-teal-300 mb-1">Ex. 2: C<sub>6</sub>H<sub>12</sub>O</div>
+            <ul class="list-disc pl-4 space-y-0.5 m-0">
+              <li>δ = 2.1 (3H) Singlet → CH<sub>3</sub></li>
+              <li>δ = 1.1 (9H) Singlet → 3(CH<sub>3</sub>)</li>
+              <li>બાકી: C<sub>6</sub>H<sub>12</sub>O − C<sub>4</sub>H<sub>12</sub> = C<sub>2</sub>O (C=O + C)</li>
             </ul>
+            <div class="ex-ans">(CH<sub>3</sub>)<sub>3</sub>C–CO–CH<sub>3</sub> (નિયો-બ્યુટાઈલ / પિનાકોલોન)</div>
           </div>
+
+          <div class="ex-card">
+            <div class="font-bold text-teal-800 dark:text-teal-300 mb-1">Ex. 3: C<sub>6</sub>H<sub>12</sub>O</div>
+            <ul class="list-disc pl-4 space-y-0.5 m-0">
+              <li>δ = 1.6 (3H) Singlet → CH<sub>3</sub></li>
+              <li>δ = 2.4 (2H) Doublet → CH<sub>2</sub></li>
+              <li>δ = 1.2 (1H) Multiplet → CH</li>
+              <li>δ = 0.92 (6H) Doublet → 2(CH<sub>3</sub>)</li>
+              <li>બાકી: C<sub>6</sub>H<sub>12</sub>O − C<sub>5</sub>H<sub>12</sub> = –CO–</li>
+            </ul>
+            <div class="ex-ans">(CH<sub>3</sub>)<sub>2</sub>CH–CH<sub>2</sub>–CO–CH<sub>3</sub> (iso-બ્યુટાઈલ મિથાઈલ કિટોન)</div>
+          </div>
+
+          <div class="ex-card">
+            <div class="font-bold text-teal-800 dark:text-teal-300 mb-1">Ex. 4: C<sub>5</sub>H<sub>10</sub>O<sub>2</sub></div>
+            <ul class="list-disc pl-4 space-y-0.5 m-0">
+              <li>δ = 4.9 (1H) Multiplet → CH</li>
+              <li>δ = 1.4 (3H) Singlet → CH<sub>3</sub></li>
+              <li>δ = 1.2 (6H) Doublet → 2(CH<sub>3</sub>)</li>
+              <li>બાકી: C<sub>5</sub>H<sub>10</sub>O<sub>2</sub> − C<sub>4</sub>H<sub>10</sub> = –CO<sub>2</sub>– (–COO–)</li>
+            </ul>
+            <div class="ex-ans">(CH<sub>3</sub>)<sub>2</sub>CH–O–CO–CH<sub>3</sub> (iso-પ્રોપાઈલ એસિટેટ ✓)<div class="font-normal text-[11px] opacity-85 mt-0.5">(નોટબુકમાં −O−C=O સ્થાન સરખામણી દર્શાવેલ છે)</div></div>
+          </div>
+
+          <div class="ex-card">
+            <div class="font-bold text-teal-800 dark:text-teal-300 mb-1">Ex. 5: C<sub>12</sub>H<sub>14</sub>O<sub>4</sub></div>
+            <ul class="list-disc pl-4 space-y-0.5 m-0">
+              <li>δ = 1.5 (6H) Triplet → 2(CH<sub>3</sub>)</li>
+              <li>δ = 4.5 (4H) Quartet → 2(CH<sub>2</sub>)</li>
+              <li>δ = 7.4 (4H) Singlet → C<sub>6</sub>H<sub>4</sub> (p-સમૂહ)</li>
+              <li>બાકી: C<sub>12</sub>H<sub>14</sub>O<sub>4</sub> − C<sub>10</sub>H<sub>14</sub> = C<sub>2</sub>O<sub>4</sub> = 2(–COO–)</li>
+            </ul>
+            <div class="ex-ans">p-C<sub>6</sub>H<sub>4</sub>(–O–CO–CH<sub>2</sub>–CH<sub>3</sub>)<sub>2</sub> (p-ફિનાઈલ ડાય-પ્રોપિઓનેટ)</div>
+          </div>
+
+          <div class="ex-card">
+            <div class="font-bold text-teal-800 dark:text-teal-300 mb-1">Ex. 6: C<sub>6</sub>H<sub>15</sub>N</div>
+            <ul class="list-disc pl-4 space-y-0.5 m-0">
+              <li>δ = 1.6 (6H) Quartet → 3(CH<sub>2</sub>)</li>
+              <li>δ = 2.4 (9H) Triplet → 3(CH<sub>3</sub>)</li>
+              <li>બાકી: C<sub>6</sub>H<sub>15</sub>N − C<sub>6</sub>H<sub>15</sub> = N</li>
+            </ul>
+            <div class="ex-ans">(CH<sub>3</sub>–CH<sub>2</sub>)<sub>3</sub>N (ટ્રાય-ઈથાઈલ એમાઈન)</div>
+          </div>
+
+          <div class="ex-card">
+            <div class="font-bold text-teal-800 dark:text-teal-300 mb-1">Ex. 7: C<sub>2</sub>H<sub>5</sub>O<sub>2</sub>N</div>
+            <ul class="list-disc pl-4 space-y-0.5 m-0">
+              <li>δ = 4.2 (2H) Quartet → CH<sub>2</sub></li>
+              <li>δ = 1.8 (3H) Triplet → CH<sub>3</sub></li>
+              <li>બાકી: C<sub>2</sub>H<sub>5</sub>O<sub>2</sub>N − C<sub>2</sub>H<sub>5</sub> = –NO<sub>2</sub></li>
+            </ul>
+            <div class="ex-ans">CH<sub>3</sub>–CH<sub>2</sub>–NO<sub>2</sub> (નાઈટ્રો ઈથેન)</div>
+          </div>
+
+          <div class="ex-card">
+            <div class="font-bold text-teal-800 dark:text-teal-300 mb-1">Ex. 8: C<sub>4</sub>H<sub>10</sub>O<sub>2</sub> (Symmetry Type)</div>
+            <ul class="list-disc pl-4 space-y-0.5 m-0">
+              <li>δ = 4.9 (2H) Singlet → 2(OH)</li>
+              <li>δ = 3.9 (4H) Triplet → 2(CH<sub>2</sub>)</li>
+              <li>δ = 2.2 (4H) Triplet → 2(CH<sub>2</sub>)</li>
+            </ul>
+            <div class="ex-ans">HO–CH<sub>2</sub>–CH<sub>2</sub>–CH<sub>2</sub>–CH<sub>2</sub>–OH (બ્યુટેન-1,4-ડાયોલ)</div>
+          </div>
+
+          <div class="ex-card">
+            <div class="font-bold text-teal-800 dark:text-teal-300 mb-1">Ex. 9: C<sub>7</sub>H<sub>8</sub>O</div>
+            <ul class="list-disc pl-4 space-y-0.5 m-0">
+              <li>δ = 7.2 (5H) Singlet → C<sub>6</sub>H<sub>5</sub></li>
+              <li>δ = 3.0 (2H) Singlet → CH<sub>2</sub></li>
+              <li>δ = 7.9 (1H) Singlet → OH</li>
+            </ul>
+            <div class="ex-ans">C<sub>6</sub>H<sub>5</sub>–CH<sub>2</sub>–OH (બેન્ઝાઈલ આલ્કોહોલ)</div>
+          </div>
+
+          <div class="ex-card">
+            <div class="font-bold text-teal-800 dark:text-teal-300 mb-1">Ex. 10: C<sub>9</sub>H<sub>8</sub>O<sub>2</sub></div>
+            <ul class="list-disc pl-4 space-y-0.5 m-0">
+              <li>δ = 10.8 (1H) Singlet → –COOH (OH)</li>
+              <li>δ = 7.7 (1H) Doublet → CH</li>
+              <li>δ = 6.5 (1H) Doublet → CH</li>
+              <li>δ = 7.2 (5H) Singlet → C<sub>6</sub>H<sub>5</sub></li>
+            </ul>
+            <div class="ex-ans">C<sub>6</sub>H<sub>5</sub>–CH=CH–COOH (સિનામિક એસિડ)</div>
+          </div>
+        </div>
+
+        <!-- Sq Integration Formula -->
+        <div class="eq-box text-center text-xs sm:text-sm">
+          <div class="font-bold mb-1.5 text-left">પ્રોટોનની સંખ્યા શોધવાનું સૂત્ર (Integration / Sq પદ્ધતિ — Ex. 11 &amp; 15):</div>
+          <span class="font-bold">પ્રોટોનની સંખ્યા =</span>
+          <span class="math-frac"><span>કુલ પ્રોટોન × (Sq) કિંમત</span><span>કુલ (Sq) કિંમત</span></span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
+          <div class="ex-card">
+            <div class="font-bold text-teal-800 dark:text-teal-300 mb-1">Ex. 11: C<sub>5</sub>H<sub>14</sub>O (Sq ગણતરી)</div>
+            <div class="space-y-0.5">
+              <div>કુલ Sq = 12 + 4.5 + 1.3 + 1.4 = <b>19.2</b></div>
+              <div>(i) δ=0.8 (Sq=12) Singlet: (14×12)/19.2 = 8.75 ≈ <b>9H (3 CH<sub>3</sub>)</b></div>
+              <div>(ii) δ=1.1 (Sq=4.5) Doublet: (14×4.5)/19.2 = 3.28 ≈ <b>3H (CH<sub>3</sub>)</b></div>
+              <div>(iii) δ=1.8 (Sq=1.3) Singlet: (14×1.3)/19.2 = 0.94 ≈ <b>1H (OH)</b></div>
+              <div>(iv) δ=1.4 (Sq=1.4) Quartet: (14×1.4)/19.2 = 1.02 ≈ <b>1H (CH)</b></div>
+            </div>
+            <div class="ex-ans">CH<sub>3</sub>–C(CH<sub>3</sub>)<sub>2</sub>–CH(OH)–CH<sub>3</sub> (3,3-ડાયમિથાઈલ-2-બ્યુટેનોલ)</div>
+          </div>
+
+          <div class="ex-card">
+            <div class="font-bold text-teal-800 dark:text-teal-300 mb-1">Ex. 12: C<sub>5</sub>H<sub>10</sub>O<sub>3</sub></div>
+            <ul class="list-disc pl-4 space-y-0.5 m-0">
+              <li>δ = 2.2 (3H) Singlet → CH<sub>3</sub></li>
+              <li>δ = 3.3 (3H) Triplet → CH<sub>3</sub></li>
+              <li>δ = 3.5 (2H) Quartet → CH<sub>2</sub></li>
+              <li>δ = 4.2 (2H) Singlet → CH<sub>2</sub></li>
+              <li>બાકી: C<sub>5</sub>H<sub>10</sub>O<sub>3</sub> − C<sub>4</sub>H<sub>10</sub> = CO<sub>3</sub></li>
+            </ul>
+            <div class="ex-ans">CH<sub>3</sub>–CH<sub>2</sub>–O–CH<sub>2</sub>–COO–CH<sub>3</sub> (ઈથોક્સિ મિથાઈલ એસ્ટર)</div>
+          </div>
+
+          <div class="ex-card">
+            <div class="font-bold text-teal-800 dark:text-teal-300 mb-1">Ex. 13: C<sub>9</sub>H<sub>12</sub></div>
+            <ul class="list-disc pl-4 space-y-0.5 m-0">
+              <li>δ = 1.4 (9H) Singlet → 3(CH<sub>3</sub>)</li>
+              <li>δ = 6.9 (3H) Singlet → C<sub>6</sub>H<sub>3</sub> (1,3,5-સંમિતિ)</li>
+            </ul>
+            <div class="ex-ans">1,3,5-ટ્રાયમિથાઈલ બેન્ઝીન (મેસિટિલીન)</div>
+          </div>
+
+          <div class="ex-card">
+            <div class="font-bold text-teal-800 dark:text-teal-300 mb-1">Ex. 14: C<sub>6</sub>H<sub>14</sub>O</div>
+            <ul class="list-disc pl-4 space-y-0.5 m-0">
+              <li>δ = 3.4 (12H) Doublet → 4(CH<sub>3</sub>)</li>
+              <li>δ = 2.4 (2H) Multiplet → 2(CH)</li>
+              <li>બાકી: O</li>
+            </ul>
+            <div class="ex-ans">(CH<sub>3</sub>)<sub>2</sub>CH–O–CH(CH<sub>3</sub>)<sub>2</sub> (ડાય-આઈસોપ્રોપાઈલ ઈથર)</div>
+          </div>
+        </div>
+
+        <!-- Molecular Formula Method & Ex. 15-18 -->
+        <div class="pt-1 space-y-3">
+          <h4 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">અણુસૂત્ર શોધવાની રીત અને Ex. 15–18</h4>
+
+          <div class="space-y-2">
+            <div class="text-xs sm:text-sm font-bold text-teal-800 dark:text-teal-300">Ex. 15: M.W. = 100 g/mol, C = 72%, H = 12%, બાકી O = 16%</div>
+            <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700">
+              <table class="chem-table">
+                <thead>
+                  <tr><th>પરમાણુ</th><th>ટકાવાર પ્રમાણ</th><th>પરમાણુ ભાર</th><th>સાપેક્ષ પ્રમાણ</th><th>સાપેક્ષ ગુણોત્તર</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>C</td><td>72%</td><td>12</td><td>72 / 12 = 6</td><td>6</td></tr>
+                  <tr><td>H</td><td>12%</td><td>1</td><td>12 / 1 = 12</td><td>12</td></tr>
+                  <tr><td>O</td><td>16%</td><td>16</td><td>16 / 16 = 1</td><td>1</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="text-xs sm:text-sm m-0">
+              પ્રમાણસૂચક સૂત્ર = <b>C<sub>6</sub>H<sub>12</sub>O</b> (72+12+16 = 100). Sq કુલ = 7.5 + 22.3 + 15 + 45 = <b>89.8</b>:<br />
+              • δ=1.2 Multiplet (Sq=7.5): 1H (CH) | δ=1.4 Singlet (Sq=22.3): 3H (CH<sub>3</sub>) | δ=0.4 Doublet (Sq=15): 2H (CH<sub>2</sub>) | δ=0.9 Doublet (Sq=45): 6H (2 CH<sub>3</sub>)<br />
+              → <b>(CH<sub>3</sub>)<sub>2</sub>CH–CH<sub>2</sub>–CO–CH<sub>3</sub> (iso-બ્યુટાઈલ મિથાઈલ કિટોન)</b>
+            </p>
+          </div>
+
+          <div class="space-y-2">
+            <div class="text-xs sm:text-sm font-bold text-teal-800 dark:text-teal-300">Ex. 16: M.W. = 75, C = 32%, H = 6.6%, O = 42.68%, N = 18.86%</div>
+            <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700">
+              <table class="chem-table">
+                <thead>
+                  <tr><th>પરમાણુ</th><th>ટકાવાર</th><th>પરમાણુ ભાર</th><th>સાપેક્ષ પ્રમાણ</th><th>સાપેક્ષ ગુણોત્તર</th><th>સંખ્યા</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>C</td><td>32%</td><td>12</td><td>2.66</td><td>2.66 / 1.34 = 1.98</td><td>2</td></tr>
+                  <tr><td>H</td><td>6.6%</td><td>1</td><td>6.6</td><td>6.6 / 1.34 = 4.92</td><td>5</td></tr>
+                  <tr><td>O</td><td>42.68%</td><td>16</td><td>2.66</td><td>2.66 / 1.34 = 1.98</td><td>2</td></tr>
+                  <tr><td>N</td><td>18.86%</td><td>14</td><td>1.34</td><td>1.34 / 1.34 = 1</td><td>1</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="text-xs sm:text-sm m-0">
+              સૂત્ર = <b>C<sub>2</sub>H<sub>5</sub>O<sub>2</sub>N</b> (24+5+32+14 = 75). δ=4.20 (Sq=5.9) Quartet = 2H (CH<sub>2</sub>); δ=1.85 (Sq=8.9) Triplet = 3H (CH<sub>3</sub>). → <b>CH<sub>3</sub>–CH<sub>2</sub>–NO<sub>2</sub> (નાઈટ્રો ઈથેન)</b>.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
+            <div class="ex-card">
+              <div class="font-bold text-teal-800 dark:text-teal-300 mb-1">Ex. 17: C<sub>9</sub>H<sub>10</sub></div>
+              <ul class="list-disc pl-4 space-y-0.5 m-0">
+                <li>δ = 0.55 (4H) સંકીર્ણ → 2(CH<sub>2</sub>)</li>
+                <li>δ = 1.8 (1H) સંકીર્ણ → CH</li>
+                <li>δ = 7.02 (5H) સંકીર્ણ → C<sub>6</sub>H<sub>5</sub></li>
+              </ul>
+              <div class="ex-ans">ફિનાઈલ સાયક્લોપ્રોપેન (C<sub>6</sub>H<sub>5</sub>–C<sub>3</sub>H<sub>5</sub>)</div>
+            </div>
+
+            <div class="ex-card">
+              <div class="font-bold text-teal-800 dark:text-teal-300 mb-1">Ex. 18: M.W. = 88 g/mol (C=54.54%, H=13.64%, N=31.82%)</div>
+              <ul class="list-disc pl-4 space-y-0.5 m-0">
+                <li>ગુણોત્તર: C = 4.54/2.27 = 2; H = 13.64/2.27 = 6; N = 2.27/2.27 = 1</li>
+                <li>પ્રમાણસૂચક સૂત્ર C<sub>2</sub>H<sub>6</sub>N × 2 = <b>C<sub>4</sub>H<sub>12</sub>N<sub>2</sub></b> (48+12+28 = 88)</li>
+                <li>δ = 3.6 (All Protons)</li>
+              </ul>
+              <div class="ex-ans">(CH<sub>3</sub>)<sub>2</sub>N–N(CH<sub>3</sub>)<sub>2</sub> (ટેટ્રામિથાઈલ હાઈડ્રેઝિન)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2.5 Shielding & Deshielding -->
+      <div>
+        <h3 class="text-base font-bold text-slate-900 dark:text-white mb-2">5. સંરક્ષિત પ્રોટોન અને અસંરક્ષિત પ્રોટોન (Shielding &amp; Deshielding Effect)</h3>
+        <ul class="list-disc pl-5 space-y-1.5 text-sm">
+          <li>જ્યારે અણુને બાહ્ય ચુંબકીય ક્ષેત્ર (<b>H<sub>0</sub></b>) માં મૂકવામાં આવે છે ત્યારે પરમાણુમાં રહેલા e<sup>−</sup> ભ્રમણ પામીને પ્રેરિત/ઉત્પાદિત ચુંબકીય ક્ષેત્ર (Induced Magnetic Field) ઉત્પન્ન કરે છે.</li>
+          <li><b>સંરક્ષિત પ્રોટોન (Shielded Proton / શીલ્ડિંગ અસર):</b> જો ઉત્પાદિત ચુંબકીય ક્ષેત્ર બાહ્ય ચુંબકીય ક્ષેત્રનો <b>વિરોધ</b> કરે અને વધારે પ્રબળ હોય, તો પ્રોટોનને ઉછાળવા માટે વધુ પ્રબળ બાહ્ય ક્ષેત્રની જરૂર પડે છે. ઉદા.: –CH<sub>3</sub>, –CH<sub>2</sub> સમૂહના પ્રોટોન.</li>
+          <li><b>અસંરક્ષિત પ્રોટોન (Deshielded Proton / ડીશીલ્ડિંગ અસર):</b> જો ઉત્પાદિત ચુંબકીય ક્ષેત્ર પ્રોટોનની આસપાસ બાહ્ય ચુંબકીય ક્ષેત્રને <b>મદદરૂપ</b> થાય (ઓછું પ્રબળ વિરોધ), તો ઓછા ચુંબકીય ક્ષેત્રે પ્રોટોન ઉત્તેજિત થાય છે. ઉદા.: Aromatic Proton, Acid Proton વગેરે.</li>
+        </ul>
+        <div class="fig-box">
+          <svg viewBox="0 0 540 165" class="w-full max-w-[540px] mx-auto block" role="img" aria-label="Shielding and Deshielding induced magnetic field">
+            <rect x="6" y="6" width="528" height="153" rx="10" fill="#ffffff" stroke="#cbd5e1" class="fill-panel stroke-panel"/>
+            <!-- Electron orbit -->
+            <ellipse cx="270" cy="82" rx="130" ry="30" fill="#dbeafe" fill-opacity="0.35" stroke="#2563eb" stroke-width="2" stroke-dasharray="5,4"/>
+            <text x="145" y="34" font-size="11" font-weight="700" fill="#1e40af" class="fill-ink">ભ્રમણ કરતી e⁻ કક્ષા</text>
+            <!-- Induced magnetic field loops -->
+            <path d="M 140 82 C 140 28, 225 28, 225 82 C 225 130, 140 130, 140 82" fill="none" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="4,3" class="stroke-red"/>
+            <path d="M 400 82 C 400 28, 315 28, 315 82 C 315 130, 400 130, 400 82" fill="none" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="4,3" class="stroke-red"/>
+            <text x="362" y="34" font-size="11" font-weight="700" fill="#dc2626" class="fill-red">ઉત્પાદિત ચુંબકીય ક્ષેત્ર</text>
+            <!-- Opposing arrow at nucleus -->
+            <line x1="270" y1="54" x2="270" y2="108" stroke="#dc2626" stroke-width="2" class="stroke-red"/>
+            <polygon points="270,113 265,103 275,103" fill="#dc2626" class="fill-red"/>
+            <!-- Nucleus -->
+            <circle cx="270" cy="82" r="14" fill="#0f172a" stroke="#1e293b"/>
+            <text x="270" y="86" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">H⁺</text>
+            <!-- Applied Field H0 arrows -->
+            <g stroke="#0f172a" stroke-width="2" class="stroke-ink">
+              <line x1="90" y1="130" x2="90" y2="96"/>
+              <line x1="185" y1="130" x2="185" y2="105"/>
+              <line x1="355" y1="130" x2="355" y2="105"/>
+              <line x1="450" y1="130" x2="450" y2="96"/>
+            </g>
+            <g fill="#0f172a" class="fill-ink">
+              <polygon points="90,90 85,99 95,99"/>
+              <polygon points="185,99 180,108 190,108"/>
+              <polygon points="355,99 350,108 360,108"/>
+              <polygon points="450,90 445,99 455,99"/>
+            </g>
+            <text x="270" y="146" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a" class="fill-ink">બાહ્ય ચુંબકીય ક્ષેત્ર (Applied Field H₀)</text>
+          </svg>
+          <div class="text-center text-xs text-slate-600 dark:text-slate-400 mt-2">આકૃતિ 1: પરમાણુમાં e⁻ ભ્રમણથી ઉત્પાદિત ચુંબકીય ક્ષેત્ર (Shielding / Deshielding અસર)</div>
+        </div>
+      </div>
+
+      <!-- 2.6 TMS -->
+      <div>
+        <h3 class="text-base font-bold text-slate-900 dark:text-white mb-2">6. NMR માં પ્રમાણિત પદાર્થ: TMS (ટેટ્રા મિથાઈલ સિલેન)</h3>
+        <p class="text-sm mb-2"><b>બંધારણ: Si(CH<sub>3</sub>)<sub>4</sub></b> — 12 સમતુલ્ય પ્રોટોન → 1 Singlet સિગ્નલ.</p>
+        <ol class="list-decimal pl-5 space-y-1 text-sm">
+          <li>TMS માં Si સાથે C જોડાયેલો છે; કાર્બનની વિદ્યુતઋણતા Si કરતાં વધુ હોવાથી બંધના e<sup>−</sup> C તરફ આકર્ષાય છે. તેથી C–H બંધના e<sup>−</sup> પણ C તરફ આકર્ષાઈ H<sup>+</sup> તરીકે વર્તે છે અને TMS નો પ્રોટોન વધુ ધન-વિદ્યુતભારિત/સંરક્ષિત બને છે.</li>
+          <li>TMS માં 12(H) છે અને બધાનું ઇલેક્ટ્રૉનીય વાતાવરણ સમાન હોવાથી NMR માં એક જ Singlet સિગ્નલ આપે છે.</li>
+          <li>TMS એક જ તીવ્ર અને તીક્ષ્ણ સિગ્નલ આપે છે, તેથી અલ્પ પ્રમાણમાં ઉમેરવા છતાં અલગથી ઓળખી શકાય છે.</li>
+          <li>TMS બાષ્પશીલ હોવાથી ઉપયોગ બાદ દૂર કરવો સરળ છે.</li>
+          <li>TMS નિષ્ક્રિય (Inert) હોવાથી પદાર્થ સાથે કોઈ રાસાયણિક પ્રક્રિયા કરતો નથી.</li>
+          <li>TMS ના સિગ્નલ કરતાં મોટાભાગના કાર્બનિક પદાર્થોના સિગ્નલ ઊંચા ક્ષેત્રમાં/અલગ δ મૂલ્યે મળે છે.</li>
+        </ol>
+      </div>
+
+      <!-- 2.7 Chemical Shift -->
+      <div>
+        <h3 class="text-base font-bold text-slate-900 dark:text-white mb-2">7. કેમિકલ શિફ્ટ (Chemical Shift — δ અને τ સ્કેલ)</h3>
+        <p class="text-sm mb-2">પ્રોટોનની ઇલેક્ટ્રૉનીય સંરક્ષિત અસર અને અસંરક્ષિત અસરને કારણે NMR શોષણ વર્ણપટમાં ઉદ્ભવતી શિફ્ટને <b>કેમિકલ શિફ્ટ</b> કહે છે. તેને δ અથવા τ સ્કેલમાં માપવામાં આવે છે.</p>
+        <div class="eq-box text-center text-sm sm:text-base font-semibold">
+          <span>δ = </span>
+          <span class="math-frac"><span>ν<sub>TMS</sub> − ν<sub>S</sub></span><span>સ્પેક્ટ્રોમીટરની ચલન આવૃત્તિ (RF)</span></span>
+          <span> × 10<sup>6</sup> ppm</span>
+          <span class="inline-block mx-3 text-slate-400">|</span>
+          <span>τ = 10 − δ</span>
+        </div>
+        <div class="fig-box">
+          <svg viewBox="0 0 540 120" class="w-full max-w-[540px] mx-auto block" role="img" aria-label="NMR delta and tau scale">
+            <rect x="6" y="6" width="528" height="108" rx="10" fill="#ffffff" stroke="#cbd5e1" class="fill-panel stroke-panel"/>
+            <!-- Downfield arrow -->
+            <line x1="115" y1="30" x2="430" y2="30" stroke="#dc2626" stroke-width="2.2" class="stroke-red"/>
+            <polygon points="108,30 118,25 118,35" fill="#dc2626" class="fill-red"/>
+            <text x="272" y="23" text-anchor="middle" font-size="11" font-weight="700" fill="#dc2626" class="fill-red">અસંરક્ષિત પ્રોટોન ← નીચું ક્ષેત્ર (Downfield)</text>
+            <!-- Upfield arrow -->
+            <line x1="115" y1="53" x2="430" y2="53" stroke="#0d9488" stroke-width="2.2" class="stroke-teal"/>
+            <polygon points="437,53 427,48 427,58" fill="#0d9488" class="fill-teal"/>
+            <text x="272" y="47" text-anchor="middle" font-size="11" font-weight="700" fill="#0d9488" class="fill-teal">સંરક્ષિત પ્રોટોન → ઊંચું ક્ષેત્ર (Upfield)</text>
+            <!-- TMS Peak -->
+            <line x1="470" y1="74" x2="470" y2="26" stroke="#0f766e" stroke-width="3.2" class="stroke-teal"/>
+            <text x="485" y="46" font-size="11" font-weight="800" fill="#0f766e" class="fill-teal">TMS</text>
+            <!-- Scale line -->
+            <line x1="42" y1="74" x2="500" y2="74" stroke="#334155" stroke-width="2" class="stroke-ink"/>
+            <g font-size="10.5" fill="#1e293b" class="fill-ink" text-anchor="middle">
+              <text x="56" y="90">δ: 12</text><text x="125" y="90">10</text><text x="194" y="90">8</text><text x="263" y="90">6</text><text x="332" y="90">4</text><text x="401" y="90">2</text><text x="470" y="90">0</text>
+              <text x="56" y="105" fill="#475569" class="fill-muted">τ: −2</text><text x="125" y="105" fill="#475569" class="fill-muted">0</text><text x="194" y="105" fill="#475569" class="fill-muted">2</text><text x="263" y="105" fill="#475569" class="fill-muted">4</text><text x="332" y="105" fill="#475569" class="fill-muted">6</text><text x="401" y="105" fill="#475569" class="fill-muted">8</text><text x="470" y="105" fill="#475569" class="fill-muted">10</text>
+            </g>
+          </svg>
+          <div class="text-center text-xs text-slate-600 dark:text-slate-400 mt-2">આકૃતિ 2: NMR δ અને τ સ્કેલ પર સંરક્ષિત તથા અસંરક્ષિત પ્રોટોન</div>
+        </div>
+      </div>
+
+      <!-- 2.8 Spin-Spin Coupling -->
+      <div>
+        <h3 class="text-base font-bold text-slate-900 dark:text-white mb-2">8. સ્પિન-સ્પિન યુગ્મીકરણ (Spin-Spin Coupling) <span class="imp-badge">Imp</span></h3>
+        <div class="space-y-2 text-sm">
+          <p class="m-0"><b>ઉદાહરણ 1 — 1,1,2-ટ્રાયક્લોરો ઈથેન: Cl–CH<sub>2</sub><sup>(a)</sup>–CH<sup>(b)</sup>–Cl<sub>2</sub></b></p>
+          <ul class="list-disc pl-5 space-y-1 m-0">
+            <li>તેમાં બે પ્રકારના પ્રોટોન છે: <b>a (2H)</b> અને <b>b (1H)</b>.</li>
+            <li><b>a-પ્રકારના 2H માટે:</b> નજીકમાં 1 પ્રોટોન (b) હોવાથી તે બે રીતે ગોઠવાય છે — (↑) લગાડેલ ક્ષેત્રની દિશામાં અને (↓) વિરુદ્ધ દિશામાં → <b>1:1 Doublet</b>.</li>
+            <li><b>b-પ્રકારના 1H માટે:</b> નજીકમાં 2 પ્રોટોન (a) હોવાથી 3 સંભાવનાઓ: (↑↑), (↑↓ / ↓↑), (↓↓) → <b>1:2:1 Triplet</b>.</li>
+          </ul>
+          <p class="m-0 pt-1"><b>ઉદાહરણ 2 — ક્લોરો ઈથેન (CH<sub>3</sub><sup>(a)</sup>–CH<sub>2</sub><sup>(b)</sup>–Cl):</b></p>
+          <ul class="list-disc pl-5 space-y-1 m-0">
+            <li><b>a-પ્રકાર (3H):</b> નજીકમાં 2H હોવાથી <b>1:2:1 Triplet</b> આપે છે.</li>
+            <li><b>b-પ્રકાર (2H):</b> નજીકમાં 3H હોવાથી 4 ગોઠવણીઓ: (↑↑↑), 3×(↑↑↓), 3×(↑↓↓), (↓↓↓) → <b>1:3:3:1 Quartet</b>.</li>
+          </ul>
+        </div>
+        <div class="fig-box">
+          <svg viewBox="0 0 540 120" class="w-full max-w-[540px] mx-auto block" role="img" aria-label="Spin-Spin Coupling splitting patterns">
+            <rect x="6" y="6" width="528" height="108" rx="10" fill="#ffffff" stroke="#cbd5e1" class="fill-panel stroke-panel"/>
+            <!-- Doublet -->
+            <text x="105" y="25" text-anchor="middle" font-size="11" font-weight="700" fill="#0f4c5c" class="fill-teal">1:1 Doublet</text>
+            <polyline points="55,82 88,82 95,46 102,82 108,82 115,46 122,82 155,82" fill="none" stroke="#0f172a" stroke-width="2" class="stroke-ink"/>
+            <text x="105" y="100" text-anchor="middle" font-size="10.5" fill="#475569" class="fill-muted">n = 1 (n+1 = 2)</text>
+            <!-- Triplet -->
+            <text x="275" y="25" text-anchor="middle" font-size="11" font-weight="700" fill="#0f4c5c" class="fill-teal">1:2:1 Triplet</text>
+            <polyline points="215,82 246,82 252,58 258,82 269,82 275,36 281,82 292,82 298,58 304,82 335,82" fill="none" stroke="#0f172a" stroke-width="2" class="stroke-ink"/>
+            <text x="275" y="100" text-anchor="middle" font-size="10.5" fill="#475569" class="fill-muted">n = 2 (n+1 = 3)</text>
+            <!-- Quartet -->
+            <text x="442" y="25" text-anchor="middle" font-size="11" font-weight="700" fill="#0f4c5c" class="fill-teal">1:3:3:1 Quartet</text>
+            <polyline points="382,82 406,82 411,64 416,82 426,82 431,38 436,82 448,82 453,38 458,82 468,82 473,64 478,82 502,82" fill="none" stroke="#0f172a" stroke-width="2" class="stroke-ink"/>
+            <text x="442" y="100" text-anchor="middle" font-size="10.5" fill="#475569" class="fill-muted">n = 3 (n+1 = 4)</text>
+          </svg>
+          <div class="text-center text-xs text-slate-600 dark:text-slate-400 mt-2">આકૃતિ 3: Spin-Spin Coupling ના સામાન્ય વિભાજન (Doublet, Triplet અને Quartet)</div>
+        </div>
+      </div>
+
+      <!-- 2.9 Deuterium Labeling -->
+      <div>
+        <h3 class="text-base font-bold text-slate-900 dark:text-white mb-2">9. ડ્યુટેરિયમ લેબલિંગ પદ્ધતિ (Deuterium Labeling)</h3>
+        <p class="text-sm mb-2">જટિલ NMR વર્ણપટને સાદા બનાવવા માટે ડ્યુટેરિયમ (D) લેબલિંગ વપરાય છે. ડ્યુટેરિયમનો ચુંબકીય ગુણાંક H કરતાં ઓછો હોવાથી તે અલગ ક્ષેત્રમાં તરંગો શોષે છે અને NMR માં D ના સિગ્નલ મળતા નથી. H નું D વડે વિસ્થાપન કરતાં H નું સિગ્નલ અદૃશ્ય થાય છે અને નજીકના પ્રોટોનનું વિભાજન પણ ઘટે છે:</p>
+        <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700">
+          <table class="chem-table">
+            <thead>
+              <tr><th>સંયોજન</th><th>a-પ્રોટોન (CH<sub>3</sub>/D)</th><th>b-પ્રોટોન (–CH<sub>2</sub>–Cl)</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><b>CH<sub>3</sub><sup>(a)</sup>–CH<sub>2</sub><sup>(b)</sup>–Cl</b></td><td>3H — Triplet</td><td>2H — Quartet</td></tr>
+              <tr><td><b>D–CH<sub>2</sub><sup>(a)</sup>–CH<sub>2</sub><sup>(b)</sup>–Cl</b></td><td>2H — Triplet</td><td>2H — Triplet</td></tr>
+              <tr><td><b>D<sub>2</sub>–CH<sup>(a)</sup>–CH<sub>2</sub><sup>(b)</sup>–Cl</b></td><td>1H — Triplet</td><td>2H — Doublet</td></tr>
+              <tr><td><b>D<sub>3</sub>C–CH<sub>2</sub><sup>(b)</sup>–Cl</b></td><td>કોઈ H સિગ્નલ નહીં</td><td>2H — Singlet</td></tr>
+            </tbody>
+          </table>
         </div>
       </div>
     </section>
 
-    <!-- UNIT 4 -->
-    <section id="unit4" class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-6 space-y-5 shadow-sm">
-      <h2 class="unit-heading text-lg sm:text-xl font-extrabold text-teal-900 dark:text-teal-300">
-        Unit 4: (a) પોલીન્યુક્લિયર હાઈડ્રોકાર્બન (b) સંસ્પંદન અને પરમાણુ માળખું
+    <!-- ==================== UNIT 3 ==================== -->
+    <section id="unit3" class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-6 shadow-sm space-y-5">
+      <h2 class="unit-heading text-lg sm:text-xl font-extrabold text-teal-900 dark:text-teal-200">
+        Unit 3: ફોટો કેમેસ્ટ્રી (Photochemistry)
       </h2>
 
-      <!-- U4 Q1 -->
+      <!-- 3.1 Einstein Law -->
+      <div class="space-y-2">
+        <h3 class="text-base font-bold text-slate-900 dark:text-white">1. આઈન્સ્ટાઈનનો પ્રકાશ રાસાયણિક સમતુલ્યતાનો નિયમ (1912)</h3>
+        <ul class="list-disc pl-5 space-y-1 text-sm m-0">
+          <li>પરમાણુ કે અણુ પ્રકાશનું શોષણ કે ઉત્સર્જન વિકિરણ સ્વરૂપમાં કરે છે.</li>
+          <li>પ્રકાશના વિકિરણો નાના નાના કણોના બનેલા છે, જેને <b>ક્વોન્ટમ</b> અથવા <b>ફોટોન</b> કહેવાય છે.</li>
+          <li>દરેક ફોટોનની શક્તિ <b>hν</b> જેટલી હોય છે.</li>
+        </ul>
+        <div class="eq-soft text-sm">
+          <div class="font-bold text-teal-800 dark:text-teal-300 mb-1">આઈન્સ્ટાઈનનો નિયમ</div>
+          “રાસાયણિક પ્રક્રિયા માટે આપાત વિકિરણની એક ક્વોન્ટમ અથવા ફોટોન પ્રક્રિયામાં ભાગ લેતો એક પરમાણુ કે અણુને ઉત્તેજિત કે સક્રિય કરે છે.”
+        </div>
+        <div class="eq-box text-sm space-y-1">
+          <div class="font-bold">એક મોલ અણુ/પરમાણુની ઊર્જા (1 Einstein):</div>
+          <div class="font-bold text-base">E = N<sub>a</sub> · h · c / λ &nbsp;<span class="text-xs font-normal">(જ્યાં h = 6.626×10<sup>−27</sup> erg·s, c = 3.0×10<sup>10</sup> cm/s, 1 Å = 1×10<sup>−8</sup> cm)</span></div>
+          <ul class="list-disc pl-5 space-y-0.5 m-0 pt-1 text-xs sm:text-sm">
+            <li>E = (119.72 × 10<sup>14</sup>) / λ erg/mol</li>
+            <li>E = (119.72 × 10<sup>7</sup>) / λ J/mol &nbsp;<i>(10<sup>7</sup> erg = 1 Joule)</i></li>
+            <li>E = (28.64 × 10<sup>7</sup>) / λ cal/mol &nbsp;<i>(4.18 J = 1 cal)</i></li>
+            <li>E = (0.2864 × 10<sup>6</sup>) / λ kcal/mol</li>
+          </ul>
+        </div>
+        <p class="text-sm m-0"><b>મર્યાદા:</b> આ નિયમ ફક્ત પ્રાથમિક રાસાયણિક પ્રક્રિયાઓ (જ્યાં ક્વોન્ટમ ક્ષમતા <b>Φ = 1</b>) માટે જ લાગુ પડે છે.</p>
+      </div>
+
+      <!-- 3.2 Quantum Yield -->
       <div class="space-y-2.5">
-        <h3 class="text-base font-bold text-teal-800 dark:text-teal-400">Q-1. નેફ્થેલીનની બનાવટ: હાવર્થ સંશ્લેષણ (Haworth Synthesis, 1932)</h3>
-        <ol class="list-decimal pl-5 space-y-1.5">
-          <li><strong>(a) ફ્રિડલ–ક્રાફ્ટ એસાઈલેશન:</strong> બેન્ઝીન + સક્સિનિક એનહાઈડ્રાઈડ (નિર્જળ AlCl<sub>3</sub>) → <strong>β-બેન્ઝોઈલ પ્રોપિઓનિક એસિડ (I)</strong> (કિટો-એસિડ).</li>
-          <li><strong>(b) રિડક્શન (ક્લેમેન્સન):</strong> ઝિંક એમાલ્ગમ (Zn–Hg / HCl) વડે રિડક્શન → <strong>γ-ફિનાઈલ બ્યુટિરિક એસિડ (II)</strong>.</li>
-          <li><strong>(c) સાયક્લીકરણ:</strong> સાંદ્ર H<sub>2</sub>SO<sub>4</sub> સાથે ગરમ કરતાં → <strong>α-ટેટ્રાલોન (III)</strong>.</li>
-          <li><strong>(d) રિડક્શન:</strong> &gt;C=O નું Zn–Hg / HCl વડે રિડક્શન → <strong>ટેટ્રાલીન (IV)</strong>.</li>
-          <li><strong>(e) ડિહાઈડ્રોજિનેશન:</strong> ટેટ્રાલીનને Pd સાથે ગરમ કરી CO<sub>2</sub> પસાર કરતાં → <strong>નેફ્થેલીન (V)</strong>.</li>
+        <h3 class="text-base font-bold text-slate-900 dark:text-white">2. ક્વોન્ટમ કાર્યક્ષમતા (Quantum Yield, Φ) <span class="imp-badge">Imp</span></h3>
+        <div class="eq-box text-center text-sm sm:text-base font-bold">
+          <span>Φ = </span>
+          <span class="math-frac"><span>વિઘટન પામેલા અણુઓની સંખ્યા</span><span>વપરાયેલા ક્વોન્ટમની સંખ્યા</span></span>
+        </div>
+
+        <div class="text-sm space-y-2">
+          <div class="font-bold text-teal-800 dark:text-teal-300">(i) ઊંચી ક્વોન્ટમ ક્ષમતા (Φ &gt; 1):</div>
+          <ul class="list-disc pl-5 space-y-1.5 m-0">
+            <li><b>H<sub>2</sub> + Cl<sub>2</sub> પ્રક્રિયા (4800 Å):</b> Φ ≈ <b>3×10<sup>5</sup></b> (ખૂબ ઊંચી શૃંખલા પ્રક્રિયા).
+              <div class="eq-soft text-xs sm:text-sm my-1.5">(a) Cl<sub>2</sub> + hν → 2 Cl• (પ્રાથમિક) &nbsp;|&nbsp; (b) Cl• + H<sub>2</sub> → HCl + H• (દ્વિતીયક) &nbsp;|&nbsp; (c) H• + Cl<sub>2</sub> → HCl + Cl• (દ્વિતીયક)</div>
+            </li>
+            <li><b>HI નું વિઘટન:</b> કુલ પ્રક્રિયા 2 HI → H<sub>2</sub> + I<sub>2</sub> માટે <b>Φ = 2</b>.
+              <div class="eq-soft text-xs sm:text-sm my-1.5">(i) HI + hν → H• + I• &nbsp;|&nbsp; (ii) H• + HI → H<sub>2</sub> + I• &nbsp;|&nbsp; (iii) I• + HI → I<sub>2</sub> + H•</div>
+            </li>
+          </ul>
+
+          <div class="font-bold text-teal-800 dark:text-teal-300 pt-1">(ii) નીચી ક્વોન્ટમ ક્ષમતા (Φ &lt; 1):</div>
+          <ul class="list-disc pl-5 space-y-1.5 m-0">
+            <li>જો શોષાયેલી શક્તિ પ્રક્રિયા પૂર્ણ કરવા માટે પૂરતી ન હોય, તો ઉત્તેજિત અણુ પ્રકાશ ઉત્સર્જન કરીને પાછો ભૂમિ અવસ્થામાં આવે છે: <b>A + hν → A*</b> અને <b>A* → A + hν</b> (બિનસક્રિય).</li>
+            <li><b>H<sub>2</sub> + Br<sub>2</sub> પ્રક્રિયા:</b> Φ ≈ <b>5×10<sup>−2</sup></b>. કારણ કે Br• + H<sub>2</sub> → HBr + H• પ્રક્રિયાની સક્રિયકરણ શક્તિ Cl• + H<sub>2</sub> કરતાં ઘણી વધારે હોવાથી પ્રક્રિયા ધીમી પડે છે અને પ્રતિગામી પ્રક્રિયા (HBr + H• → H<sub>2</sub> + Br•) થાય છે.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 3.3 Fluorescence & Phosphorescence -->
+      <div class="space-y-2">
+        <h3 class="text-base font-bold text-slate-900 dark:text-white">3. પ્રસ્ફુરણ (Fluorescence) અને પાશ્ચાદ સ્ફુરણ (Phosphorescence)</h3>
+        <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700">
+          <table class="chem-table">
+            <thead>
+              <tr><th>લક્ષણ</th><th>પ્રસ્ફુરણ (Fluorescence)</th><th>પાશ્ચાદ સ્ફુરણ (Phosphorescence)</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><b>વ્યાખ્યા</b></td>
+                <td>વિકિરણ આપાત થાય કે 10<sup>−7</sup> થી 10<sup>−8</sup> sec માં પ્રકાશ ઉત્સર્જિત થાય. આપાત પ્રકાશ બંધ થતાં જ બંધ થાય.</td>
+                <td>આપાત પ્રકાશ બંધ કર્યા પછી પણ થોડાક ક્ષણ કે લાંબા સમય સુધી ઉત્સર્જન ચાલુ રહે.</td>
+              </tr>
+              <tr><td><b>સમયગાળો</b></td><td>10<sup>−7</sup> થી 10<sup>−8</sup> sec</td><td>10<sup>−4</sup> થી 20 sec</td></tr>
+              <tr><td><b>અવસ્થા</b></td><td>ઘન, પ્રવાહી અને વાયુ ત્રણેય સ્થિતિમાં જોવા મળે છે.</td><td>મુખ્યત્વે ઘન પદાર્થોમાં જોવા મળે છે.</td></tr>
+              <tr><td><b>ઉદાહરણો</b></td><td>યુરેનિયમ ક્ષાર, ઇઓસીન, ફ્લુઓરેસીન, ક્લોરોફિલ</td><td>CaS, BaS, SrS જેવા આલ્કલાઈન અર્થધાતુ સલ્ફાઈડ્સ</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="fig-box">
+          <svg viewBox="0 0 540 165" class="w-full max-w-[540px] mx-auto block" role="img" aria-label="Fluorescence and Phosphorescence energy level diagram">
+            <rect x="6" y="6" width="528" height="153" rx="10" fill="#ffffff" stroke="#cbd5e1" class="fill-panel stroke-panel"/>
+            <!-- Fluorescence side -->
+            <text x="135" y="25" text-anchor="middle" font-size="11" font-weight="700" fill="#0f4c5c" class="fill-teal">પ્રસ્ફુરણ (10⁻⁷–10⁻⁸ s)</text>
+            <g stroke="#0f172a" stroke-width="1.3" class="stroke-ink">
+              <line x1="45" y1="50" x2="225" y2="50"/>
+              <line x1="45" y1="62" x2="225" y2="62"/>
+              <line x1="45" y1="115" x2="225" y2="115" stroke-width="1.8"/>
+              <line x1="45" y1="127" x2="225" y2="127"/>
+            </g>
+            <!-- Absorption arrow -->
+            <line x1="92" y1="125" x2="92" y2="56" stroke="#0f766e" stroke-width="2.4" class="stroke-teal"/>
+            <polygon points="92,50 87,59 97,59" fill="#0f766e" class="fill-teal"/>
+            <text x="84" y="92" text-anchor="end" font-size="10.5" font-weight="700" fill="#0f766e" class="fill-teal">શોષણ</text>
+            <!-- Emission arrow -->
+            <line x1="175" y1="52" x2="175" y2="110" stroke="#dc2626" stroke-width="2.4" class="stroke-red"/>
+            <polygon points="175,116 170,107 180,107" fill="#dc2626" class="fill-red"/>
+            <text x="183" y="92" font-size="10.5" font-weight="700" fill="#dc2626" class="fill-red">ઉત્સર્જન</text>
+            <text x="135" y="144" text-anchor="middle" font-size="10" fill="#475569" class="fill-muted">ભૂમિ અવસ્થા (v=0,1,2...)</text>
+            <!-- Divider -->
+            <line x1="270" y1="18" x2="270" y2="148" stroke="#cbd5e1" stroke-dasharray="4,3"/>
+            <!-- Phosphorescence side -->
+            <text x="405" y="25" text-anchor="middle" font-size="11" font-weight="700" fill="#0f4c5c" class="fill-teal">પાશ્ચાદ સ્ફુરણ (10⁻⁴–20 s)</text>
+            <text x="305" y="49" font-size="10.5" font-weight="700" fill="#0f172a" class="fill-ink">C</text>
+            <text x="305" y="85" font-size="10.5" font-weight="700" fill="#0f172a" class="fill-ink">B</text>
+            <text x="305" y="128" font-size="10.5" font-weight="700" fill="#0f172a" class="fill-ink">A</text>
+            <g stroke="#0f172a" stroke-width="1.5" class="stroke-ink">
+              <line x1="320" y1="45" x2="495" y2="45"/>
+              <line x1="320" y1="81" x2="495" y2="81"/>
+              <line x1="320" y1="124" x2="495" y2="124" stroke-width="1.8"/>
+            </g>
+            <!-- A -> C absorption -->
+            <line x1="348" y1="123" x2="348" y2="52" stroke="#0f766e" stroke-width="2.4" class="stroke-teal"/>
+            <polygon points="348,46 343,55 353,55" fill="#0f766e" class="fill-teal"/>
+            <!-- C -> B ISC dashed -->
+            <line x1="408" y1="46" x2="408" y2="75" stroke="#d97706" stroke-width="2.2" stroke-dasharray="4,3"/>
+            <polygon points="408,80 403,71 413,71" fill="#d97706"/>
+            <!-- B -> A emission -->
+            <line x1="448" y1="82" x2="448" y2="117" stroke="#dc2626" stroke-width="2.4" class="stroke-red"/>
+            <polygon points="448,123 443,114 453,114" fill="#dc2626" class="fill-red"/>
+            <text x="456" y="103" font-size="10.5" font-weight="700" fill="#dc2626" class="fill-red">ઉત્સર્જન</text>
+            <text x="405" y="144" text-anchor="middle" font-size="10" fill="#475569" class="fill-muted">A → C (શોષણ) → B → A (પ્રસ્ફુરણ)</text>
+          </svg>
+          <div class="text-center text-xs text-slate-600 dark:text-slate-400 mt-2">આકૃતિ 4: પ્રસ્ફુરણ અને પાશ્ચાદ સ્ફુરણ માટે ઊર્જા સ્તર આકૃતિ</div>
+        </div>
+      </div>
+
+      <!-- 3.4 Chemiluminescence -->
+      <div>
+        <h3 class="text-base font-bold text-slate-900 dark:text-white mb-1.5">4. રાસાયણિક સ્ફુરણ (Chemiluminescence)</h3>
+        <p class="text-sm m-0">કેટલીક રાસાયણિક પ્રક્રિયાઓને અંતે ઉષ્મા ઉત્પન્ન થવાને બદલે પ્રકાશ ઉત્પન્ન થાય છે. તેને <b>રાસાયણિક સ્ફુરણ</b> કહે છે. <b>ઉદાહરણો:</b> (1) અંધારામાં P નો હવામાં O<sub>2</sub> સાથે ઓક્સિડેશન (P<sub>2</sub>O<sub>5</sub>), (2) ગ્રિગ્નાર્ડ પ્રક્રિયકની પ્રક્રિયા, (3) આગિયામાં લ્યુસિફેરિન પ્રોટીનનું ઓક્સિડેશન, (4) Na ધાતુની વરાળનું ઓક્સિડેશન, (5) H<sub>2</sub>O<sub>2</sub> માં Cl<sub>2</sub> ઉમેરતાં.</p>
+      </div>
+
+      <!-- 3.5 Photosensitized Reactions -->
+      <div>
+        <h3 class="text-base font-bold text-slate-900 dark:text-white mb-1.5">5. પ્રકાશ સંવેદિત પ્રક્રિયાઓ (Photosensitized Reactions)</h3>
+        <p class="text-sm mb-1.5">જે પદાર્થ પોતે પ્રકાશ શોષી શકતો ન હોય તેને અન્ય પ્રકાશ-શોષક પદાર્થ (Photosensitizer) ની હાજરીમાં સક્રિય કરાય છે.</p>
+        <ol class="list-decimal pl-5 space-y-1 text-sm m-0">
+          <li><b>Hg વરાળ + H<sub>2</sub> (2537 Å):</b> Hg + hν → Hg*; &nbsp;H<sub>2</sub> + Hg* → 2 H• + Hg</li>
+          <li><b>ઓક્ઝાલિક એસિડનું વિઘટન (UO<sub>2</sub><sup>+2</sup> ની હાજરીમાં):</b> UO<sub>2</sub><sup>+2</sup> + hν → (UO<sub>2</sub><sup>+2</sup>)*; &nbsp;C<sub>2</sub>H<sub>2</sub>O<sub>4</sub> + (UO<sub>2</sub><sup>+2</sup>)* → CO<sub>2</sub> + CO + H<sub>2</sub>O + UO<sub>2</sub><sup>+2</sup></li>
+          <li><b>પ્રકાશ સંશ્લેષણ (ક્લોરોફિલ):</b> 6 CO<sub>2</sub> + 6 H<sub>2</sub>O → C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> + 6 O<sub>2</sub></li>
+          <li><b>ફોટોગ્રાફિક પ્લેટ:</b> AgBr ના વિઘટન માટે Ag<sub>2</sub>S (સિલ્વર સલ્ફાઈડ) પ્રકાશ સંવેદક તરીકે વપરાય છે.</li>
         </ol>
       </div>
+    </section>
 
-      <!-- U4 Q2 -->
-      <div class="space-y-2 pt-3 border-t border-slate-100 dark:border-slate-800">
-        <h3 class="text-base font-bold text-teal-800 dark:text-teal-400">Q-2. નેફ્થેલીનમાં ઈલેક્ટ્રોન અનુરાગી પ્રક્રિયા α-સ્થાને થાય છે — સંસ્પંદનથી સમજાવો</h3>
-        <p>
-          <strong>α-આક્રમણ (1-Attack):</strong> ઈલેક્ટ્રોફાઈલ (E<sup>+</sup>) α-સ્થાને જોડાય ત્યારે કુલ <strong>7 સંસ્પંદન બંધારણો (I–VII)</strong> મળે છે. તેમાંથી <strong>4 બંધારણો (I, II, III અને IV)</strong> માં એક બેન્ઝીન વલય અકબંધ (aromatic) રહે છે, તેથી તે વધુ સ્થિર છે. (β-આક્રમણમાં માત્ર 2 જ સ્થિર બંધારણો મળે છે.)
-        </p>
+    <!-- ==================== UNIT 4 ==================== -->
+    <section id="unit4" class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-6 shadow-sm space-y-5">
+      <h2 class="unit-heading text-lg sm:text-xl font-extrabold text-teal-900 dark:text-teal-200">
+        Unit 4: ટર્પિનોઈડ્સ અને આલ્કલોઈડ્સ (Terpenoids &amp; Alkaloids)
+      </h2>
+
+      <!-- 4.1 Isoprene Rule -->
+      <div class="space-y-2">
+        <h3 class="text-base font-bold text-slate-900 dark:text-white">1. આઈસોપ્રિન નિયમ (Isoprene Rule)</h3>
+        <p class="text-sm m-0"><b>આઈસોપ્રિન: CH<sub>2</sub>=C(CH<sub>3</sub>)–CH=CH<sub>2</sub></b> (2-મિથાઈલ-1,3-બ્યુટાડાયિન, સૂત્ર <b>C<sub>5</sub>H<sub>8</sub></b>). બધા ટર્પિનોઈડ્સ આઈસોપ્રિન એકમોના શિર–પુંછ (Head–Tail) જોડાણથી બનેલા હોય છે.</p>
+        <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700">
+          <table class="chem-table">
+            <thead>
+              <tr><th>કાર્બન સંખ્યા</th><th>આઈસોપ્રિન એકમ</th><th>વર્ગનું નામ</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>C<sub>5</sub></td><td>1</td><td>આઈસોપ્રિન (Isoprene)</td></tr>
+              <tr><td>C<sub>10</sub></td><td>2</td><td>મોનોટર્પિન (Monoterpene)</td></tr>
+              <tr><td>C<sub>15</sub></td><td>3</td><td>સેસ્ક્વિટર્પિન (Sesquiterpene)</td></tr>
+              <tr><td>C<sub>20</sub></td><td>4</td><td>ડાયટર્પિન (Diterpene)</td></tr>
+              <tr><td>C<sub>25</sub></td><td>5</td><td>સેસ્ટરટર્પિન (Sesterterpene)</td></tr>
+              <tr><td>C<sub>30</sub></td><td>6</td><td>ટ્રાયટર્પિન (Triterpene)</td></tr>
+              <tr><td>C<sub>40</sub></td><td>8</td><td>ટેટ્રાટર્પિન (Tetraterpene)</td></tr>
+            </tbody>
+          </table>
+        </div>
       </div>
 
-      <!-- U4 Q3 -->
-      <div class="space-y-2.5 pt-3 border-t border-slate-100 dark:border-slate-800">
-        <h3 class="text-base font-bold text-teal-800 dark:text-teal-400">Q-3. ફિનોલ એસિડિક છે અને આલ્કોહોલ તટસ્થ છે — સમજાવો</h3>
-        <ul class="list-disc pl-5 space-y-1.5">
-          <li><strong>ક્રમ (નોટબુક મુજબ): NH<sub>3</sub> &gt; R–NH<sub>2</sub> &gt; એનિલીન &gt; m-નાઈટ્રો &gt; o-નાઈટ્રો &gt; p-નાઈટ્રો એનિલીન</strong> (બેઝિકતા/સરખામણી સંદર્ભ).</li>
-          <li><strong>આલ્કોહોલ (R–OH ⇌ R–O<sup>−</sup> + H<sup>+</sup>, pK<sub>a</sub> = 17):</strong> –OH સમૂહ sp<sup>3</sup> કાર્બન સાથે જોડાયેલો છે અને આલ્કોક્સાઈડ આયન (R–O<sup>−</sup>) માં સંસ્પંદન શક્ય નથી; તેથી તે તટસ્થ છે.</li>
-          <li><strong>ફિનોલ (C<sub>6</sub>H<sub>5</sub>OH ⇌ C<sub>6</sub>H<sub>5</sub>O<sup>−</sup> + H<sup>+</sup>):</strong> –OH સમૂહ વધુ વિદ્યુતઋણ sp<sup>2</sup> કાર્બન સાથે જોડાયેલો છે અને <strong>ફિનોક્સાઈડ આયન</strong> ના 5 સંસ્પંદન બંધારણો (I–V) બને છે, જેથી તે સ્થિર થઈ H<sup>+</sup> મુક્ત કરે છે (pK<sub>a</sub> ઘટે છે).</li>
+      <!-- 4.2 Citral -->
+      <div>
+        <h3 class="text-base font-bold text-slate-900 dark:text-white mb-1.5">2. સિટ્રાલ (Citral — C<sub>10</sub>H<sub>16</sub>O)</h3>
+        <ul class="list-disc pl-5 space-y-1.5 text-sm m-0">
+          <li><b>બંધારણ પુરાવા:</b> (1) અણુસૂત્ર C<sub>10</sub>H<sub>16</sub>O; (2) 2 Br<sub>2</sub> સાથે યોગશીલ → C<sub>10</sub>H<sub>16</sub>OBr<sub>4</sub> (બે દ્વિબંધ); (3) NaHSO<sub>3</sub>, NH<sub>2</sub>OH અને NH<sub>2</sub>–NH<sub>2</sub> સાથે પ્રક્રિયા → કાર્બોનિલ (&gt;C=O) સમૂહ; (4) Na/Hg વડે રિડક્શન → જિરાનિઓલ/નિરોલ (પ્રાથમિક આલ્કોહોલ → –CHO સમૂહ); (5) Ag<sub>2</sub>O વડે ઓક્સિડેશન → જિરાનિક એસિડ (C<sub>10</sub>H<sub>16</sub>O<sub>2</sub>); (6) પૂર્ણ રિડક્શન (6H) → C<sub>10</sub>H<sub>22</sub>O (C<sub>n</sub>H<sub>2n+2</sub> → ચક્રરહિત/અચક્રીય); (7) જલીય K<sub>2</sub>CO<sub>3</sub> સાથે ઉકાળતાં → CH<sub>3</sub>CHO + મિથાઈલ હેપ્ટિનોન.</li>
+          <li><b>રાસાયણિક પ્રક્રિયાઓ:</b> (1) KMnO<sub>4</sub> / CrO<sub>3</sub> ઓક્સિડેશન → એસિટોન + લિવ્યુલિનિક એસિડ + ઓક્ઝાલિક એસિડ; (2) ઓઝોનોલિસિસ (O<sub>3</sub>) → એસિટોન + લિવ્યુનાલ્ડિહાઈડ + ગ્લાયોક્ઝલ; (3) KHSO<sub>4</sub> સાથે નિર્જલીકરણ → <b>p-સાયમીન</b>.</li>
+          <li><b>સંશ્લેષણ:</b> એસિટોન + એસિટિલીન (Na / liq. NH<sub>3</sub>) → PBr<sub>3</sub> → એસિટોએસિટિક એસ્ટર → Δ/−CO<sub>2</sub> (સોડાવોટર) → મિથાઈલ હેપ્ટિનોન → ગ્રિગ્નાર્ડ પ્રક્રિયક (C<sub>2</sub>H<sub>5</sub>O–C≡C–MgBr) → પુનઃરચના → <b>સિટ્રાલ</b>.</li>
+        </ul>
+      </div>
+
+      <!-- 4.3 alpha-Terpineol -->
+      <div>
+        <h3 class="text-base font-bold text-slate-900 dark:text-white mb-1.5">3. α-ટર્પિનીઓલ (α-Terpineol — C<sub>10</sub>H<sub>18</sub>O)</h3>
+        <ul class="list-disc pl-5 space-y-1.5 text-sm m-0">
+          <li><b>બંધારણ પુરાવા:</b> (i) અણુસૂત્ર C<sub>10</sub>H<sub>18</sub>O; (ii) 1 Br<sub>2</sub> સાથે યોગશીલ → એક દ્વિબંધ; (iii) Ac<sub>2</sub>O અને 3,5-ડાયનાઈટ્રો બેન્ઝોઈલ ક્લોરાઈડ સાથે એસ્ટર (FeCl<sub>3</sub> રંગ નહીં → આલ્કોહોલિક –OH); (iv) પૂર્ણ રિડક્શન → C<sub>10</sub>H<sub>20</sub>O (એક ચક્ર હાજર); (v) Se અથવા HI સાથે નિર્જલીકરણ → <b>p-સાયમીન</b>; (vi) મંદ H<sub>2</sub>SO<sub>4</sub> સાથે ગરમ કરતાં → ટર્પિનોલીન + ડાયપેન્ટીન.</li>
+          <li><b>ઓક્સિડેટિવ ડિગ્રેડેશન:</b> α-ટર્પિનીઓલ → KMnO<sub>4</sub> (ટ્રાય-હાઈડ્રોક્સી સંયોજન) → CrO<sub>3</sub> ([O]) → કિટો-એસિડ → હોમોટર્પિનાઈલિક / ટર્પિનિલિક એસિડ.</li>
+          <li><b>સંશ્લેષણ:</b> (a) <b>આલ્ડર–રિકર્ટ (Diels–Alder) સંશ્લેષણ:</b> આઈસોપ્રિન + બ્યુટાનોન/મિથાઈલ વિનાઈલ કિટોન; (b) <b>પર્કિન સંશ્લેષણ:</b> β-આયોડો ઈથાઈલ પ્રોપિઓનેટ + સાયનોએસિટિક એસ્ટર (NaOEt) → જળવિભાજન → Δ (−CO<sub>2</sub>) → Ac<sub>2</sub>O → CH<sub>3</sub>MgBr → <b>α-ટર્પિનીઓલ</b>.</li>
+        </ul>
+      </div>
+
+      <!-- 4.4 Camphor -->
+      <div>
+        <h3 class="text-base font-bold text-slate-900 dark:text-white mb-1.5">4. કેમ્ફર (Camphor — C<sub>10</sub>H<sub>16</sub>O)</h3>
+        <ul class="list-disc pl-5 space-y-1.5 text-sm m-0">
+          <li><b>બંધારણ પુરાવા:</b> (i) અણુસૂત્ર C<sub>10</sub>H<sub>16</sub>O; (ii) Br<sub>2</sub> સાથે પ્રક્રિયા નથી (સંતૃપ્ત); (iii) NH<sub>2</sub>OH, NH<sub>2</sub>–NH<sub>2</sub>, ફિનાઈલ હાઈડ્રેઝિન સાથે પ્રક્રિયા → કિટોન (&gt;C=O); (iv) Na/EtOH રિડક્શન → દ્વિતીયક આલ્કોહોલ (બોર્નિઓલ); (v) સાંદ્ર HNO<sub>3</sub> ઓક્સિડેશન → કેમ્ફોરિક એસિડ (C<sub>10</sub>H<sub>16</sub>O<sub>4</sub>); (vi) વુલ્ફ–કિશ્નર રિડક્શન → કેમ્ફેન (C<sub>10</sub>H<sub>16</sub>); (vii) P<sub>2</sub>O<sub>5</sub> સાથે ગરમ કરતાં → p-સાયમીન; I<sub>2</sub> સાથે → 2-હાઈડ્રોક્સી p-સાયમીન (કાર્વાક્રોલ).</li>
+          <li><b>કેમ્ફરનું સંશ્લેષણ:</b> કેમ્ફોરિક એસિડ → Ac<sub>2</sub>O (કેમ્ફોરિક એનહાઈડ્રાઈડ) → Zn/Hg + HCl → કેમ્ફોલાઈડ → KCN → Ca(OH)<sub>2</sub> / Ba(OH)<sub>2</sub> → Δ / CaCO<sub>3</sub> → <b>કેમ્ફર</b>.</li>
+        </ul>
+      </div>
+
+      <!-- 4.5 Alkaloids -->
+      <div class="space-y-3">
+        <h3 class="text-base font-bold text-slate-900 dark:text-white">5. આલ્કલોઈડ્સ (Alkaloids)</h3>
+
+        <div class="eq-soft text-sm space-y-1">
+          <div class="font-bold text-teal-800 dark:text-teal-300">(A) કોનિન (Coniine — C<sub>8</sub>H<sub>17</sub>N)</div>
+          <ul class="list-disc pl-5 space-y-1 m-0">
+            <li><b>બંધારણ:</b> અણુસૂત્ર C<sub>8</sub>H<sub>17</sub>N; CH<sub>3</sub>I સાથે N-મિથાઈલ વ્યુત્પન્ન (દ્વિતીયક એમાઈન &gt;NH); જસતની ભૂકી સાથે ડિહાઈડ્રોજિનેશન → કોનિરિન (C<sub>8</sub>H<sub>11</sub>N); KMnO<sub>4</sub> ઓક્સિડેશન → પિકોલિનિક એસિડ (α-સ્થાન); 300°C એ HI સાથે → n-ઓક્ટેન (n-પ્રોપાઈલ શૃંખલા).</li>
+            <li><b>સંશ્લેષણ:</b> પિરિડિન + CH<sub>3</sub>I → α-મિથાઈલ પિરિડિન → CH<sub>3</sub>CHO (ZnCl<sub>2</sub>, Δ) → α-પ્રોપિનિલ પિરિડિન → Na/EtOH (4H) રિડક્શન → <b>(±)-કોનિન</b>.</li>
+          </ul>
+        </div>
+
+        <div class="eq-soft text-sm space-y-1">
+          <div class="font-bold text-teal-800 dark:text-teal-300">(B) નિકોટીન (Nicotine — C<sub>10</sub>H<sub>14</sub>N<sub>2</sub>)</div>
+          <ul class="list-disc pl-5 space-y-1 m-0">
+            <li><b>બંધારણ:</b> અણુસૂત્ર C<sub>10</sub>H<sub>14</sub>N<sub>2</sub>; 2 CH<sub>3</sub>I સાથે જોડાય (બંને N તૃતીયક 3°); એસિડિક KMnO<sub>4</sub> → નિકોટિનિક એસિડ (પિરિડિન β-સ્થાન); ZnCl<sub>2</sub> ઉદ્દીપક વડે વિઘટન → પિરિડિન + પાયરોલ + મિથાઈલ એમાઈન; મંદ ઓક્સિડેશન → નિકોટિરિન (C<sub>10</sub>H<sub>12</sub>N<sub>2</sub>); Br<sub>2</sub> + Ba(OH)<sub>2</sub> → બંધારણ B સાબિત થાય (નિકોટિનિક એસિડ + માલોનિક એસિડ + મિથાઈલ એમાઈન).</li>
+            <li><b>સંશ્લેષણ:</b> સક્સિનઈમાઈડ → N-મિથાઈલ પાયરોલિડોન + પિરિડિન-β-પ્રોપિઓનેટ (NaOEt) → Fuming HCl (−CO) → Na/EtOH રિડક્શન → HI (−H<sub>2</sub>O) → <b>નિકોટીન</b>.</li>
+          </ul>
+        </div>
+
+        <div class="eq-soft text-sm space-y-1">
+          <div class="font-bold text-teal-800 dark:text-teal-300">(C) એટ્રોપિન (Atropine — C<sub>17</sub>H<sub>23</sub>NO<sub>3</sub>)</div>
+          <ul class="list-disc pl-5 space-y-1 m-0">
+            <li>જલીય Ba(OH)<sub>2</sub> વડે જળવિભાજન: <b>C<sub>17</sub>H<sub>23</sub>NO<sub>3</sub> + H<sub>2</sub>O → C<sub>8</sub>H<sub>15</sub>NO (ટ્રોપિન) + C<sub>9</sub>H<sub>10</sub>O<sub>3</sub> (ટ્રોપિક એસિડ)</b>.</li>
+            <li><b>ટ્રોપિક એસિડ (C<sub>9</sub>H<sub>10</sub>O<sub>3</sub>):</b> એક –COOH અને એક –OH; Δ (−H<sub>2</sub>O) → એટ્રોપિક એસિડ (C<sub>9</sub>H<sub>8</sub>O<sub>2</sub>) → KMnO<sub>4</sub> → બેન્ઝોઈક એસિડ. બંધારણ: <b>C<sub>6</sub>H<sub>5</sub>–CH(CH<sub>2</sub>OH)–COOH</b>.</li>
+            <li><b>ટ્રોપિન (C<sub>8</sub>H<sub>15</sub>NO):</b> તૃતીયક N (&gt;N–CH<sub>3</sub>), દ્વિતીયક –OH; CrO<sub>3</sub> → ટ્રોપિનોન (C<sub>8</sub>H<sub>13</sub>NO) → CrO<sub>3</sub> → ટ્રોપિનિક એસિડ (C<sub>8</sub>H<sub>13</sub>NO<sub>4</sub>) → આગળ ઓક્સિડેશન → N-મિથાઈલ સક્સિનઈમાઈડ; હોફમેન ડિગ્રેડેશન + રિડક્શન → પિમેલિક એસિડ (7 કાર્બનની સીધી શૃંખલા); HI/Δ + Zn → α-ઈથાઈલ પિરિડિન.</li>
+            <li><b>સંશ્લેષણ (રોબિન્સન):</b> સક્સિનાલ્ડિહાઈડ + મિથાઈલ એમાઈન + એસિટોન ડાયકાર્બોક્સિલિક એસ્ટર → Δ/−CO<sub>2</sub> → ટ્રોપિનોન → Zn/HCl રિડક્શન → ટ્રોપિન. <b>ટ્રોપિન + ટ્રોપિક એસિડ → એટ્રોપિન</b>.</li>
+          </ul>
+        </div>
+
+        <div class="fig-box">
+          <svg viewBox="0 0 540 120" class="w-full max-w-[540px] mx-auto block" role="img" aria-label="Structures of Coniine, Nicotine, and Tropine">
+            <rect x="6" y="6" width="528" height="108" rx="10" fill="#ffffff" stroke="#cbd5e1" class="fill-panel stroke-panel"/>
+            <!-- Coniine (piperidine + C3H7) -->
+            <polygon points="62,36 86,23 110,36 110,64 86,77 62,64" fill="#ecfdf5" stroke="#0f4c5c" stroke-width="2" class="fill-ring stroke-teal"/>
+            <circle cx="62" cy="64" r="9" fill="#ffffff" class="fill-panel"/>
+            <text x="62" y="68" text-anchor="middle" font-size="11" font-weight="700" fill="#0f766e" class="fill-teal">N</text>
+            <text x="51" y="79" text-anchor="middle" font-size="8.5" font-weight="700" fill="#0f766e" class="fill-teal">H</text>
+            <line x1="110" y1="64" x2="134" y2="64" stroke="#0f4c5c" stroke-width="2" class="stroke-teal"/>
+            <text x="150" y="68" font-size="10.5" font-weight="600" fill="#1e293b" class="fill-ink">C₃H₇</text>
+            <text x="96" y="99" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f4c5c" class="fill-ink">કોનિન (C₈H₁₇N)</text>
+
+            <!-- Nicotine (pyridine + N-methylpyrrolidine) -->
+            <polygon points="218,38 240,26 262,38 262,63 240,75 218,63" fill="#ecfdf5" stroke="#0f4c5c" stroke-width="2" class="fill-ring stroke-teal"/>
+            <circle cx="240" cy="50.5" r="11" fill="none" stroke="#0f4c5c" stroke-width="1.2" class="stroke-teal"/>
+            <text x="240" y="79" text-anchor="middle" font-size="10" font-weight="700" fill="#0f766e" class="fill-teal">N</text>
+            <line x1="262" y1="50" x2="282" y2="50" stroke="#0f4c5c" stroke-width="2" class="stroke-teal"/>
+            <polygon points="282,42 302,32 320,48 310,72 286,70" fill="#ecfdf5" stroke="#0f4c5c" stroke-width="2" class="fill-ring stroke-teal"/>
+            <text x="311" y="83" text-anchor="middle" font-size="10" font-weight="700" fill="#0f766e" class="fill-teal">N–CH₃</text>
+            <text x="270" y="99" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f4c5c" class="fill-ink">નિકોટીન (C₁₀H₁₄N₂)</text>
+
+            <!-- Tropine (bicyclic ring with N-CH3 bridge and OH) -->
+            <polygon points="392,42 408,28 456,28 472,42 472,62 456,74 408,74 392,62" fill="#ecfdf5" stroke="#0f4c5c" stroke-width="2" class="fill-ring stroke-teal"/>
+            <line x1="406" y1="31" x2="432" y2="49" stroke="#0f4c5c" stroke-width="1.8" class="stroke-teal"/>
+            <line x1="458" y1="31" x2="432" y2="49" stroke="#0f4c5c" stroke-width="1.8" class="stroke-teal"/>
+            <text x="432" y="61" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f766e" class="fill-teal">N–CH₃</text>
+            <line x1="472" y1="42" x2="490" y2="42" stroke="#0f4c5c" stroke-width="2" class="stroke-teal"/>
+            <text x="504" y="46" text-anchor="middle" font-size="10" font-weight="600" fill="#1e293b" class="fill-ink">OH</text>
+            <text x="438" y="99" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f4c5c" class="fill-ink">ટ્રોપિન (C₈H₁₅NO)</text>
+          </svg>
+          <div class="text-center text-xs text-slate-600 dark:text-slate-400 mt-2">આકૃતિ 5: કોનિન, નિકોટીન અને ટ્રોપિનના મુખ્ય બંધારણો</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CH. 01 ==================== -->
+    <section id="ch1" class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-6 shadow-sm space-y-5">
+      <h2 class="unit-heading text-lg sm:text-xl font-extrabold text-teal-900 dark:text-teal-200">
+        Ch. 01: અવકાશ રસાયણ (Stereochemistry)
+      </h2>
+
+      <!-- 1. Allenes -->
+      <div class="space-y-2">
+        <h3 class="text-base font-bold text-slate-900 dark:text-white">1. એલિન સંયોજનોની પ્રકાશક્રિયાશીલતા (Optical Activity of Allenes)</h3>
+        <ul class="list-disc pl-5 space-y-1 text-sm m-0">
+          <li>જે સંયોજનોમાં ક્રમિક દ્વિબંધ (Adjacent double bonds: <b>&gt;C=C=C&lt;</b>) હોય તેને <b>એલિન સંયોજનો</b> કહે છે.</li>
+          <li>તેમાં બંને છેડાના કાર્બન <b>sp<sup>2</sup></b> સંકરણ અને વચ્ચેનો કાર્બન <b>sp</b> સંકરણ ધરાવે છે. બંને π-બંધ એકબીજાને લંબ હોવાથી બંને છેડાના સમૂહો અલગ-અલગ સમતલમાં રહે છે.</li>
+          <li><b>શરત:</b> જો બંને છેડાના કાર્બન પર અલગ-અલગ સમૂહો જોડાયેલા હોય (<b>a ≠ b</b>), તો સમતા સમતલ (Plane of Symmetry) ગેરહાજર હોય છે અને સંયોજન <b>પ્રકાશક્રિયાશીલ</b> બને છે.</li>
+          <li><b>ઉદાહરણો:</b> (1) મિલ અને ઈત્તલ (Mills &amp; Maitland) નું સંશ્લેષણ: 1,3-ડાયફિનાઈલ-1,3-ડાયઈથાઈલ એલિન; (2) <b>1,3-ડાયબ્રોમો એલિન</b> — સમતા સમતલ ગેરહાજર → પ્રકાશક્રિયાશીલ; (3) <b>1,1-ડાયબ્રોમો એલિન</b> — સમતા સમતલ હાજર → પ્રકાશઅક્રિયાશીલ.</li>
         </ul>
 
-        <!-- Figure 2: Carboxylate vs Phenoxide Resonance Diagram -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
-          <div class="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 p-3 text-center">
-            <div class="text-[11px] font-bold text-slate-800 dark:text-slate-200 mb-1">કાર્બોક્સિલેટ આયન (2 સમતુલ્ય બંધારણો)</div>
-            <svg viewBox="0 0 240 110" class="w-full h-auto">
-              <!-- Left structure -->
-              <text x="14" y="60" font-size="13" font-weight="700" fill="#1e293b">R−C</text>
-              <line x1="48" y1="50" x2="78" y2="30" stroke="#1e293b" stroke-width="2"/>
-              <line x1="51" y1="54" x2="81" y2="34" stroke="#1e293b" stroke-width="2"/>
-              <text x="83" y="33" font-size="13" font-weight="700" fill="#1e293b">O</text>
-              <line x1="48" y1="62" x2="78" y2="82" stroke="#1e293b" stroke-width="2"/>
-              <text x="82" y="88" font-size="13" font-weight="700" fill="#dc2626">O⁻</text>
+        <div class="fig-box">
+          <svg viewBox="0 0 540 128" class="w-full max-w-[540px] mx-auto block" role="img" aria-label="Optically active Allene, Biphenyl, and Spirane">
+            <rect x="6" y="6" width="528" height="116" rx="10" fill="#ffffff" stroke="#cbd5e1" class="fill-panel stroke-panel"/>
+            <!-- Allene -->
+            <text x="108" y="25" text-anchor="middle" font-size="11" font-weight="700" fill="#0f4c5c" class="fill-teal">એલિન (a ≠ b)</text>
+            <line x1="65" y1="62" x2="100" y2="62" stroke="#0f766e" stroke-width="2.6" class="stroke-teal"/>
+            <line x1="65" y1="67" x2="100" y2="67" stroke="#0f766e" stroke-width="2.6" class="stroke-teal"/>
+            <text x="108.5" y="68.5" text-anchor="middle" font-size="11" font-weight="700" fill="#0f766e" class="fill-teal">C</text>
+            <line x1="117" y1="62" x2="152" y2="62" stroke="#0f766e" stroke-width="2.6" class="stroke-teal"/>
+            <line x1="117" y1="67" x2="152" y2="67" stroke="#0f766e" stroke-width="2.6" class="stroke-teal"/>
+            <line x1="65" y1="64" x2="45" y2="45" stroke="#0f172a" stroke-width="1.8" class="stroke-ink"/>
+            <line x1="65" y1="64" x2="45" y2="83" stroke="#0f172a" stroke-width="1.8" class="stroke-ink"/>
+            <line x1="152" y1="64" x2="170" y2="45" stroke="#dc2626" stroke-width="2.4" class="stroke-red"/>
+            <line x1="152" y1="64" x2="170" y2="83" stroke="#dc2626" stroke-width="2.4" class="stroke-red"/>
+            <text x="38" y="45" font-size="10.5" fill="#1e293b" class="fill-ink">a</text>
+            <text x="38" y="88" font-size="10.5" fill="#1e293b" class="fill-ink">b</text>
+            <text x="174" y="46" font-size="10.5" fill="#dc2626" class="fill-red">a</text>
+            <text x="174" y="88" font-size="10.5" fill="#dc2626" class="fill-red">b</text>
+            <text x="108" y="109" text-anchor="middle" font-size="10" fill="#475569" class="fill-muted">પ્રકાશક્રિયાશીલ (sp²–sp–sp²)</text>
 
-              <text x="114" y="61" font-size="16" font-weight="700" fill="#0d9488">⇌</text>
+            <!-- Biphenyl -->
+            <text x="278" y="25" text-anchor="middle" font-size="11" font-weight="700" fill="#0f4c5c" class="fill-teal">બાયફિનાઈલ</text>
+            <polygon points="222,47 240,37 258,47 258,69 240,79 222,69" fill="#ecfdf5" stroke="#0f4c5c" stroke-width="2" class="fill-ring stroke-teal"/>
+            <line x1="258" y1="58" x2="292" y2="58" stroke="#0f172a" stroke-width="2.2" class="stroke-ink"/>
+            <polygon points="292,47 310,37 328,47 328,69 310,79 292,69" fill="#ecfdf5" stroke="#0f4c5c" stroke-width="2" class="fill-ring stroke-teal"/>
+            <rect x="255" y="41" width="6" height="8" rx="1" fill="#dc2626" class="fill-red"/>
+            <rect x="289" y="67" width="6" height="8" rx="1" fill="#dc2626" class="fill-red"/>
+            <text x="278" y="109" text-anchor="middle" font-size="10" fill="#475569" class="fill-muted">અવરોધિત ભ્રમણ (Atropisomerism)</text>
 
-              <!-- Right structure -->
-              <text x="138" y="60" font-size="13" font-weight="700" fill="#1e293b">R−C</text>
-              <line x1="172" y1="50" x2="202" y2="30" stroke="#1e293b" stroke-width="2"/>
-              <text x="206" y="33" font-size="13" font-weight="700" fill="#dc2626">O⁻</text>
-              <line x1="172" y1="60" x2="202" y2="80" stroke="#1e293b" stroke-width="2"/>
-              <line x1="170" y1="64" x2="200" y2="84" stroke="#1e293b" stroke-width="2"/>
-              <text x="206" y="88" font-size="13" font-weight="700" fill="#1e293b">O</text>
-            </svg>
-            <div class="text-[11px] font-semibold text-teal-700 dark:text-teal-400">વધુ સ્થિર → વધુ એસિડિક</div>
-          </div>
-          <div class="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 p-3 text-center">
-            <div class="text-[11px] font-bold text-slate-800 dark:text-slate-200 mb-1">ફિનોક્સાઈડ આયન (સંકર / Hybrid)</div>
-            <svg viewBox="0 0 220 110" class="w-full h-auto">
-              <line x1="110" y1="16" x2="110" y2="30" stroke="#1e293b" stroke-width="2"/>
-              <text x="116" y="20" font-size="11" font-weight="700" fill="#dc2626">O⁻ (δ⁻)</text>
-              <polygon points="110,30 140,47 140,80 110,97 80,80 80,47" fill="none" stroke="#1e293b" stroke-width="2"/>
-              <circle cx="110" cy="63" r="18" fill="none" stroke="#0d9488" stroke-width="1.8" stroke-dasharray="4 3"/>
-              <text x="61" y="51" font-size="10" font-weight="700" fill="#dc2626">δ⁻</text>
-              <text x="145" y="51" font-size="10" font-weight="700" fill="#dc2626">δ⁻</text>
-              <text x="103" y="108" font-size="10" font-weight="700" fill="#dc2626">δ⁻</text>
-            </svg>
-            <div class="text-[11px] font-semibold text-rose-600 dark:text-rose-400">δ⁻ (o-, p- સ્થાને − ભાર)</div>
-          </div>
+            <!-- Spirane -->
+            <text x="445" y="25" text-anchor="middle" font-size="11" font-weight="700" fill="#0f4c5c" class="fill-teal">સ્પાયરો [2.2] પેન્ટેન</text>
+            <polygon points="396,42 396,82 440,62" fill="#ecfdf5" stroke="#0f4c5c" stroke-width="2" class="fill-ring stroke-teal"/>
+            <polygon points="484,42 484,82 440,62" fill="#ecfdf5" stroke="#dc2626" stroke-width="2" class="fill-ring stroke-red"/>
+            <circle cx="440" cy="62" r="4.5" fill="#0f172a" class="fill-ink"/>
+            <text x="445" y="109" text-anchor="middle" font-size="10" fill="#475569" class="fill-muted">એક સામાન્ય કાર્બન (C)</text>
+          </svg>
+          <div class="text-center text-xs text-slate-600 dark:text-slate-400 mt-2">આકૃતિ 6: અસમપ્રમાણ અક્ષ ધરાવતા પ્રકાશક્રિયાશીલ સંયોજનો (એલિન, બાયફિનાઈલ અને સ્પાયરિન)</div>
         </div>
-        <div class="text-center text-xs text-slate-500 dark:text-slate-400">આકૃતિ 2: કાર્બોક્સિલેટ આયન (સમતુલ્ય સંસ્પંદન) vs ફિનોક્સાઈડ આયન (સંકર બંધારણ)</div>
       </div>
 
-      <!-- U4 Q4 -->
-      <div class="space-y-2 pt-3 border-t border-slate-100 dark:border-slate-800">
-        <h3 class="text-base font-bold text-teal-800 dark:text-teal-400">Q-4. કાર્બોક્સિલેટ આયન અને ફિનોક્સાઈડ આયનમાં સંસ્પંદન</h3>
-        <ul class="list-disc pl-5 space-y-1.5">
-          <li><strong>કાર્બોક્સિલેટ આયન</strong> ના બંને સંસ્પંદન બંધારણો સંપૂર્ણ સમતુલ્ય છે (ઋણ ભાર બંને વખત વધુ વિદ્યુતઋણ ઓક્સિજન પર રહે છે).</li>
-          <li><strong>ફિનોક્સાઈડ આયન</strong> માં બીજા, ત્રીજા અને ચોથા સંસ્પંદન બંધારણમાં ઋણ ભાર ઓછા વિદ્યુતઋણ કાર્બન પર જાય છે.</li>
-          <li>તેથી કાર્બોક્સિલેટ આયનનું વધુ સ્થિરીકરણ થાય છે, pK<sub>a</sub> ઘટે છે અને <strong>કાર્બોક્સિલિક એસિડ ફિનોલ કરતાં વધુ એસિડિક</strong> હોય છે.</li>
-          <li>ઉપરાંત, એસિડમાં –OH સમૂહ ધરાવતો C બીજા O પરમાણુ સાથે જોડાયેલ હોવાથી O પરની −I પ્રેરક અસર O–H બંધનું વિયોજન વધારે છે (સંસ્પંદન અસરની સરખામણીમાં પ્રેરક અસર પણ સહાયક બને છે).</li>
+      <!-- 2. Biphenyls -->
+      <div class="space-y-1.5">
+        <h3 class="text-base font-bold text-slate-900 dark:text-white">2. બાયફિનાઈલ સંયોજનોની પ્રકાશક્રિયાશીલતા (Atropisomerism)</h3>
+        <ul class="list-disc pl-5 space-y-1 text-sm m-0">
+          <li>બાયફિનાઈલ સંયોજનોમાં બંને ફિનાઈલ વલયો વચ્ચેના <b>C–C એકબંધ</b> આસપાસ મુક્ત ભ્રમણ શક્ય હોય છે; પરંતુ જો <b>ortho (o-)</b> સ્થાનો પર મોટા કદના સમૂહો (જેમ કે <b>–NO<sub>2</sub>, –COOH</b>) હોય, તો અવકાશી અવરોધને કારણે મુક્ત ભ્રમણ અટકી જાય છે.</li>
+          <li>તેનાથી બંને વલયો એકબીજાને લંબ રહે છે અને સમતા સમતલ ગેરહાજર બનતાં સંયોજન <b>પ્રકાશક્રિયાશીલ</b> બને છે. ઉદાહરણ: <b>6,6'-ડાયનાઈટ્રો ડાયફિનાઈલ-2,2'-ડાયકાર્બોક્સિલિક એસિડ</b> (6,6'-dinitrodiphenic acid).</li>
+        </ul>
+      </div>
+
+      <!-- 3. Spiranes -->
+      <div class="space-y-1.5">
+        <h3 class="text-base font-bold text-slate-900 dark:text-white">3. સ્પાયરિન સંયોજનોની પ્રકાશક્રિયાશીલતા (Spiranes)</h3>
+        <ul class="list-disc pl-5 space-y-1 text-sm m-0">
+          <li>સ્પાયરિન એ દ્વિચક્રીય સંયોજનો છે જેમાં બંને ચક્રો એક જ <b>સામાન્ય કાર્બન (Spiro carbon)</b> થી જોડાયેલા હોય છે.</li>
+          <li><b>નામકરણ:</b> નાના ચક્રથી મોટા ચક્ર તરફ કાર્બનની સંખ્યા લખાય છે — ઉદા.: <b>સ્પાયરો [2.2] પેન્ટેન</b>, <b>સ્પાયરો [3.3] હેપ્ટેન</b>, <b>1-ક્લોરો સ્પાયરો [3.5] નોનેન</b>.</li>
+          <li>બંને ચક્રો એકબીજાને લંબ હોવાથી યોગ્ય વિસ્થાપન થતાં સમતા સમતલ ગેરહાજર થાય છે અને સંયોજન પ્રકાશક્રિયાશીલ બને છે.</li>
+          <li><b>ઉદાહરણ (મિલ અને નોડર):</b> બેન્ઝોફિનોન 2,2',4,4'-ટેટ્રાકાર્બોક્સિલિક એસિડના ડાયક્રિસ્ટલાઈઝેશન / Δ (−H<sub>2</sub>O) અને Zn/NaOH રિડક્શનથી સ્પાયરિન મેળવવામાં આવ્યું હતું.</li>
         </ul>
       </div>
     </section>
 
     <div class="text-center text-xs text-slate-400 dark:text-slate-500 pt-2">
-      B.Sc. Chemistry Notes (Part 2) • Gujarati + English Edition • Built-in Offline Reader
+      B.Sc. Chemistry Notes (Sem 6) • Gujarati + English Edition • Built-in Offline Reader
     </div>
   </main>
 

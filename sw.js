@@ -1,5 +1,5 @@
-// Study Hub Offline Service Worker — study-hub-v1.0.7-20261230054710
-const CACHE_NAME = "study-hub-v1.0.7-20261230054710";
+// Study Hub Offline Service Worker — study-hub-v1.0.8-20261231050136
+const CACHE_NAME = "study-hub-v1.0.8-20261231050136";
 const PRECACHE_URLS = [
   "./",
   "./index.html",
