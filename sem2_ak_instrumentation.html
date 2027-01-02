@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BSC23SE201 · Instrumentation — Measurement &amp; Analysis (Answer Key)</title>
+  <meta name="theme-color" content="#047857" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Study Hub" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/png" href="./icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+  <link rel="stylesheet" href="./tailwind.css">
+  <style>
+    @font-face {
+      font-family: 'Inter';
+      font-style: normal;
+      font-weight: 400 800;
+      font-display: swap;
+      src: url('./inter-latin.woff2') format('woff2');
+    }
+    * { box-sizing: border-box; font-family: 'Inter', 'Noto Sans Gujarati', system-ui, -apple-system, sans-serif; }
+    html { scroll-behavior: smooth; }
+    html.dark { background-color: #0b1120; }
+    body { margin: 0; transition: background-color 0.2s ease, color 0.2s ease; -webkit-tap-highlight-color: transparent; overscroll-behavior-y: none; }
+    .dark body { background-color: #0b1120; color: #e2e8f0; }
+    .hide-scrollbar::-webkit-scrollbar { display: none; }
+    .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .note-prose { font-size: var(--note-scale, 15px); line-height: 1.72; }
+    .q-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 16px; overflow: hidden; }
+    .dark .q-card { background: #0f172a; border-color: #1e293b; }
+    .q-head { background: #0f766e; color: #fff; padding: 10px 14px; }
+    .q-head.q2 { background: #0e7490; }
+    .q-head.short { background: #b45309; }
+    .q-badge { font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; opacity: 0.92; }
+    .sec-banner {
+      background: linear-gradient(90deg, #0f4c5c 0%, #0e7490 100%);
+      color: #fff; border-radius: 12px; padding: 10px 14px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    }
+    .sec-banner .sec-marks {
+      background: rgba(255, 255, 255, 0.16); border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 999px; padding: 2px 10px; font-size: 0.78em; font-weight: 700; white-space: nowrap;
+    }
+    .note-callout {
+      background: #f0fdfa; border: 1px solid #99f6e4; border-left: 4px solid #0d9488;
+      border-radius: 10px; padding: 10px 12px; color: #134e4a; font-size: 0.9em;
+    }
+    .dark .note-callout {
+      background: rgba(19, 78, 74, 0.3); border-color: rgba(45, 212, 191, 0.35);
+      border-left-color: #2dd4bf; color: #ccfbf1;
+    }
+    .eq-box {
+      background: #ecfeff; border: 1px solid #a5f3fc; border-left: 4px solid #0891b2;
+      border-radius: 10px; padding: 10px 12px; margin: 8px 0; color: #155e75;
+      font-weight: 700; overflow-x: auto; font-size: 0.92em; line-height: 1.65;
+    }
+    .eq-box.center { text-align: center; }
+    .dark .eq-box {
+      background: rgba(14, 116, 144, 0.24); border-color: rgba(34, 211, 238, 0.35);
+      border-left-color: #22d3ee; color: #cffafe;
+    }
+    .sub-head {
+      font-size: 0.95em; font-weight: 800; color: #0e7490;
+      margin: 10px 0 6px; padding-bottom: 3px; border-bottom: 1px dashed #cbd5e1;
+    }
+    .dark .sub-head { color: #67e8f9; border-bottom-color: #334155; }
+    .err-block {
+      background: #f8fafc; border: 1px solid #e2e8f0; border-left: 4px solid #0f766e;
+      border-radius: 10px; padding: 10px 12px; margin-top: 8px;
+    }
+    .err-block.amber { border-left-color: #d97706; }
+    .err-block.cyan { border-left-color: #0891b2; }
+    .dark .err-block { background: rgba(30, 41, 59, 0.55); border-color: #334155; }
+    .dark .err-block.amber { border-left-color: #fbbf24; }
+    .dark .err-block.cyan { border-left-color: #22d3ee; }
+    .diag-box {
+      background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 12px;
+      padding: 12px 10px 10px; margin: 12px 0; overflow-x: auto;
+    }
+    .dark .diag-box { background: rgba(15, 23, 42, 0.85); border-color: #334155; }
+    .diag-cap {
+      text-align: center; font-size: 0.8em; font-weight: 700; color: #334155;
+      margin-top: 6px;
+    }
+    .dark .diag-cap { color: #cbd5e1; }
+    table.study-table { width: 100%; border-collapse: collapse; font-size: 0.9em; }
+    table.study-table th { background: #0f4c5c; color: #fff; text-align: left; padding: 9px 10px; font-weight: 700; }
+    table.study-table td { padding: 9px 10px; border-bottom: 1px solid #e2e8f0; vertical-align: top; }
+    .dark table.study-table td { border-bottom-color: #334155; }
+    table.study-table tr:nth-child(even) td { background: #f8fafc; }
+    .dark table.study-table tr:nth-child(even) td { background: rgba(30, 41, 59, 0.5); }
+    table.study-table tr:last-child td { border-bottom: none; }
+    .unit-anchor { scroll-margin-top: 118px; }
+    .content-stack > * + * { margin-top: 0.65rem; }
+    .accent-label { color: #0e7490; }
+    .dark .accent-label { color: #67e8f9; }
+    .teal-label { color: #0f766e; }
+    .dark .teal-label { color: #5eead4; }
+
+    /* Instrument SVG theme-aware classes */
+    svg.inst { display: block; width: 100%; height: auto; margin: 0 auto; overflow: visible; }
+    svg.inst text { font-family: 'Inter', 'Noto Sans Gujarati', system-ui, sans-serif; }
+    svg.inst .metal { fill: #e2e8f0; stroke: #334155; }
+    svg.inst .metal-light { fill: #f1f5f9; stroke: #334155; }
+    svg.inst .metal-dark { fill: #94a3b8; stroke: #1e293b; }
+    svg.inst .metal-deep { fill: #64748b; stroke: #1e293b; }
+    svg.inst .brass { fill: #fde68a; stroke: #92400e; }
+    svg.inst .brass-soft { fill: #fef3c7; stroke: #b45309; }
+    svg.inst .lens { fill: #bae6fd; stroke: #0284c7; }
+    svg.inst .prism-fill { fill: #cffafe; fill-opacity: 0.78; stroke: #0e7490; }
+    svg.inst .table-fill { fill: #f1f5f9; stroke: #64748b; }
+    svg.inst .table-ring { fill: none; stroke: #94a3b8; }
+    svg.inst .source-glow { fill: #fbbf24; stroke: #b45309; }
+    svg.inst .source-core { fill: #fef08a; }
+    svg.inst .obj-dash { fill: #e0f2fe; fill-opacity: 0.55; stroke: #0284c7; }
+    svg.inst .ray { fill: none; stroke: #d97706; stroke-dasharray: 5 4; }
+    svg.inst .stroke-ink { stroke: #1e293b; fill: none; }
+    svg.inst .stroke-tick { stroke: #334155; fill: none; }
+    svg.inst .leader { stroke: #475569; fill: none; stroke-width: 1.1; }
+    svg.inst .dot { fill: #0e7490; }
+    svg.inst .lbl { fill: #0f172a; font-weight: 700; }
+    svg.inst .lbl-sub { fill: #334155; font-weight: 600; }
+    svg.inst .lbl-accent { fill: #92400e; font-weight: 700; }
+    svg.inst .lbl-cyan { fill: #0e7490; font-weight: 700; }
+
+    .dark svg.inst .metal { fill: #334155; stroke: #cbd5e1; }
+    .dark svg.inst .metal-light { fill: #1e293b; stroke: #cbd5e1; }
+    .dark svg.inst .metal-dark { fill: #475569; stroke: #e2e8f0; }
+    .dark svg.inst .metal-deep { fill: #64748b; stroke: #f1f5f9; }
+    .dark svg.inst .brass { fill: #78350f; stroke: #fbbf24; }
+    .dark svg.inst .brass-soft { fill: #451a03; stroke: #f59e0b; }
+    .dark svg.inst .lens { fill: #0369a1; fill-opacity: 0.72; stroke: #7dd3fc; }
+    .dark svg.inst .prism-fill { fill: #0e7490; fill-opacity: 0.5; stroke: #67e8f9; }
+    .dark svg.inst .table-fill { fill: #1e293b; stroke: #94a3b8; }
+    .dark svg.inst .table-ring { fill: none; stroke: #64748b; }
+    .dark svg.inst .source-glow { fill: #d97706; stroke: #fde68a; }
+    .dark svg.inst .source-core { fill: #fef08a; }
+    .dark svg.inst .obj-dash { fill: #0c4a6e; fill-opacity: 0.55; stroke: #38bdf8; }
+    .dark svg.inst .ray { stroke: #fbbf24; }
+    .dark svg.inst .stroke-ink { stroke: #e2e8f0; }
+    .dark svg.inst .stroke-tick { stroke: #cbd5e1; }
+    .dark svg.inst .leader { stroke: #94a3b8; }
+    .dark svg.inst .dot { fill: #22d3ee; }
+    .dark svg.inst .lbl { fill: #f1f5f9; }
+    .dark svg.inst .lbl-sub { fill: #cbd5e1; }
+    .dark svg.inst .lbl-accent { fill: #fde68a; }
+    .dark svg.inst .lbl-cyan { fill: #67e8f9; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen antialiased">
+  <header class="sticky top-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-3xl mx-auto px-3 sm:px-5 h-14 flex items-center justify-between gap-2">
+      <button id="backHomeBtn" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-100 transition shrink-0">← Sem 2</button>
+      <div class="min-w-0 text-center">
+        <div class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white truncate">BSC23SE201 · Instrumentation</div>
+        <div class="text-[10px] text-slate-500 dark:text-slate-400 truncate">April 2026 Answer Key · ગુજરાતી</div>
+      </div>
+      <div class="flex items-center gap-1 shrink-0">
+        <button id="fontMinusBtn" class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-bold" aria-label="Decrease font size">A-</button>
+        <button id="fontPlusBtn" class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-bold" aria-label="Increase font size">A+</button>
+        <button id="themeBtn" class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-sm flex items-center justify-center" aria-label="Toggle theme"><span id="themeIcon">🌙</span></button>
+      </div>
+    </div>
+    <div class="max-w-3xl mx-auto px-3 sm:px-5 pb-2 flex items-center gap-1.5 overflow-x-auto hide-scrollbar">
+      <a href="#toc" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 whitespace-nowrap">Overview</a>
+      <a href="#q1a" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-teal-100 dark:bg-teal-950/70 text-teal-800 dark:text-teal-300 whitespace-nowrap">Q1(A) Vernier</a>
+      <a href="#q1b" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-teal-100 dark:bg-teal-950/70 text-teal-800 dark:text-teal-300 whitespace-nowrap">Q1(B) લંબાઈ પ્રયોગ</a>
+      <a href="#q1c" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-100 dark:bg-emerald-950/70 text-emerald-800 dark:text-emerald-300 whitespace-nowrap">Q1(C) ત્રુટી</a>
+      <a href="#q1d" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-teal-100 dark:bg-teal-950/70 text-teal-800 dark:text-teal-300 whitespace-nowrap">Q1(D) Screw Gauge</a>
+      <a href="#q2a" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-cyan-100 dark:bg-cyan-950/70 text-cyan-800 dark:text-cyan-300 whitespace-nowrap">Q2(A) Microscope</a>
+      <a href="#q2b" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-cyan-100 dark:bg-cyan-950/70 text-cyan-800 dark:text-cyan-300 whitespace-nowrap">Q2(B) LC &amp; માપન</a>
+      <a href="#q2c" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-sky-100 dark:bg-sky-950/70 text-sky-800 dark:text-sky-300 whitespace-nowrap">Q2(C) Spectrometer</a>
+      <a href="#q2d" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-sky-100 dark:bg-sky-950/70 text-sky-800 dark:text-sky-300 whitespace-nowrap">Q2(D) કોણ માપન</a>
+      <a href="#q3" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-100 dark:bg-amber-950/70 text-amber-800 dark:text-amber-300 whitespace-nowrap">Q3 ટૂંકા પ્રશ્નો</a>
+    </div>
+  </header>
+
+  <main class="max-w-3xl mx-auto px-4 sm:px-5 py-5 pb-16 space-y-5 note-prose">
+    <!-- Hero Banner -->
+    <section class="rounded-2xl p-5 sm:p-6 text-white shadow-sm bg-gradient-to-br from-teal-700 via-cyan-800 to-slate-900">
+      <div class="inline-block text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-cyan-100 bg-white/15 border rounded-full px-3 py-1 mb-3" style="border-color:rgba(255,255,255,0.28)">
+        B.Sc. (Sem.-II) Examination — April 2026 | JA-442020-G
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-extrabold leading-tight">BSC23SE201 : Instrumentation — Measurement &amp; Analysis</h1>
+      <p class="text-xs sm:text-sm text-cyan-50/90 mt-2 leading-relaxed">
+        સંપૂર્ણ ઉત્તરવહી (ગુજરાતીમાં) &nbsp;|&nbsp; સમય: 1 કલાક &nbsp;|&nbsp; કુલ ગુણ: 25
+      </p>
+    </section>
+
+    <!-- Exam Note -->
+    <div class="note-callout">
+      <strong>નોંધ:</strong> પરીક્ષામાં પ્રશ્ન 1 અને પ્રશ્ન 2 માંથી કોઈ પણ બે (2) પેટા-પ્રશ્નો લખવાના હોય છે (દરેકના 5 ગુણ). અભ્યાસ અને સંપૂર્ણ તૈયારી માટે અહીં બધા જ પ્રશ્નોના ગુણ મુજબ મુદ્દાસર ઉત્તરો અને આકૃતિઓ આપવામાં આવ્યા છે.
+    </div>
+
+    <!-- Quick Index -->
+    <section id="toc" class="unit-anchor bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4">
+      <div class="text-xs font-extrabold uppercase tracking-wider text-teal-700 dark:text-teal-400 mb-2">અનુક્રમણિકા — તમામ 6 પાનાની સંપૂર્ણ ઉત્તરવહી</div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-sm">
+        <a href="#q1a" class="hover:underline">પ્રશ્ન 1(A) · વર્નિયર કેલિપર્સ (આકૃતિ 1)</a>
+        <a href="#q1b" class="hover:underline">પ્રશ્ન 1(B) · વર્નિયરથી લંબાઈ માપન</a>
+        <a href="#q1c" class="hover:underline">પ્રશ્ન 1(C) · ત્રુટીના પ્રકાર અને ઉદાહરણ</a>
+        <a href="#q1d" class="hover:underline">પ્રશ્ન 1(D) · સ્ક્રૂ ગેજ (આકૃતિ 2)</a>
+        <a href="#q2a" class="hover:underline">પ્રશ્ન 2(A) · ટ્રાવેલિંગ માઈક્રોસ્કોપ (આકૃતિ 3)</a>
+        <a href="#q2b" class="hover:underline">પ્રશ્ન 2(B) · માઈક્રોસ્કોપ LC અને માપન</a>
+        <a href="#q2c" class="hover:underline">પ્રશ્ન 2(C) · સ્પેક્ટ્રોમીટર (આકૃતિ 4)</a>
+        <a href="#q2d" class="hover:underline">પ્રશ્ન 2(D) · સ્પેક્ટ્રોમીટર LC અને કોણ માપન</a>
+        <a href="#q3" class="hover:underline sm:col-span-2">પ્રશ્ન 3 · ટૂંકમાં જવાબ લખો (5 × 1 = 5 ગુણ)</a>
+      </div>
+    </section>
+
+    <!-- ==================== QUESTION 1 ==================== -->
+    <div id="q1" class="unit-anchor sec-banner">
+      <h2 class="font-extrabold text-sm sm:text-base m-0">પ્રશ્ન 1 : નીચેના પ્રશ્નોના સવિસ્તર જવાબ લખો (પરીક્ષામાં કોઈ પણ બે)</h2>
+      <span class="sec-marks">કુલ 10 ગુણ (5 × 2)</span>
+    </div>
+
+    <!-- Q1(A) -->
+    <article id="q1a" class="unit-anchor q-card">
+      <div class="q-head">
+        <div class="flex items-center justify-between gap-2">
+          <div class="q-badge">પ્રશ્ન 1 (A) · આકૃતિ 1 સહિત</div>
+          <span class="text-xs font-extrabold bg-white/20 px-2 py-0.5 rounded-full">[5 ગુણ]</span>
+        </div>
+        <h3 class="font-bold text-base mt-1">(A) વર્નિયર કેલિપર્સની નામનિર્દેશનવાળી આકૃતિ દોરી તેના વિવિધ ભાગોની સમજૂતી આપો.</h3>
+      </div>
+      <div class="p-4 content-stack">
+        <p><strong>વર્નિયર કેલિપર્સ</strong> એ નાની લંબાઈ, વસ્તુનો બાહ્ય વ્યાસ, આંતરિક વ્યાસ અને ઊંડાઈ ખૂબ જ ચોકસાઈથી (<strong>0.01 cm અથવા 0.1 mm</strong> સુધી) માપવા માટે વપરાતું વૈજ્ઞાનિક સાધન છે. તેની શોધ ફ્રેન્ચ ગણિતશાસ્ત્રી <strong>પિયર વર્નિયરે</strong> કરી હતી.</p>
+
+        <!-- Figure 1: Vernier Callipers SVG -->
+        <figure class="diag-box m-0">
+          <svg class="inst" style="max-width:680px" viewBox="0 0 720 300" role="img" aria-label="આકૃતિ 1 : વર્નિયર કેલિપર્સની નામનિર્દેશનવાળી આકૃતિ">
+            <!-- Depth Rod (T) sticking right -->
+            <rect class="metal-dark" x="590" y="138" width="90" height="8" rx="1" stroke-width="1.4" />
+            <!-- Main Scale Beam -->
+            <rect class="metal-light" x="112" y="120" width="478" height="44" stroke-width="1.8" />
+            <!-- Fixed Internal Jaw (C) pointing up -->
+            <path class="metal" d="M 112 120 L 112 72 L 136 96 L 136 120 Z" stroke-width="1.8" stroke-linejoin="round" />
+            <!-- Fixed External Jaw (A) pointing down -->
+            <path class="metal" d="M 112 164 L 112 248 L 122 248 L 144 218 L 144 164 Z" stroke-width="1.8" stroke-linejoin="round" />
+
+            <!-- Main Scale mm/cm ticks (0 to 8 cm, 1 cm = 52px, starting at x=144) -->
+            <g class="stroke-tick" stroke-width="1.1">
+              <!-- 0 cm -->
+              <line x1="144" y1="120" x2="144" y2="140" stroke-width="1.5" />
+              <line x1="149.2" y1="120" x2="149.2" y2="128" /><line x1="154.4" y1="120" x2="154.4" y2="128" /><line x1="159.6" y1="120" x2="159.6" y2="128" /><line x1="164.8" y1="120" x2="164.8" y2="128" /><line x1="170" y1="120" x2="170" y2="133" />
+              <line x1="175.2" y1="120" x2="175.2" y2="128" /><line x1="180.4" y1="120" x2="180.4" y2="128" /><line x1="185.6" y1="120" x2="185.6" y2="128" /><line x1="190.8" y1="120" x2="190.8" y2="128" />
+              <!-- 1 cm -->
+              <line x1="196" y1="120" x2="196" y2="140" stroke-width="1.5" />
+              <line x1="201.2" y1="120" x2="201.2" y2="128" /><line x1="206.4" y1="120" x2="206.4" y2="128" /><line x1="211.6" y1="120" x2="211.6" y2="128" /><line x1="216.8" y1="120" x2="216.8" y2="128" /><line x1="222" y1="120" x2="222" y2="133" />
+              <line x1="227.2" y1="120" x2="227.2" y2="128" /><line x1="232.4" y1="120" x2="232.4" y2="128" /><line x1="237.6" y1="120" x2="237.6" y2="128" /><line x1="242.8" y1="120" x2="242.8" y2="128" />
+              <!-- 2 cm -->
+              <line x1="248" y1="120" x2="248" y2="140" stroke-width="1.5" />
+              <!-- 4 cm -->
+              <line x1="352" y1="120" x2="352" y2="140" stroke-width="1.5" />
+              <line x1="357.2" y1="120" x2="357.2" y2="128" /><line x1="362.4" y1="120" x2="362.4" y2="128" /><line x1="367.6" y1="120" x2="367.6" y2="128" /><line x1="372.8" y1="120" x2="372.8" y2="128" /><line x1="378" y1="120" x2="378" y2="133" />
+              <line x1="383.2" y1="120" x2="383.2" y2="128" /><line x1="388.4" y1="120" x2="388.4" y2="128" /><line x1="393.6" y1="120" x2="393.6" y2="128" /><line x1="398.8" y1="120" x2="398.8" y2="128" />
+              <!-- 5 cm -->
+              <line x1="404" y1="120" x2="404" y2="140" stroke-width="1.5" />
+              <line x1="409.2" y1="120" x2="409.2" y2="128" /><line x1="414.4" y1="120" x2="414.4" y2="128" /><line x1="419.6" y1="120" x2="419.6" y2="128" /><line x1="424.8" y1="120" x2="424.8" y2="128" /><line x1="430" y1="120" x2="430" y2="133" />
+              <line x1="435.2" y1="120" x2="435.2" y2="128" /><line x1="440.4" y1="120" x2="440.4" y2="128" /><line x1="445.6" y1="120" x2="445.6" y2="128" /><line x1="450.8" y1="120" x2="450.8" y2="128" />
+              <!-- 6 cm -->
+              <line x1="456" y1="120" x2="456" y2="140" stroke-width="1.5" />
+              <line x1="461.2" y1="120" x2="461.2" y2="128" /><line x1="466.4" y1="120" x2="466.4" y2="128" /><line x1="471.6" y1="120" x2="471.6" y2="128" /><line x1="476.8" y1="120" x2="476.8" y2="128" /><line x1="482" y1="120" x2="482" y2="133" />
+              <line x1="487.2" y1="120" x2="487.2" y2="128" /><line x1="492.4" y1="120" x2="492.4" y2="128" /><line x1="497.6" y1="120" x2="497.6" y2="128" /><line x1="502.8" y1="120" x2="502.8" y2="128" />
+              <!-- 7 cm -->
+              <line x1="508" y1="120" x2="508" y2="140" stroke-width="1.5" />
+              <line x1="513.2" y1="120" x2="513.2" y2="128" /><line x1="518.4" y1="120" x2="518.4" y2="128" /><line x1="523.6" y1="120" x2="523.6" y2="128" /><line x1="528.8" y1="120" x2="528.8" y2="128" /><line x1="534" y1="120" x2="534" y2="133" />
+              <line x1="539.2" y1="120" x2="539.2" y2="128" /><line x1="544.4" y1="120" x2="544.4" y2="128" /><line x1="549.6" y1="120" x2="549.6" y2="128" /><line x1="554.8" y1="120" x2="554.8" y2="128" />
+              <!-- 8 cm -->
+              <line x1="560" y1="120" x2="560" y2="140" stroke-width="1.5" />
+              <line x1="565.2" y1="120" x2="565.2" y2="128" /><line x1="570.4" y1="120" x2="570.4" y2="128" /><line x1="575.6" y1="120" x2="575.6" y2="128" /><line x1="580.8" y1="120" x2="580.8" y2="128" />
+            </g>
+
+            <!-- Main Scale numbers -->
+            <g class="lbl-sub" font-size="11.5" text-anchor="middle">
+              <text x="144" y="155">0</text>
+              <text x="196" y="155">1</text>
+              <text x="248" y="155">2</text>
+              <text x="352" y="155">4</text>
+              <text x="404" y="155">5</text>
+              <text x="456" y="155">6</text>
+              <text x="508" y="155">7</text>
+              <text x="560" y="155">8 cm</text>
+            </g>
+
+            <!-- Sliding Internal Jaw (D) -->
+            <path class="metal" d="M 244 120 L 244 96 L 268 72 L 268 120 Z" stroke-width="1.8" stroke-linejoin="round" />
+            <!-- Sliding External Jaw (B) -->
+            <path class="metal" d="M 238 164 L 238 218 L 260 248 L 270 248 L 270 164 Z" stroke-width="1.8" stroke-linejoin="round" />
+
+            <!-- Locking Screw (S) -->
+            <rect class="metal-dark" x="285" y="102" width="14" height="12" stroke-width="1.4" />
+            <rect class="metal-deep" x="278" y="92" width="28" height="11" rx="2" stroke-width="1.5" />
+
+            <!-- Sliding Vernier Scale Frame -->
+            <rect class="brass-soft" x="234" y="114" width="108" height="58" rx="3" stroke-width="2" />
+            <!-- Vernier scale 10 divisions on top edge of frame -->
+            <g stroke="#b45309" stroke-width="1.1">
+              <line x1="250" y1="114" x2="250" y2="127" />
+              <line x1="257" y1="114" x2="257" y2="122" />
+              <line x1="264" y1="114" x2="264" y2="122" />
+              <line x1="271" y1="114" x2="271" y2="122" />
+              <line x1="278" y1="114" x2="278" y2="122" />
+              <line x1="285" y1="114" x2="285" y2="126" />
+              <line x1="292" y1="114" x2="292" y2="122" />
+              <line x1="299" y1="114" x2="299" y2="122" />
+              <line x1="306" y1="114" x2="306" y2="122" />
+              <line x1="313" y1="114" x2="313" y2="122" />
+              <line x1="320" y1="114" x2="320" y2="127" />
+            </g>
+            <text class="lbl-accent" x="288" y="149" font-size="11.5" text-anchor="middle">વર્નિયર સ્કેલ</text>
+
+            <!-- Leader lines & labels -->
+            <!-- Internal jaws (CD) -->
+            <polyline class="leader" points="122,82 122,48" />
+            <circle class="dot" cx="122" cy="82" r="2.8" />
+            <text class="lbl" x="122" y="38" font-size="12" text-anchor="middle">આંતરિક જડબાં (CD)</text>
+
+            <!-- Locking screw (S) -->
+            <polyline class="leader" points="292,92 316,52 332,52" />
+            <circle class="dot" cx="292" cy="92" r="2.8" />
+            <text class="lbl" x="338" y="55" font-size="12">લોકિંગ સ્ક્રૂ (S)</text>
+
+            <!-- Main scale -->
+            <polyline class="leader" points="502,120 502,52" />
+            <circle class="dot" cx="502" cy="120" r="2.8" />
+            <text class="lbl" x="502" y="44" font-size="12" text-anchor="middle">મુખ્ય સ્કેલ (Main Scale)</text>
+
+            <!-- Depth rod (T) -->
+            <polyline class="leader" points="650,138 650,88" />
+            <circle class="dot" cx="650" cy="138" r="2.8" />
+            <text class="lbl" x="642" y="80" font-size="12" text-anchor="middle">ઊંડાઈ માપક પટ્ટી (T)</text>
+
+            <!-- Vernier scale (sliding frame) -->
+            <polyline class="leader" points="318,172 356,222 368,222" />
+            <circle class="dot" cx="318" cy="172" r="2.8" />
+            <text class="lbl" x="374" y="226" font-size="12">વર્નિયર સ્કેલ (સરકતી ફ્રેમ)</text>
+
+            <!-- External jaws (AB) -->
+            <polyline class="leader" points="122,248 92,268" />
+            <circle class="dot" cx="122" cy="248" r="2.8" />
+            <polyline class="leader" points="256,248 164,268" />
+            <circle class="dot" cx="256" cy="248" r="2.8" />
+            <text class="lbl" x="128" y="286" font-size="12" text-anchor="middle">બાહ્ય જડબાં (AB - સ્થિર અને સરકતું)</text>
+          </svg>
+          <figcaption class="diag-cap">આકૃતિ 1 : વર્નિયર કેલિપર્સની નામનિર્દેશનવાળી આકૃતિ</figcaption>
+        </figure>
+
+        <div class="sub-head">મુખ્ય ભાગોની સમજૂતી</div>
+        <ol class="list-decimal pl-5 space-y-1.5">
+          <li><strong>મુખ્ય સ્કેલ (Main Scale - M):</strong> સ્ટીલની લાંબી પટ્ટી હોય છે, જેના પર સેન્ટિમીટર (cm) અને મિલિમીટર (mm) માં અંકન કરેલું હોય છે.</li>
+          <li><strong>વર્નિયર સ્કેલ (Vernier Scale - V):</strong> મુખ્ય સ્કેલ પર આગળ-પાછળ સરકી શકે તેવો નાનો સ્કેલ છે. સામાન્ય રીતે તેના પર <strong>10 કાપા</strong> હોય છે, જે મુખ્ય સ્કેલના <strong>9 mm</strong> બરાબર હોય છે.</li>
+          <li><strong>બાહ્ય જડબાં (External Jaws - A અને B):</strong> નીચેની બાજુના મોટા જડબાં વડે વસ્તુની લંબાઈ, જાડાઈ અથવા બાહ્ય વ્યાસ માપવામાં આવે છે.</li>
+          <li><strong>આંતરિક જડબાં (Internal Jaws - C અને D):</strong> ઉપરની બાજુના નાના જડબાં વડે નળી, બીકર કે પોલા નળાકારનો આંતરિક વ્યાસ માપવામાં આવે છે.</li>
+          <li><strong>ઊંડાઈ માપક પટ્ટી (Depth Rod / Strip - T):</strong> મુખ્ય સ્કેલની પાછળ જોડાયેલી પાતળી પટ્ટી છે, જેનાથી ઊંડાઈ (દા.ત. ટેસ્ટ ટ્યુબ અથવા બીકરની ઊંડાઈ) માપી શકાય છે.</li>
+          <li><strong>લોકિંગ સ્ક્રૂ (Locking Screw - S):</strong> માપ લીધા પછી વર્નિયર સ્કેલ ખસી ન જાય તે માટે તેને સ્થિર કરવા માટે વપરાય છે.</li>
+        </ol>
+      </div>
+    </article>
+
+    <!-- Q1(B) -->
+    <article id="q1b" class="unit-anchor q-card">
+      <div class="q-head">
+        <div class="flex items-center justify-between gap-2">
+          <div class="q-badge">પ્રશ્ન 1 (B) · પ્રયોગ અને ગણતરી</div>
+          <span class="text-xs font-extrabold bg-white/20 px-2 py-0.5 rounded-full">[5 ગુણ]</span>
+        </div>
+        <h3 class="font-bold text-base mt-1">(B) વર્નિયર કેલિપર્સની મદદથી આપેલા પદાર્થની લંબાઈ માપવાના પ્રયોગના તબક્કાઓ ઉદાહરણ સહિત સમજાવો.</h3>
+      </div>
+      <div class="p-4 content-stack">
+        <div class="eq-box">
+          લઘુત્તમ માપશક્તિ (LC) = 1 MSD / N = 0.1 cm / 10 = <strong>0.01 cm (0.1 mm)</strong><br />
+          કુલ અવલોકન (TR) = MSR + (VSR × LC) &nbsp;|&nbsp; સાચું માપ = TR − (± શૂન્ય ત્રુટી)
+        </div>
+
+        <div class="sub-head">પ્રયોગના તબક્કાઓ</div>
+        <ol class="list-decimal pl-5 space-y-1.5">
+          <li><strong>લઘુત્તમ માપશક્તિ (LC) શોધવી:</strong> મુખ્ય સ્કેલના 1 નાના કાપાનું મૂલ્ય (1 MSD = 0.1 cm) અને વર્નિયર સ્કેલના કુલ કાપા (N = 10) નોંધી LC = 0.01 cm શોધો.</li>
+          <li><strong>શૂન્ય ત્રુટી (Zero Error) તપાસવી:</strong> બંને જડબાં એકબીજાને સ્પર્શ કરો. જો મુખ્ય સ્કેલનો ‘0’ અને વર્નિયર સ્કેલનો ‘0’ એક સીધી રેખામાં હોય તો શૂન્ય ત્રુટી શૂન્ય છે. ન હોય તો ધન (+) અથવા ઋણ (−) શૂન્ય ત્રુટી નોંધો.</li>
+          <li><strong>વસ્તુને જડબાં વચ્ચે ગોઠવવી:</strong> આપેલા પદાર્થ (દા.ત. લંબઘન બ્લોક) ને બાહ્ય જડબાં (A અને B) વચ્ચે હળવા દબાણથી પકડી લોકિંગ સ્ક્રૂ કસી લો.</li>
+          <li><strong>મુખ્ય સ્કેલનું અવલોકન (MSR) લેવું:</strong> વર્નિયર સ્કેલના શૂન્ય (0) કાપાની ડાબી બાજુએ મુખ્ય સ્કેલ પર દેખાતો અંક નોંધો.</li>
+          <li><strong>વર્નિયર સ્કેલનું અવલોકન (VSR) લેવું:</strong> વર્નિયર સ્કેલનો કયો કાપો મુખ્ય સ્કેલના કોઈપણ કાપા સાથે બરાબર એક સીધી રેખામાં મળે છે તે કાપાનો ક્રમ નોંધો.</li>
+          <li><strong>ગણતરી અને પુનરાવર્તન:</strong> કુલ માપ = MSR + (VSR × LC) શોધો. વસ્તુની જુદી-જુદી જગ્યાએ 3 અવલોકનો લઈ તેનું <strong>સરેરાશ મૂલ્ય</strong> કાઢો.</li>
+        </ol>
+
+        <div class="sub-head">ઉદાહરણ (ગણતરી સાથે)</div>
+        <p>ધારો કે વર્નિયર કેલિપર્સની <strong>LC = 0.01 cm</strong> છે અને શૂન્ય ત્રુટી <strong>0.00 cm</strong> છે. એક બ્લોકની લંબાઈ માપતાં <strong>MSR = 2.4 cm</strong> અને વર્નિયર સ્કેલનો <strong>6 મો કાપો (VSR = 6)</strong> મુખ્ય સ્કેલ સાથે મળે છે:</p>
+        <div class="eq-box center">
+          કુલ લંબાઈ = MSR + (VSR × LC) = 2.4 + (6 × 0.01) = 2.4 + 0.06 = <strong>2.46 cm</strong>
+        </div>
+      </div>
+    </article>
+
+    <!-- Q1(C) -->
+    <article id="q1c" class="unit-anchor q-card">
+      <div class="q-head">
+        <div class="flex items-center justify-between gap-2">
+          <div class="q-badge">પ્રશ્ન 1 (C) · સિદ્ધાંત અને ઉદાહરણ</div>
+          <span class="text-xs font-extrabold bg-white/20 px-2 py-0.5 rounded-full">[5 ગુણ]</span>
+        </div>
+        <h3 class="font-bold text-base mt-1">(C) ત્રુટીના પ્રકાર જણાવી, ઉદાહરણ સહિત તેની ચર્ચા કરો.</h3>
+      </div>
+      <div class="p-4 content-stack">
+        <p>કોઈપણ ભૌતિક રાશિના <strong>સાચા મૂલ્ય</strong> અને <strong>માપેલા મૂલ્ય</strong> વચ્ચેના તફાવતને <strong>ત્રુટી (Error)</strong> કહે છે. ત્રુટીના મુખ્ય ત્રણ પ્રકાર છે:</p>
+
+        <div class="err-block">
+          <h4 class="font-bold text-base teal-label mb-1">1. પદ્ધતિસરની ત્રુટી (Systematic Error)</h4>
+          <p class="mb-2">જે ત્રુટી હંમેશાં એક જ દિશામાં (ધન અથવા ઋણ) ઉદ્ભવે છે અને જેનું કારણ જાણીને તેને સુધારી શકાય છે તેને પદ્ધતિસરની ત્રુટી કહે છે.</p>
+          <ul class="list-disc pl-5 space-y-1.5">
+            <li><strong>સાધનગત ત્રુટી (Instrumental Error):</strong> સાધનની ખામી કે ખોટા કેલિબ્રેશનથી થાય છે. <em>ઉદાહરણ:</em> વર્નિયર કેલિપર્સ કે સ્ક્રૂ ગેજમાં શૂન્ય ત્રુટી હોવી.</li>
+            <li><strong>પ્રાયોગિક પદ્ધતિની ત્રુટી:</strong> પ્રયોગ કરવાની ખામીયુક્ત રીતથી થાય છે. <em>ઉદાહરણ:</em> બગલની નીચે થર્મોમીટર રાખવાથી શરીરનું તાપમાન સાચા તાપમાન કરતાં થોડું ઓછું આવવું.</li>
+            <li><strong>વ્યક્તિગત ત્રુટી (Personal Error):</strong> અવલોકનકારની બેદરકારી કે દ્રષ્ટિદોષથી થાય છે. <em>ઉદાહરણ:</em> સ્કેલનું અવલોકન લંબરૂપે ન લેતાં ત્રાંસું જોવાથી થતી <strong>પેરલેક્સ ત્રુટી</strong>.</li>
+          </ul>
+        </div>
+
+        <div class="err-block cyan">
+          <h4 class="font-bold text-base accent-label mb-1">2. અવ્યવસ્થિત / યાદૃચ્છિક ત્રુટી (Random Error)</h4>
+          <p>જે ત્રુટી અચાનક અને અનિયમિત રીતે (ક્યારેક ધન તો ક્યારેક ઋણ) ઉદ્ભવે છે અને જેનું ચોક્કસ કારણ જાણી શકાતું નથી તેને યાદૃચ્છિક ત્રુટી કહે છે. <em>ઉદાહરણ:</em> વોલ્ટેજમાં અચાનક વધઘટ, પવન કે તાપમાનમાં ફેરફારને કારણે વારંવાર લીધેલા માપમાં આવતો નાનો ફેરફાર. <strong>ઉપાય:</strong> ઘણાં બધાં અવલોકનો લઈને તેની સરેરાશ કાઢવાથી આ ત્રુટી ઘટાડી શકાય છે.</p>
+        </div>
+
+        <div class="err-block amber">
+          <h4 class="font-bold text-base mb-1" style="color:#d97706;">3. સ્થૂળ ત્રુટી (Gross Error)</h4>
+          <p>માનવીય ભૂલ, ઉતાવળ અથવા ખોટી ગણતરીના કારણે થતી મોટી ભૂલને સ્થૂળ ત્રુટી કહે છે. <em>ઉદાહરણ:</em> રીડિંગ <strong>2.46 cm</strong> ને ભૂલથી <strong>2.64 cm</strong> લખી દેવું અથવા સાધનને શૂન્ય પર ગોઠવવાનું ભૂલી જવું.</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- Q1(D) -->
+    <article id="q1d" class="unit-anchor q-card">
+      <div class="q-head">
+        <div class="flex items-center justify-between gap-2">
+          <div class="q-badge">પ્રશ્ન 1 (D) · આકૃતિ 2 સહિત</div>
+          <span class="text-xs font-extrabold bg-white/20 px-2 py-0.5 rounded-full">[5 ગુણ]</span>
+        </div>
+        <h3 class="font-bold text-base mt-1">(D) સ્ક્રૂ ગેજની રચના જણાવી તેના વિવિધ ભાગોના કાર્ય જણાવો.</h3>
+      </div>
+      <div class="p-4 content-stack">
+        <p><strong>સ્ક્રૂ ગેજ (માઈક્રોમીટર સ્ક્રૂ ગેજ)</strong> પાતળા તારનો વ્યાસ, કાગળ અથવા ધાતુની પાતળી પટ્ટીની જાડાઈ ખૂબ જ ચોકસાઈથી (<strong>0.001 cm અથવા 0.01 mm</strong> સુધી) માપવા માટે વપરાય છે.</p>
+
+        <!-- Figure 2: Micrometer Screw Gauge SVG -->
+        <figure class="diag-box m-0">
+          <svg class="inst" style="max-width:680px" viewBox="0 0 720 282" role="img" aria-label="આકૃતિ 2 : માઈક્રોમીટર સ્ક્રૂ ગેજની નામનિર્દેશનવાળી આકૃતિ">
+            <!-- U-shaped Metal Frame -->
+            <path class="metal" d="M 105 110 L 140 110 L 140 130 L 128 130 A 90 88 0 0 0 306 130 L 306 110 L 330 110 L 330 130 A 114 110 0 0 1 105 130 Z" stroke-width="2" />
+            <!-- Left extension block holding Anvil -->
+            <rect class="metal" x="86" y="106" width="54" height="24" rx="2" stroke-width="1.8" />
+            <!-- Anvil -->
+            <rect class="metal-deep" x="140" y="110" width="24" height="16" stroke-width="1.6" />
+            <!-- Wire / object dashed circle between Anvil and Spindle -->
+            <circle class="obj-dash" cx="182" cy="118" r="14" stroke-width="1.8" stroke-dasharray="3.5 2.5" />
+            <!-- Spindle (Screw) -->
+            <rect class="metal-dark" x="200" y="110" width="132" height="16" stroke-width="1.6" />
+
+            <!-- Sleeve / Pitch Scale -->
+            <rect class="metal-light" x="330" y="92" width="150" height="52" stroke-width="2" />
+            <!-- Reference datum line -->
+            <line class="stroke-ink" x1="330" y1="118" x2="480" y2="118" stroke-width="1.6" />
+            <!-- Pitch scale ticks (0 to 18 mm) -->
+            <g class="stroke-tick" stroke-width="1.2">
+              <!-- Major ticks: 0, 5, 10, 15 -->
+              <line x1="342" y1="100" x2="342" y2="118" stroke-width="1.5" />
+              <line x1="377" y1="100" x2="377" y2="118" stroke-width="1.5" />
+              <line x1="412" y1="100" x2="412" y2="118" stroke-width="1.5" />
+              <line x1="447" y1="100" x2="447" y2="118" stroke-width="1.5" />
+              <!-- Minor mm ticks -->
+              <line x1="349" y1="106" x2="349" y2="118" /><line x1="356" y1="106" x2="356" y2="118" /><line x1="363" y1="106" x2="363" y2="118" /><line x1="370" y1="106" x2="370" y2="118" />
+              <line x1="384" y1="106" x2="384" y2="118" /><line x1="391" y1="106" x2="391" y2="118" /><line x1="398" y1="106" x2="398" y2="118" /><line x1="405" y1="106" x2="405" y2="118" />
+              <line x1="419" y1="106" x2="419" y2="118" /><line x1="426" y1="106" x2="426" y2="118" /><line x1="433" y1="106" x2="433" y2="118" /><line x1="440" y1="106" x2="440" y2="118" />
+              <line x1="454" y1="106" x2="454" y2="118" /><line x1="461" y1="106" x2="461" y2="118" /><line x1="468" y1="106" x2="468" y2="118" />
+            </g>
+            <g class="lbl-sub" font-size="11" text-anchor="middle">
+              <text x="342" y="135">0</text>
+              <text x="377" y="135">5</text>
+              <text x="412" y="135">10</text>
+              <text x="447" y="135">15</text>
+            </g>
+
+            <!-- Thimble & Circular Scale -->
+            <rect class="brass-soft" x="480" y="76" width="130" height="84" rx="4" stroke-width="2" />
+            <!-- Circular scale bevel ticks -->
+            <g stroke="#b45309" stroke-width="1.3">
+              <line x1="480" y1="88" x2="496" y2="88" />
+              <line x1="480" y1="98" x2="493" y2="98" />
+              <line x1="480" y1="108" x2="496" y2="108" />
+              <line x1="480" y1="118" x2="500" y2="118" stroke-width="1.7" />
+              <line x1="480" y1="128" x2="496" y2="128" />
+              <line x1="480" y1="138" x2="493" y2="138" />
+              <line x1="480" y1="148" x2="496" y2="148" />
+            </g>
+            <text class="lbl-accent" x="552" y="122" font-size="12.5" text-anchor="middle">થિમ્બલ</text>
+
+            <!-- Ratchet -->
+            <rect class="metal-dark" x="610" y="98" width="22" height="40" stroke-width="1.8" />
+            <rect class="metal" x="632" y="96" width="26" height="44" rx="2" stroke-width="1.8" />
+            <line class="stroke-tick" x1="640" y1="96" x2="640" y2="140" stroke-width="1.1" />
+            <line class="stroke-tick" x1="649" y1="96" x2="649" y2="140" stroke-width="1.1" />
+
+            <!-- Leader lines & labels -->
+            <polyline class="leader" points="152,110 152,58" />
+            <circle class="dot" cx="152" cy="110" r="2.8" />
+            <text class="lbl" x="152" y="48" font-size="12" text-anchor="middle">સ્થિર સ્ટડ (Anvil)</text>
+
+            <polyline class="leader" points="266,110 266,58" />
+            <circle class="dot" cx="266" cy="110" r="2.8" />
+            <text class="lbl" x="266" y="48" font-size="12" text-anchor="middle">સ્પિન્ડલ (સ્ક્રૂ)</text>
+
+            <polyline class="leader" points="404,92 404,58" />
+            <circle class="dot" cx="404" cy="92" r="2.8" />
+            <text class="lbl" x="404" y="48" font-size="12" text-anchor="middle">પિચ સ્કેલ (Sleeve)</text>
+
+            <polyline class="leader" points="494,76 540,48" />
+            <circle class="dot" cx="494" cy="76" r="2.8" />
+            <text class="lbl" x="546" y="46" font-size="12" text-anchor="middle">વર્તુળાકાર સ્કેલ</text>
+
+            <polyline class="leader" points="642,140 642,190" />
+            <circle class="dot" cx="642" cy="140" r="2.8" />
+            <text class="lbl" x="635" y="206" font-size="12" text-anchor="middle">રેચેટ (Ratchet)</text>
+
+            <polyline class="leader" points="218,240 218,256" />
+            <circle class="dot" cx="218" cy="240" r="2.8" />
+            <text class="lbl" x="218" y="272" font-size="12" text-anchor="middle">U-આકારની ફ્રેમ (Metal Frame)</text>
+          </svg>
+          <figcaption class="diag-cap">આકૃતિ 2 : માઈક્રોમીટર સ્ક્રૂ ગેજની નામનિર્દેશનવાળી આકૃતિ</figcaption>
+        </figure>
+
+        <div class="sub-head">વિવિધ ભાગો અને તેના કાર્યો</div>
+        <ol class="list-decimal pl-5 space-y-1.5">
+          <li><strong>U-આકારની ફ્રેમ (Frame):</strong> મજબૂત ધાતુની બનેલી અર્ધવર્તુળાકાર ફ્રેમ છે, જે સાધનને આધાર આપે છે અને એક છેડે સ્થિર સ્ટડ તથા બીજા છેડે સ્ક્રૂ ધરાવે છે.</li>
+          <li><strong>સ્થિર સ્ટડ (Anvil) અને સરકતો સ્પિન્ડલ (Spindle):</strong> જે વસ્તુનો વ્યાસ કે જાડાઈ માપવાની હોય તેને આ બંને સપાટીઓની વચ્ચે રાખવામાં આવે છે.</li>
+          <li><strong>પિચ સ્કેલ / મુખ્ય સ્કેલ (Sleeve / Pitch Scale):</strong> નળાકાર સ્લીવ પર દોરેલી સીધી સંદર્ભ રેખા પર મિલિમીટર (mm) માં અંકન હોય છે.</li>
+          <li><strong>થિમ્બલ અને વર્તુળાકાર સ્કેલ (Circular Scale):</strong> ફરે તેવા નળાકાર થિમ્બલ પર <strong>50 અથવા 100</strong> સમાન કાપા હોય છે.</li>
+          <li><strong>રેચેટ (Ratchet):</strong> છેડા પરનો ફેરવવાનો ભાગ છે; વસ્તુ બંને સ્ટડ વચ્ચે યોગ્ય રીતે આવી જાય એટલે રેચેટ “ટક-ટક” અવાજ કરે છે અને વધુ દબાણ આપતું અટકાવે છે.</li>
+        </ol>
+
+        <div class="eq-box center">
+          પિચ = (કુલ અંતર / પરિભ્રમણની સંખ્યા) = <strong>1 mm</strong> &nbsp;|&nbsp; LC = પિચ / કુલ વર્તુળાકાર કાપા = 1 mm / 100 = <strong>0.01 mm (0.001 cm)</strong>
+        </div>
+      </div>
+    </article>
+
+    <!-- ==================== QUESTION 2 ==================== -->
+    <div id="q2" class="unit-anchor sec-banner">
+      <h2 class="font-extrabold text-sm sm:text-base m-0">પ્રશ્ન 2 : નીચેના પ્રશ્નોના સવિસ્તર જવાબ લખો (પરીક્ષામાં કોઈ પણ બે)</h2>
+      <span class="sec-marks">કુલ 10 ગુણ (5 × 2)</span>
+    </div>
+
+    <!-- Q2(A) -->
+    <article id="q2a" class="unit-anchor q-card">
+      <div class="q-head q2">
+        <div class="flex items-center justify-between gap-2">
+          <div class="q-badge">પ્રશ્ન 2 (A) · આકૃતિ 3 સહિત</div>
+          <span class="text-xs font-extrabold bg-white/20 px-2 py-0.5 rounded-full">[5 ગુણ]</span>
+        </div>
+        <h3 class="font-bold text-base mt-1">(A) ટ્રાવેલિંગ માઈક્રોસ્કોપની રચના જણાવી તેના મુખ્ય ભાગો વિશે સમજૂતી આપો.</h3>
+      </div>
+      <div class="p-4 content-stack">
+        <p><strong>ટ્રાવેલિંગ માઈક્રોસ્કોપ</strong> એ પ્રયોગશાળામાં અત્યંત નાના અંતર, કેપિલરી ટ્યુબનો આંતરિક વ્યાસ, પ્રિઝમ કે કાચના સ્લેબની જાડાઈ તથા વક્રીભવનાંક શોધવા માટે વપરાતું ઉચ્ચ ચોકસાઈવાળું પ્રકાશીય સાધન છે.</p>
+
+        <!-- Figure 3: Travelling Microscope SVG -->
+        <figure class="diag-box m-0">
+          <svg class="inst" style="max-width:680px" viewBox="0 0 720 315" role="img" aria-label="આકૃતિ 3 : ટ્રાવેલિંગ માઈક્રોસ્કોપની રચના">
+            <!-- Leveling Screws -->
+            <rect class="metal-deep" x="150" y="274" width="22" height="16" rx="2" stroke-width="1.5" />
+            <rect class="metal-deep" x="548" y="274" width="22" height="16" rx="2" stroke-width="1.5" />
+
+            <!-- Heavy Base -->
+            <rect class="metal-dark" x="116" y="246" width="488" height="28" rx="3" stroke-width="2" />
+
+            <!-- Horizontal Main & Vernier Scale (H) -->
+            <rect class="brass-soft" x="150" y="220" width="420" height="26" rx="2" stroke-width="1.8" />
+            <text class="lbl-accent" x="360" y="237" font-size="11.5" text-anchor="middle">સમક્ષિતિજ મુખ્ય અને વર્નિયર સ્કેલ (H)</text>
+
+            <!-- Stage (Object Platform) -->
+            <rect class="metal-light" x="130" y="196" width="150" height="16" rx="1" stroke-width="1.8" />
+            <rect class="metal-dark" x="195" y="212" width="20" height="8" stroke-width="1.4" />
+
+            <!-- Vertical Pillar & Scale -->
+            <rect class="metal" x="342" y="42" width="36" height="178" rx="2" stroke-width="2" />
+            <!-- Vertical scale ticks -->
+            <g class="stroke-tick" stroke-width="1.2">
+              <line x1="342" y1="54" x2="353" y2="54" />
+              <line x1="342" y1="68" x2="350" y2="68" />
+              <line x1="342" y1="82" x2="353" y2="82" />
+              <line x1="342" y1="96" x2="350" y2="96" />
+              <line x1="342" y1="110" x2="353" y2="110" />
+              <line x1="342" y1="124" x2="350" y2="124" />
+              <line x1="342" y1="138" x2="353" y2="138" />
+              <line x1="342" y1="152" x2="350" y2="152" />
+              <line x1="342" y1="166" x2="353" y2="166" />
+              <line x1="342" y1="180" x2="350" y2="180" />
+              <line x1="342" y1="194" x2="353" y2="194" />
+            </g>
+
+            <!-- Sliding Carriage Block on Pillar -->
+            <rect class="metal-dark" x="330" y="74" width="60" height="44" rx="3" stroke-width="1.8" />
+
+            <!-- Microscope Tube -->
+            <!-- Objective (left) -->
+            <rect class="metal-deep" x="220" y="88" width="38" height="16" rx="1" stroke-width="1.6" />
+            <!-- Main Tube Body -->
+            <rect class="metal" x="258" y="80" width="168" height="32" rx="2" stroke-width="1.8" />
+            <!-- Eyepiece & Crosswire (right) -->
+            <rect class="metal-deep" x="426" y="74" width="24" height="44" rx="2" stroke-width="1.8" />
+
+            <!-- Rack & Pinion Focusing Screw -->
+            <circle class="metal-deep" cx="372" cy="116" r="14" stroke-width="1.8" />
+            <circle class="metal-light" cx="372" cy="116" r="5" stroke-width="1.2" />
+
+            <!-- Leader lines & labels -->
+            <!-- Objective -->
+            <polyline class="leader" points="236,88 206,56 196,56" />
+            <circle class="dot" cx="236" cy="88" r="2.8" />
+            <text class="lbl" x="190" y="60" font-size="12" text-anchor="end">વસ્તુકાચ (Objective)</text>
+
+            <!-- Vertical Scale -->
+            <polyline class="leader" points="378,52 418,40 430,40" />
+            <circle class="dot" cx="378" cy="52" r="2.8" />
+            <text class="lbl" x="436" y="44" font-size="12">ઊભો સ્કેલ (Vertical Scale)</text>
+
+            <!-- Eyepiece & Crosswire -->
+            <polyline class="leader" points="450,86 488,76 500,76" />
+            <circle class="dot" cx="450" cy="86" r="2.8" />
+            <text class="lbl" x="506" y="80" font-size="12">નેત્રકાચ (Eyepiece) અને ક્રોસવાયર</text>
+
+            <!-- Rack & Pinion Focusing Screw -->
+            <polyline class="leader" points="386,120 486,126 500,126" />
+            <circle class="dot" cx="386" cy="120" r="2.8" />
+            <text class="lbl" x="506" y="130" font-size="12">રેક અને પિનિયન ફોકસિંગ સ્ક્રૂ</text>
+
+            <!-- Stage -->
+            <polyline class="leader" points="168,196 130,172 118,172" />
+            <circle class="dot" cx="168" cy="196" r="2.8" />
+            <text class="lbl" x="62" y="160" font-size="12" text-anchor="middle">વસ્તુ મંચ (Stage)</text>
+
+            <!-- Leveling Screw -->
+            <polyline class="leader" points="570,282 598,282" />
+            <circle class="dot" cx="570" cy="282" r="2.8" />
+            <text class="lbl" x="604" y="286" font-size="12">લેવલિંગ સ્ક્રૂ</text>
+          </svg>
+          <figcaption class="diag-cap">આકૃતિ 3 : ટ્રાવેલિંગ માઈક્રોસ્કોપની રચના</figcaption>
+        </figure>
+
+        <div class="sub-head">મુખ્ય ભાગો</div>
+        <ol class="list-decimal pl-5 space-y-1.5">
+          <li><strong>ભારે પાયો અને લેવલિંગ સ્ક્રૂ (Base &amp; Leveling Screws):</strong> કાસ્ટ આયર્નનો મજબૂત પાયો સાધનને સ્થિર રાખે છે અને ત્રણ લેવલિંગ સ્ક્રૂ વડે તેને સમક્ષિતિજ (લેવલ) કરવામાં આવે છે.</li>
+          <li><strong>સમક્ષિતિજ સ્કેલ (Horizontal Scale):</strong> પાયા પર રહેલો મુખ્ય અને વર્નિયર સ્કેલ, જેની પર માઈક્રોસ્કોપને ડાબે-જમણે ખસેડી શકાય છે.</li>
+          <li><strong>ઊભો સ્તંભ અને ઊભો સ્કેલ (Vertical Pillar &amp; Scale):</strong> સમક્ષિતિજ સ્લાઈડ પર ઊભેલો સ્તંભ, જેની પર માઈક્રોસ્કોપને ઉપર-નીચે સરકાવી શકાય છે.</li>
+          <li><strong>માઈક્રોસ્કોપ ટ્યુબ:</strong> એક છેડે <strong>વસ્તુકાચ (Objective)</strong> અને બીજા છેડે <strong>નેત્રકાચ (Eyepiece)</strong> તથા અંદર <strong>ક્રોસવાયર (Crosswire)</strong> હોય છે.</li>
+          <li><strong>ફોકસિંગ અને સ્લો-મોશન સ્ક્રૂ:</strong> રેક અને પિનિયન સ્ક્રૂ વડે વસ્તુનું સ્પષ્ટ પ્રતિબિંબ ફોકસ કરી શકાય છે અને સ્ક્રૂ વડે ખૂબ જ સૂક્ષ્મ હલનચલન આપી શકાય છે.</li>
+        </ol>
+      </div>
+    </article>
+
+    <!-- Q2(B) -->
+    <article id="q2b" class="unit-anchor q-card">
+      <div class="q-head q2">
+        <div class="flex items-center justify-between gap-2">
+          <div class="q-badge">પ્રશ્ન 2 (B) · LC અને માપનની રીત</div>
+          <span class="text-xs font-extrabold bg-white/20 px-2 py-0.5 rounded-full">[5 ગુણ]</span>
+        </div>
+        <h3 class="font-bold text-base mt-1">(B) ટ્રાવેલિંગ માઈક્રોસ્કોપની લઘુત્તમ માપ શક્તિ શોધી તેના વડે માપનની સમજૂતી આપો.</h3>
+      </div>
+      <div class="p-4 content-stack">
+        <div class="sub-head">લઘુત્તમ માપશક્તિ (LC) ની ગણતરી</div>
+        <p>સામાન્ય ટ્રાવેલિંગ માઈક્રોસ્કોપના મુખ્ય સ્કેલ પર <strong>1 cm ને 20 સરખા ભાગો</strong> માં વહેંચવામાં આવેલા હોય છે.</p>
+        <div class="eq-box">
+          1 મુખ્ય સ્કેલ કાપો (1 MSD) = 1 cm / 20 = <strong>0.05 cm (0.5 mm)</strong><br />
+          વર્નિયર સ્કેલના કુલ કાપા (N) = <strong>50</strong><br />
+          LC = 1 MSD / N = 0.05 cm / 50 = <strong>0.001 cm (0.01 mm)</strong>
+        </div>
+
+        <div class="sub-head">માપનની રીત (ઉદાહરણ: કેપિલરી ટ્યુબનો વ્યાસ અથવા બે બિંદુઓ વચ્ચેનું અંતર)</div>
+        <ol class="list-decimal pl-5 space-y-1.5">
+          <li><strong>લેવલિંગ:</strong> સ્પિરિટ લેવલ અને લેવલિંગ સ્ક્રૂની મદદથી સાધનને સમક્ષિતિજ કરો.</li>
+          <li><strong>ફોકસિંગ:</strong> નેત્રકાચને ખસેડીને ક્રોસવાયર સ્પષ્ટ દેખાય તેમ ગોઠવો. ત્યારબાદ આપેલી વસ્તુને મંચ પર રાખી ફોકસિંગ સ્ક્રૂ વડે તેનું સ્પષ્ટ પ્રતિબિંબ મેળવો.</li>
+          <li><strong>પ્રથમ અવલોકન (R<sub>1</sub>):</strong> ઊભા ક્રોસવાયરને વસ્તુના એક છેડે (અથવા કેપિલરીની ડાબી ધારે) ગોઠવી મુખ્ય સ્કેલ (MSR) અને વર્નિયર સ્કેલ (VSR) નોંધી <strong>R<sub>1</sub> = MSR + (VSR × LC)</strong> શોધો.</li>
+          <li><strong>બીજું અવલોકન (R<sub>2</sub>):</strong> માઈક્રોસ્કોપને એક જ દિશામાં (બેકલેશ ત્રુટી ટાળવા) ખસેડી ક્રોસવાયરને બીજા છેડે (જમણી ધારે) ગોઠવો અને <strong>R<sub>2</sub></strong> શોધો.</li>
+          <li><strong>અંતિમ ગણતરી:</strong> બંને અવલોકનોનો તફાવત લેવાથી વસ્તુનું સાચું માપ મળે છે: <strong>D = |R<sub>2</sub> − R<sub>1</sub>|</strong>.</li>
+        </ol>
+
+        <p><em>ઉદાહરણ:</em> જો <strong>R<sub>1</sub> = 3.250 cm</strong> અને <strong>R<sub>2</sub> = 3.412 cm</strong> હોય, તો વસ્તુનો વ્યાસ = <strong>3.412 − 3.250 = 0.162 cm</strong> થાય.</p>
+      </div>
+    </article>
+
+    <!-- Q2(C) -->
+    <article id="q2c" class="unit-anchor q-card">
+      <div class="q-head q2">
+        <div class="flex items-center justify-between gap-2">
+          <div class="q-badge">પ્રશ્ન 2 (C) · આકૃતિ 4 સહિત</div>
+          <span class="text-xs font-extrabold bg-white/20 px-2 py-0.5 rounded-full">[5 ગુણ]</span>
+        </div>
+        <h3 class="font-bold text-base mt-1">(C) સ્પેક્ટ્રોમીટરની રચના જણાવી તેના વિવિધ ભાગો વિશે ચર્ચા કરો.</h3>
+      </div>
+      <div class="p-4 content-stack">
+        <p><strong>સ્પેક્ટ્રોમીટર</strong> એ પ્રકાશનું વિભાજન (Dispersion) કરીને તેના વર્ણપટ (Spectrum), પ્રિઝમનો કોણ (A), લઘુત્તમ વિચલન કોણ (δ<sub>m</sub>) અને દ્રવ્યનો વક્રીભવનાંક (μ) ચોકસાઈપૂર્વક માપવાનું પ્રકાશીય સાધન છે.</p>
+
+        <!-- Figure 4: Spectrometer Top View SVG -->
+        <figure class="diag-box m-0">
+          <svg class="inst" style="max-width:680px" viewBox="0 0 720 275" role="img" aria-label="આકૃતિ 4 : સ્પેક્ટ્રોમીટરનો ઉપરથી દેખાતો આરેખ (Top View)">
+            <!-- Light Source -->
+            <circle class="source-glow" cx="58" cy="145" r="18" stroke-width="2" />
+            <circle class="source-core" cx="58" cy="145" r="9" />
+            <text class="lbl" x="58" y="182" font-size="12" text-anchor="middle">સ્ત્રોત</text>
+
+            <!-- Slit -->
+            <line class="stroke-ink" x1="106" y1="126" x2="106" y2="140" stroke-width="3.5" />
+            <line class="stroke-ink" x1="106" y1="150" x2="106" y2="164" stroke-width="3.5" />
+            <text class="lbl" x="106" y="186" font-size="11.5" text-anchor="middle">સ્લિટ (Slit)</text>
+
+            <!-- Light rays from source through slit -->
+            <line class="ray" x1="76" y1="145" x2="106" y2="145" stroke-width="1.6" />
+
+            <!-- Collimator Tube -->
+            <rect class="metal-light" x="106" y="122" width="166" height="46" rx="2" stroke-width="2" />
+            <text class="lbl" x="186" y="108" font-size="12" text-anchor="middle">કોલિમેટર (Collimator)</text>
+
+            <!-- Circular Prism Table & Vernier Scale -->
+            <circle class="table-fill" cx="378" cy="145" r="78" stroke-width="2" />
+            <circle class="table-ring" cx="378" cy="145" r="64" stroke-width="1.2" stroke-dasharray="4 3" />
+            <!-- Small vernier degree ticks around rim -->
+            <g class="stroke-tick" stroke-width="1">
+              <line x1="378" y1="67" x2="378" y2="74" />
+              <line x1="378" y1="216" x2="378" y2="223" />
+              <line x1="300" y1="145" x2="307" y2="145" />
+              <line x1="449" y1="145" x2="456" y2="145" />
+              <line x1="323" y1="90" x2="328" y2="95" />
+              <line x1="428" y1="195" x2="433" y2="200" />
+              <line x1="323" y1="200" x2="328" y2="195" />
+              <line x1="428" y1="95" x2="433" y2="90" />
+            </g>
+
+            <!-- Telescope angled at -28 deg from prism table center -->
+            <g transform="translate(378, 145) rotate(-28)">
+              <!-- Telescope Tube -->
+              <rect class="metal-light" x="80" y="-23" width="164" height="46" rx="2" stroke-width="2" />
+              <!-- Refracted ray continuing into telescope -->
+              <line class="ray" x1="18" y1="0" x2="244" y2="0" stroke-width="1.6" />
+              <!-- Objective Lens -->
+              <ellipse class="lens" cx="94" cy="0" rx="7.5" ry="21" stroke-width="1.8" />
+              <!-- Eyepiece knob -->
+              <rect class="metal-deep" x="244" y="-13" width="22" height="26" rx="2" stroke-width="1.8" />
+            </g>
+
+            <!-- Parallel Beam entering Prism -->
+            <line class="ray" x1="106" y1="145" x2="256" y2="132" stroke-width="1.4" />
+            <line class="ray" x1="106" y1="145" x2="256" y2="158" stroke-width="1.4" />
+            <line class="ray" x1="256" y1="133" x2="364" y2="133" stroke-width="1.6" />
+            <line class="ray" x1="256" y1="145" x2="358" y2="145" stroke-width="1.6" />
+            <line class="ray" x1="256" y1="157" x2="351" y2="157" stroke-width="1.6" />
+
+            <!-- Converging Lens inside Collimator -->
+            <ellipse class="lens" cx="256" cy="145" rx="7.5" ry="21" stroke-width="1.8" />
+
+            <!-- Prism on table -->
+            <polygon class="prism-fill" points="378,108 346,166 410,166" stroke-width="2" stroke-linejoin="round" />
+            <!-- Refracted ray across prism -->
+            <line class="ray" x1="358" y1="145" x2="394" y2="136.5" stroke-width="1.6" />
+            <text class="lbl" x="378" y="182" font-size="11.5" text-anchor="middle">પ્રિઝમ</text>
+
+            <!-- Bottom label for prism table -->
+            <text class="lbl" x="378" y="242" font-size="12" text-anchor="middle">પ્રિઝમ ટેબલ અને વર્તુળાકાર સ્કેલ</text>
+
+            <!-- Telescope & Eyepiece labels -->
+            <text class="lbl" x="556" y="128" font-size="12" text-anchor="middle">ટેલિસ્કોપ (Telescope)</text>
+            <polyline class="leader" points="612,24 636,24" />
+            <circle class="dot" cx="612" cy="24" r="2.8" />
+            <text class="lbl" x="642" y="28" font-size="12">નેત્રકાચ</text>
+          </svg>
+          <figcaption class="diag-cap">આકૃતિ 4 : સ્પેક્ટ્રોમીટરનો ઉપરથી દેખાતો આરેખ (Top View)</figcaption>
+        </figure>
+
+        <div class="sub-head">મુખ્ય ભાગો</div>
+        <ol class="list-decimal pl-5 space-y-1.5">
+          <li><strong>કોલિમેટર (Collimator):</strong> તે એક બાજુ પાતળી ઊભી ફાટ (Slit) અને બીજી બાજુ અભિસારી લેન્સ ધરાવતી સ્થિર નળી છે. તેનું કાર્ય પ્રકાશના કિરણોને એકબીજાને સમાંતર (Parallel Beam) બનાવવાનું છે.</li>
+          <li><strong>પ્રિઝમ ટેબલ (Prism Table):</strong> મધ્યમાં આવેલું ફરતું વર્તુળાકાર ટેબલ છે, જેના પર પ્રિઝમ અથવા ગ્રેટિંગ રાખવામાં આવે છે. તેની નીચે ત્રણ લેવલિંગ સ્ક્રૂ હોય છે.</li>
+          <li><strong>ટેલિસ્કોપ (Telescope):</strong> વસ્તુકાચ, નેત્રકાચ અને ક્રોસવાયર ધરાવતી નળી છે, જેને વર્તુળાકાર સ્કેલ પર ફેરવી શકાય છે. તેનાથી વિભાજિત થયેલી વર્ણપટ રેખાઓ જોવામાં આવે છે.</li>
+          <li><strong>વર્તુળાકાર મુખ્ય સ્કેલ અને વર્નિયર સ્કેલ (V<sub>1</sub> અને V<sub>2</sub>):</strong> કોણ માપવા માટે 0° થી 360° નું અંકન ધરાવતો મુખ્ય સ્કેલ અને સામસામે બે વર્નિયર સ્કેલ હોય છે (વિચલન ત્રુટી દૂર કરવા બે વર્નિયર વપરાય છે).</li>
+        </ol>
+      </div>
+    </article>
+
+    <!-- Q2(D) -->
+    <article id="q2d" class="unit-anchor q-card">
+      <div class="q-head q2">
+        <div class="flex items-center justify-between gap-2">
+          <div class="q-badge">પ્રશ્ન 2 (D) · LC અને કોણ માપન</div>
+          <span class="text-xs font-extrabold bg-white/20 px-2 py-0.5 rounded-full">[5 ગુણ]</span>
+        </div>
+        <h3 class="font-bold text-base mt-1">(D) સ્પેક્ટ્રોમીટરની લઘુત્તમ માપ શક્તિ શોધી તેના વડે માપનની રીતનું વર્ણન કરો.</h3>
+      </div>
+      <div class="p-4 content-stack">
+        <div class="sub-head">લઘુત્તમ માપશક્તિ (LC) ની ગણતરી</div>
+        <p>સ્પેક્ટ્રોમીટરના વર્તુળાકાર મુખ્ય સ્કેલ પર <strong>0° થી 360°</strong> અંકન કરેલું હોય છે અને દરેક 1° ના બે સરખા ભાગ કરેલા હોય છે:</p>
+        <div class="eq-box">
+          1 મુખ્ય સ્કેલ કાપો (1 MSD) = 0.5° = <strong>30' (30 કળા)</strong><br />
+          વર્નિયર સ્કેલના કુલ કાપા (N) = <strong>30</strong> (અથવા કેટલાક સાધનોમાં 60)<br />
+          LC = 1 MSD / N = 30' / 30 = <strong>1' (એક કળા)</strong>
+        </div>
+
+        <div class="sub-head">માપનની રીત (પ્રિઝમનો કોણ A અથવા વિચલન કોણ δ માપવો)</div>
+        <ol class="list-decimal pl-5 space-y-1.5">
+          <li><strong>પ્રાથમિક ગોઠવણ (Schuster’s Method):</strong> કોલિમેટર અને ટેલિસ્કોપનું લેવલિંગ કરી, પ્રકાશના સ્ત્રોત (સોડિયમ લેમ્પ) ની સ્લિટને ટેલિસ્કોપમાં સ્પષ્ટ ફોકસ કરો.</li>
+          <li><strong>પ્રિઝમ ગોઠવણી:</strong> પ્રિઝમને પ્રિઝમ ટેબલ પર એવી રીતે રાખો કે તેનું શિરોબિંદુ (Apex) કોલિમેટર તરફ હોય.</li>
+          <li><strong>પ્રથમ અવલોકન (બંને વર્નિયર V<sub>1</sub> અને V<sub>2</sub>):</strong> ટેલિસ્કોપને એક બાજુએ ફેરવી પરાવર્તિત સ્લિટના પ્રતિબિંબને ક્રોસવાયર પર ગોઠવો. <strong>V<sub>1</sub></strong> અને <strong>V<sub>2</sub></strong> માટે MSR + (VSR × LC) નોંધી લો.</li>
+          <li><strong>બીજું અવલોકન:</strong> હવે ટેલિસ્કોપને બીજી બાજુએ ફેરવી બીજી સપાટીથી પરાવર્તિત સ્લિટ પર ક્રોસવાયર ગોઠવો અને ફરીથી <strong>V<sub>1</sub></strong> અને <strong>V<sub>2</sub></strong> નોંધો.</li>
+          <li><strong>ગણતરી:</strong> બંને બાજુના કોણોના તફાવત (2A) ની સરેરાશ લઈ તેના અડધા કરવાથી <strong>પ્રિઝમનો કોણ A = (2A) / 2</strong> મળે છે.</li>
+        </ol>
+      </div>
+    </article>
+
+    <!-- ==================== QUESTION 3 ==================== -->
+    <article id="q3" class="unit-anchor q-card">
+      <div class="q-head short">
+        <div class="flex items-center justify-between gap-2">
+          <div class="q-badge">પ્રશ્ન 3 · ટૂંકા પ્રશ્નો (Short Answers)</div>
+          <span class="text-xs font-extrabold bg-white/20 px-2 py-0.5 rounded-full">કુલ 5 ગુણ (1 × 5)</span>
+        </div>
+        <h2 class="font-bold text-base mt-1">પ્રશ્ન 3 : નીચેના પ્રશ્નોના ટૂંકમાં જવાબ લખો</h2>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="study-table">
+          <thead>
+            <tr>
+              <th style="width:62px;">ક્રમ</th>
+              <th style="width:40%;">પ્રશ્ન</th>
+              <th>ટૂંકો અને સચોટ જવાબ (1 ગુણ)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="font-bold">(1)</td>
+              <td>વર્નિયર કેલિપર્સની લઘુત્તમ માપશક્તિ જણાવો.</td>
+              <td><strong>0.01 cm</strong> અથવા <strong>0.1 mm</strong> (LC = 1 MSD / N = 0.1 cm / 10).</td>
+            </tr>
+            <tr>
+              <td class="font-bold">(2)</td>
+              <td>સ્ક્રૂ ગેજના ઉપયોગો લખો.</td>
+              <td>પાતળા તારનો વ્યાસ, કાગળ કે ધાતુની પાતળી પટ્ટી/શીટની જાડાઈ અને નાની ગોળીઓનો વ્યાસ અત્યંત ચોકસાઈથી (0.01 mm સુધી) માપવા માટે.</td>
+            </tr>
+            <tr>
+              <td class="font-bold">(3)</td>
+              <td>ટ્રાવેલિંગ માઈક્રોસ્કોપની લઘુત્તમ માપશક્તિ શોધવાનું સૂત્ર જણાવો.</td>
+              <td><strong>LC = 1 મુખ્ય સ્કેલ કાપાનું મૂલ્ય (MSD) / વર્નિયર સ્કેલના કુલ કાપા (N).</strong><br /><span class="text-slate-600 dark:text-slate-400">(સામાન્ય રીતે LC = 0.05 cm / 50 = <strong>0.001 cm</strong>).</span></td>
+            </tr>
+            <tr>
+              <td class="font-bold">(4)</td>
+              <td>પ્રકાશના વિવિધ ઉદ્ગમ સ્ત્રોતોના નામ લખો.</td>
+              <td>સોડિયમ વેપર લેમ્પ, મર્ક્યુરી વેપર લેમ્પ, નિયોન/હાઈડ્રોજન ડિસ્ચાર્જ ટ્યુબ, લેસર (LASER), ટંગસ્ટન બલ્બ અને સૂર્યપ્રકાશ.</td>
+            </tr>
+            <tr>
+              <td class="font-bold">(5)</td>
+              <td>સ્પેક્ટ્રોમીટરના ઉપયોગો લખો.</td>
+              <td>પ્રિઝમનો કોણ (A), લઘુત્તમ વિચલન કોણ (δ<sub>m</sub>), દ્રવ્યનો વક્રીભવનાંક (μ), પ્રકાશની તરંગલંબાઈ (λ) શોધવા અને વર્ણપટનો અભ્યાસ કરવા માટે.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </article>
+
+    <!-- Footer -->
+    <footer class="text-center text-xs text-slate-500 dark:text-slate-400 pt-2 border-t border-slate-200 dark:border-slate-800">
+      BSC23SE201 : Instrumentation — Measurement &amp; Analysis (JA-442020-G) · B.Sc. Sem 2 Answer Key
+    </footer>
+  </main>
+
+  <script>
+    const THEME_KEY = 'daxesh_bsc_study_theme';
+    const FONT_KEY = 'daxesh_studyhub_note_font';
+    const isAndroidApp = typeof window.StudyHubAndroid === 'object' && window.StudyHubAndroid !== null;
+    function syncAndroidTheme(isDark) {
+      if (isAndroidApp && typeof window.StudyHubAndroid.setTheme === 'function') {
+        try { window.StudyHubAndroid.setTheme(!!isDark); } catch (e) {}
+      }
+    }
+    function initTheme() {
+      let isDark = false;
+      try {
+        if (localStorage.getItem(THEME_KEY) === 'dark') {
+          document.documentElement.classList.add('dark');
+          document.getElementById('themeIcon').textContent = '☀️';
+          isDark = true;
+        }
+      } catch (e) {}
+      syncAndroidTheme(isDark);
+    }
+    document.getElementById('themeBtn').addEventListener('click', () => {
+      const isDark = document.documentElement.classList.toggle('dark');
+      document.getElementById('themeIcon').textContent = isDark ? '☀️' : '🌙';
+      try { localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light'); } catch (e) {}
+      syncAndroidTheme(isDark);
+    });
+    let fontSize = 15;
+    try { const s = parseInt(localStorage.getItem(FONT_KEY) || '15', 10); if (s >= 12 && s <= 22) fontSize = s; } catch (e) {}
+    function applyFontSize() {
+      document.documentElement.style.setProperty('--note-scale', fontSize + 'px');
+      try { localStorage.setItem(FONT_KEY, String(fontSize)); } catch (e) {}
+    }
+    document.getElementById('fontMinusBtn').addEventListener('click', () => { fontSize = Math.max(12, fontSize - 1); applyFontSize(); });
+    document.getElementById('fontPlusBtn').addEventListener('click', () => { fontSize = Math.min(22, fontSize + 1); applyFontSize(); });
+    function goBack() { location.href = './index.html#sem2'; }
+    document.getElementById('backHomeBtn').addEventListener('click', goBack);
+    window.__studyHubHandleBack = function() { goBack(); return true; };
+    initTheme();
+    applyFontSize();
+  </script>
+</body>
+</html>

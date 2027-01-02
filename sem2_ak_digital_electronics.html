@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BS23MD2PH1 : Digital Electronics — Answer Key (Gujarati)</title>
+  <meta name="theme-color" content="#047857" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Study Hub" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/png" href="./icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+  <link rel="stylesheet" href="./tailwind.css">
+  <style>
+    @font-face {
+      font-family: 'Inter';
+      font-style: normal;
+      font-weight: 400 800;
+      font-display: swap;
+      src: url('./inter-latin.woff2') format('woff2');
+    }
+    * { box-sizing: border-box; font-family: 'Inter', 'Noto Sans Gujarati', system-ui, -apple-system, sans-serif; }
+    html { scroll-behavior: smooth; }
+    html.dark { background-color: #0b1120; }
+    body { margin: 0; transition: background-color 0.2s ease, color 0.2s ease; -webkit-tap-highlight-color: transparent; overscroll-behavior-y: none; }
+    .dark body { background-color: #0b1120; color: #e2e8f0; }
+    .hide-scrollbar::-webkit-scrollbar { display: none; }
+    .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .note-prose { font-size: var(--note-scale, 15px); line-height: 1.72; }
+    .unit-anchor { scroll-margin-top: 118px; }
+
+    /* Boolean overline */
+    .overline {
+      text-decoration: overline;
+      text-decoration-thickness: 1.45px;
+      padding-top: 1px;
+    }
+
+    /* Section divider banner matching PDF */
+    .sec-banner {
+      background: linear-gradient(90deg, #0f4c5c 0%, #0e7490 100%);
+      color: #fff;
+      border-radius: 12px;
+      padding: 10px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-weight: 800;
+      font-size: 0.96em;
+    }
+    .dark .sec-banner {
+      background: linear-gradient(90deg, #0f3d4c 0%, #155e75 100%);
+      border: 1px solid rgba(34, 211, 238, 0.25);
+    }
+    .sec-marks {
+      font-size: 0.78em;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.16);
+      padding: 3px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    /* Question Cards */
+    .q-card {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+    .dark .q-card { background: #0f172a; border-color: #1e293b; }
+    .q-head {
+      background: #0f766e;
+      color: #fff;
+      padding: 10px 14px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .q-head.cyan { background: #0e7490; }
+    .q-head.short { background: #b45309; }
+    .dark .q-head { background: #115e59; }
+    .dark .q-head.cyan { background: #155e75; }
+    .dark .q-head.short { background: #92400e; }
+    .q-badge {
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      opacity: 0.92;
+    }
+    .marks-pill {
+      font-size: 11px;
+      font-weight: 800;
+      background: rgba(255, 255, 255, 0.18);
+      color: #fff;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    /* Note, Equation, Answer & Sub-cards */
+    .note-box {
+      background: #f0fdfa;
+      border: 1px solid #99f6e4;
+      border-left: 4px solid #0f766e;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 0.9em;
+      color: #134e4a;
+    }
+    .dark .note-box {
+      background: rgba(19, 78, 74, 0.3);
+      border-color: rgba(45, 212, 191, 0.3);
+      border-left-color: #2dd4bf;
+      color: #ccfbf1;
+    }
+    .eq-box {
+      background: #ecfeff;
+      border: 1px solid #a5f3fc;
+      border-left: 4px solid #0891b2;
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin: 8px 0;
+      color: #0e4a5f;
+      font-weight: 700;
+      overflow-x: auto;
+      font-size: 0.94em;
+    }
+    .dark .eq-box {
+      background: rgba(8, 51, 68, 0.55);
+      border-color: rgba(34, 211, 238, 0.35);
+      border-left-color: #22d3ee;
+      color: #a5f3fc;
+    }
+    .ans-box {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-left: 4px solid #d97706;
+      border-radius: 10px;
+      padding: 10px 14px;
+      color: #78350f;
+      font-weight: 700;
+      font-size: 0.94em;
+      overflow-x: auto;
+    }
+    .dark .ans-box {
+      background: rgba(120, 53, 15, 0.3);
+      border-color: rgba(245, 158, 11, 0.38);
+      border-left-color: #fbbf24;
+      color: #fde68a;
+    }
+    .sub-panel {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 12px;
+    }
+    .dark .sub-panel {
+      background: rgba(30, 41, 59, 0.55);
+      border-color: #334155;
+    }
+    .sub-panel-title {
+      font-size: 0.88em;
+      font-weight: 800;
+      color: #0f4c5c;
+      margin-bottom: 8px;
+    }
+    .dark .sub-panel-title { color: #67e8f9; }
+
+    /* Tables */
+    .tbl-wrap {
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      overflow: hidden;
+      overflow-x: auto;
+    }
+    .dark .tbl-wrap { border-color: #334155; }
+    table.study-table { width: 100%; border-collapse: collapse; font-size: 0.88em; }
+    table.study-table th {
+      background: #0f4c5c;
+      color: #fff;
+      text-align: center;
+      padding: 8px 10px;
+      font-weight: 700;
+      border-right: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    table.study-table th:last-child { border-right: none; }
+    table.study-table th.left { text-align: left; }
+    table.study-table td {
+      padding: 7px 10px;
+      border-bottom: 1px solid #e2e8f0;
+      border-right: 1px solid #e2e8f0;
+      vertical-align: middle;
+      text-align: center;
+    }
+    table.study-table td:last-child { border-right: none; }
+    table.study-table td.left { text-align: left; }
+    .dark table.study-table td {
+      border-bottom-color: #334155;
+      border-right-color: #334155;
+    }
+    table.study-table tr:nth-child(even) td { background: #f8fafc; }
+    .dark table.study-table tr:nth-child(even) td { background: rgba(30, 41, 59, 0.45); }
+    table.study-table tr:last-child td { border-bottom: none; }
+
+    table.truth-table td { font-variant-numeric: tabular-nums; }
+    table.group-table td, table.group-table th { font-variant-numeric: tabular-nums; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+
+    /* Highlighted chip inside text */
+    .chip-exam {
+      display: inline-block;
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fcd34d;
+      border-radius: 6px;
+      padding: 2px 8px;
+      font-size: 0.78em;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+    .dark .chip-exam {
+      background: rgba(180, 83, 9, 0.3);
+      color: #fde68a;
+      border-color: rgba(251, 191, 36, 0.45);
+    }
+
+    /* TOC & Info surface */
+    .toc-card {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 16px;
+    }
+    .dark .toc-card { background: #0f172a; border-color: #1e293b; }
+    .toc-link { color: #0f4c5c; font-weight: 600; text-decoration: none; }
+    .toc-link:hover { text-decoration: underline; }
+    .dark .toc-link { color: #67e8f9; }
+
+    /* Logic Gate SVG Styling (Light + Dark mode) */
+    .svg-box {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 12px 10px 10px;
+      margin: 10px 0;
+      overflow-x: auto;
+    }
+    .dark .svg-box {
+      background: rgba(15, 23, 42, 0.9);
+      border-color: #334155;
+    }
+    .svg-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 10px 8px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .dark .svg-card {
+      background: rgba(30, 41, 59, 0.65);
+      border-color: #334155;
+    }
+    .svg-title {
+      font-size: 0.78em;
+      font-weight: 800;
+      color: #0f4c5c;
+      margin-bottom: 4px;
+      text-align: center;
+    }
+    .dark .svg-title { color: #5eead4; }
+    .svg-caption {
+      font-size: 0.78em;
+      font-weight: 700;
+      color: #475569;
+      text-align: center;
+      margin-top: 8px;
+    }
+    .dark .svg-caption { color: #94a3b8; }
+
+    svg.logic { display: block; height: auto; max-width: 100%; margin: 0 auto; overflow: visible; }
+    svg.logic .wire { stroke: #334155; stroke-width: 2.1; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    svg.logic .gate-body { stroke: #0f4c5c; stroke-width: 2.3; fill: #f0fdfa; stroke-linejoin: round; }
+    svg.logic .gate-or { stroke: #0369a1; stroke-width: 2.3; fill: #f0f9ff; stroke-linejoin: round; }
+    svg.logic .gate-not { stroke: #b45309; stroke-width: 2.3; fill: #fef3c7; stroke-linejoin: round; }
+    svg.logic .gate-bubble { stroke: #b45309; stroke-width: 2.1; fill: #ffffff; }
+    svg.logic text { font-family: 'Inter', 'Noto Sans Gujarati', system-ui, sans-serif; }
+    svg.logic .lbl-in { fill: #0f172a; font-size: 13px; font-weight: 700; }
+    svg.logic .lbl-gate { fill: #0f4c5c; font-size: 12px; font-weight: 800; }
+    svg.logic .lbl-or { fill: #0369a1; font-size: 12px; font-weight: 800; }
+    svg.logic .lbl-mid { fill: #0f4c5c; font-size: 11px; font-weight: 700; }
+    svg.logic .lbl-not { fill: #b45309; font-size: 11.5px; font-weight: 800; }
+    svg.logic .lbl-out { fill: #b45309; font-size: 13px; font-weight: 800; }
+    svg.logic .lbl-eq { fill: #0f766e; font-size: 24px; font-weight: 800; }
+    svg.logic .lbl-head { fill: #0f4c5c; font-size: 12.5px; font-weight: 800; }
+
+    .dark svg.logic .wire { stroke: #94a3b8; }
+    .dark svg.logic .gate-body { stroke: #2dd4bf; fill: rgba(15, 118, 110, 0.25); }
+    .dark svg.logic .gate-or { stroke: #38bdf8; fill: rgba(3, 105, 161, 0.25); }
+    .dark svg.logic .gate-not { stroke: #fbbf24; fill: rgba(180, 83, 9, 0.28); }
+    .dark svg.logic .gate-bubble { stroke: #fbbf24; fill: #0f172a; }
+    .dark svg.logic .lbl-in { fill: #f1f5f9; }
+    .dark svg.logic .lbl-gate { fill: #5eead4; }
+    .dark svg.logic .lbl-or { fill: #7dd3fc; }
+    .dark svg.logic .lbl-mid { fill: #67e8f9; }
+    .dark svg.logic .lbl-not { fill: #fcd34d; }
+    .dark svg.logic .lbl-out { fill: #fbbf24; }
+    .dark svg.logic .lbl-eq { fill: #2dd4bf; }
+    .dark svg.logic .lbl-head { fill: #5eead4; }
+
+    /* Calc steps */
+    .calc-box {
+      background: #f0f9ff;
+      border: 1px solid #bae6fd;
+      border-left: 4px solid #0284c7;
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.92em;
+      color: #0c4a6e;
+      overflow-x: auto;
+      line-height: 1.85;
+    }
+    .dark .calc-box {
+      background: rgba(12, 74, 110, 0.3);
+      border-color: rgba(56, 189, 248, 0.35);
+      border-left-color: #38bdf8;
+      color: #e0f2fe;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen antialiased">
+  <header class="sticky top-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-3xl mx-auto px-3 sm:px-5 h-14 flex items-center justify-between gap-2">
+      <button id="backHomeBtn" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-100 transition shrink-0">← Sem 2</button>
+      <div class="min-w-0 text-center">
+        <div class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white truncate">BS23MD2PH1 · Digital Electronics</div>
+        <div class="text-[10px] text-slate-500 dark:text-slate-400 truncate">Answer Key · March 2026 · Gujarati</div>
+      </div>
+      <div class="flex items-center gap-1 shrink-0">
+        <button id="fontMinusBtn" class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-bold">A-</button>
+        <button id="fontPlusBtn" class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-bold">A+</button>
+        <button id="themeBtn" class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-sm flex items-center justify-center"><span id="themeIcon">🌙</span></button>
+      </div>
+    </div>
+    <div class="max-w-3xl mx-auto px-3 sm:px-5 pb-2 flex items-center gap-1.5 overflow-x-auto hide-scrollbar">
+      <a href="#overview" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 whitespace-nowrap">Overview</a>
+      <a href="#q1a" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-teal-100 dark:bg-teal-950/70 text-teal-800 dark:text-teal-300 whitespace-nowrap">Q1(a) · NAND</a>
+      <a href="#q1b" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-cyan-100 dark:bg-cyan-950/70 text-cyan-800 dark:text-cyan-300 whitespace-nowrap">Q1(b) · Circuit</a>
+      <a href="#q1c" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-teal-100 dark:bg-teal-950/70 text-teal-800 dark:text-teal-300 whitespace-nowrap">Q1(c) · De'Morgan</a>
+      <a href="#q1d" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-cyan-100 dark:bg-cyan-950/70 text-cyan-800 dark:text-cyan-300 whitespace-nowrap">Q1(d) · SOP</a>
+      <a href="#q2a" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-sky-100 dark:bg-sky-950/70 text-sky-800 dark:text-sky-300 whitespace-nowrap">Q2(a) · Dec→Bin</a>
+      <a href="#q2b" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-blue-100 dark:bg-blue-950/70 text-blue-800 dark:text-blue-300 whitespace-nowrap">Q2(b) · Hex</a>
+      <a href="#q2c" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-sky-100 dark:bg-sky-950/70 text-sky-800 dark:text-sky-300 whitespace-nowrap">Q2(c) · Oct/Bin</a>
+      <a href="#q2d" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-blue-100 dark:bg-blue-950/70 text-blue-800 dark:text-blue-300 whitespace-nowrap">Q2(d) · Hex/Dec</a>
+      <a href="#q3" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-100 dark:bg-amber-950/70 text-amber-800 dark:text-amber-300 whitespace-nowrap">Q3 · Short Qs</a>
+    </div>
+  </header>
+
+  <main class="max-w-3xl mx-auto px-4 sm:px-5 py-5 pb-16 space-y-5 note-prose">
+    <!-- Hero Banner -->
+    <section class="rounded-2xl p-5 sm:p-6 text-white shadow-sm bg-gradient-to-br from-teal-700 via-cyan-800 to-slate-900">
+      <div class="inline-block bg-white/15 border border-white/30 rounded-full px-3 py-0.5 text-[10px] font-bold uppercase tracking-wider text-cyan-50 mb-2">
+        B.Sc. (Sem.-II) Examination — March 2026 | JA-442017-G
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-extrabold leading-tight">BS23MD2PH1 : Digital Electronics</h1>
+      <p class="text-xs sm:text-sm text-cyan-50/90 mt-2 leading-relaxed">
+        સંપૂર્ણ ઉત્તરવહી (ગુજરાતીમાં) &nbsp;|&nbsp; સમય: <strong>1 કલાક</strong> &nbsp;|&nbsp; કુલ ગુણ: <strong>25</strong>
+      </p>
+    </section>
+
+    <!-- Exam Note & Overview -->
+    <section id="overview" class="unit-anchor space-y-3">
+      <div class="note-box">
+        <strong>નોંધ:</strong> પરીક્ષામાં પ્રશ્ન 1 અને 2 માંથી કોઈપણ બે (2) પેટા-પ્રશ્નો અને પ્રશ્ન 3 માંથી ગમે તે પાંચ (5) લખવાના હોય છે. અહીં સંપૂર્ણ તૈયારી માટે બધા જ પ્રશ્નોના ગુણ મુજબ મુદ્દાસર ઉત્તરો, આકૃતિઓ અને ચકાસેલી ગણતરીઓ આપી છે.
+      </div>
+      <div class="toc-card">
+        <div class="text-xs font-extrabold uppercase tracking-wider text-teal-700 dark:text-teal-400 mb-2">Contents — Complete 5-Page Answer Key</div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-sm">
+          <a href="#q1a" class="toc-link">પ્રશ્ન 1(a) — NAND Gate ટૂંકનોંધ [5 ગુણ]</a>
+          <a href="#q2a" class="toc-link">પ્રશ્ન 2(a) — Decimal 156.23 → Binary [5 ગુણ]</a>
+          <a href="#q1b" class="toc-link">પ્રશ્ન 1(b) — Gate Symbols &amp; Logic Circuit [5 ગુણ]</a>
+          <a href="#q2b" class="toc-link">પ્રશ્ન 2(b) — Hexadecimal &amp; 65,535 → Hex [5 ગુણ]</a>
+          <a href="#q1c" class="toc-link">પ્રશ્ન 1(c) — De'Morganનો પ્રથમ પ્રમેય [5 ગુણ]</a>
+          <a href="#q2c" class="toc-link">પ્રશ્ન 2(c) — 378<sub>10</sub>→Octal, 34.63<sub>8</sub>→Binary [5 ગુણ]</a>
+          <a href="#q1d" class="toc-link">પ્રશ્ન 1(d) — Sum of Product (SOP) Method [5 ગુણ]</a>
+          <a href="#q2d" class="toc-link">પ્રશ્ન 2(d) — Bin→Hex &amp; 3E2.1A<sub>16</sub>→Dec [5 ગુણ]</a>
+          <a href="#q3" class="toc-link sm:col-span-2">પ્રશ્ન 3 — ટૂંકા પ્રશ્નો (1 થી 6) [1 × 5 = 5 ગુણ]</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUESTION 1 BANNER -->
+    <div id="q1" class="unit-anchor sec-banner">
+      <span>પ્રશ્ન 1 : કોઈપણ બે પ્રશ્નોના સવિસ્તર જવાબ લખો</span>
+      <span class="sec-marks">કુલ 10 ગુણ (5 × 2)</span>
+    </div>
+
+    <!-- Q1(a) -->
+    <article id="q1a" class="unit-anchor q-card">
+      <div class="q-head">
+        <div>
+          <div class="q-badge">પ્રશ્ન 1 · (a)</div>
+          <h2 class="font-bold text-base mt-0.5">(a) NAND Gate વિશે ટૂંકનોંધ લખો.</h2>
+        </div>
+        <span class="marks-pill">[5 ગુણ]</span>
+      </div>
+      <div class="p-4 space-y-3">
+        <p><strong>NAND Gate (NOT + AND)</strong> એ એક <strong>યુનિવર્સલ ગેટ (Universal Gate)</strong> છે, કારણ કે માત્ર NAND ગેટની મદદથી AND, OR, NOT વગેરે તમામ મૂળભૂત લોજિક ગેટ બનાવી શકાય છે. જ્યારે તેના બધા જ ઇનપુટ <strong>1 (HIGH)</strong> હોય ત્યારે જ આઉટપુટ <strong>0 (LOW)</strong> મળે છે; બાકી બધી સ્થિતિમાં આઉટપુટ <strong>1 (HIGH)</strong> મળે છે.</p>
+
+        <div class="eq-box text-center">
+          Boolean સમીકરણ: &nbsp; Y = <span class="overline">A · B</span> &nbsp; (અથવા Y = (A · B)') &nbsp;|&nbsp; De'Morgan મુજબ સમતુલ્ય: &nbsp; <span class="overline">A</span> + <span class="overline">B</span>
+        </div>
+
+        <!-- SVG Figure 1: NAND Gate Symbol and AND + NOT Equivalent -->
+        <figure class="svg-box">
+          <div style="min-width: 500px;">
+            <svg class="logic" viewBox="0 0 640 164" width="640" height="164" role="img" aria-label="NAND Gate નો સંકેત અને AND + NOT સમતુલ્ય રચના">
+              <!-- Titles -->
+              <text class="lbl-head" x="148" y="22" text-anchor="middle">NAND Gate નો સંકેત</text>
+              <text class="lbl-head" x="478" y="22" text-anchor="middle">AND + NOT સમતુલ્ય</text>
+
+              <!-- Left: NAND Gate -->
+              <text class="lbl-in" x="30" y="72" text-anchor="middle">A</text>
+              <line class="wire" x1="42" y1="68" x2="80" y2="68" />
+              <text class="lbl-in" x="30" y="112" text-anchor="middle">B</text>
+              <line class="wire" x1="42" y1="108" x2="80" y2="108" />
+              <path class="gate-body" d="M 80,48 L 128,48 A 40,40 0 0 1 128,128 L 80,128 Z" />
+              <circle class="gate-bubble" cx="175" cy="88" r="7" />
+              <line class="wire" x1="182" y1="88" x2="216" y2="88" />
+              <text class="lbl-out" x="223" y="93" text-anchor="start">Y = (A·B)'</text>
+
+              <!-- Equivalence symbol -->
+              <text class="lbl-eq" x="306" y="96" text-anchor="middle">≡</text>
+
+              <!-- Right: AND + NOT Equivalent -->
+              <text class="lbl-in" x="334" y="72" text-anchor="middle">A</text>
+              <line class="wire" x1="346" y1="68" x2="378" y2="68" />
+              <text class="lbl-in" x="334" y="112" text-anchor="middle">B</text>
+              <line class="wire" x1="346" y1="108" x2="378" y2="108" />
+              <path class="gate-body" d="M 378,48 L 424,48 A 40,40 0 0 1 424,128 L 378,128 Z" />
+              <line class="wire" x1="464" y1="88" x2="498" y2="88" />
+              <polygon class="gate-not" points="498,62 544,88 498,114" />
+              <circle class="gate-bubble" cx="551" cy="88" r="7" />
+              <line class="wire" x1="558" y1="88" x2="598" y2="88" />
+              <text class="lbl-out" x="606" y="93" text-anchor="start">Y</text>
+            </svg>
+          </div>
+          <figcaption class="svg-caption">આકૃતિ 1 : NAND Gate નો સંકેત અને AND + NOT સમતુલ્ય રચના</figcaption>
+        </figure>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="sub-panel">
+            <div class="sub-panel-title">સત્ય કોષ્ટક (Truth Table)</div>
+            <div class="tbl-wrap">
+              <table class="study-table truth-table">
+                <thead>
+                  <tr>
+                    <th>A</th>
+                    <th>B</th>
+                    <th>A · B</th>
+                    <th>Y = (A·B)'</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td>0</td><td>0</td><td>0</td><td><strong>1</strong></td></tr>
+                  <tr><td>0</td><td>1</td><td>0</td><td><strong>1</strong></td></tr>
+                  <tr><td>1</td><td>0</td><td>0</td><td><strong>1</strong></td></tr>
+                  <tr><td>1</td><td>1</td><td>1</td><td><strong>0</strong></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="sub-panel">
+            <div class="sub-panel-title">મુખ્ય લાક્ષણિકતાઓ</div>
+            <ul class="list-disc pl-5 space-y-1.5 text-sm">
+              <li>ઓછામાં ઓછા <strong>2 ઇનપુટ</strong> અને <strong>1 આઉટપુટ</strong> હોય છે.</li>
+              <li>તેને <strong>IC 7400</strong> (Quad 2-input NAND Gate) વડે દર્શાવાય છે.</li>
+              <li>તેના સમતુલ્ય ગેટને <strong>Bubbled OR Gate</strong> કહે છે.</li>
+              <li>ડિજિટલ સર્કિટ, ફ્લિપ-ફ્લોપ અને મેમરી સેલમાં વ્યાપક ઉપયોગ થાય છે.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Q1(b) -->
+    <article id="q1b" class="unit-anchor q-card">
+      <div class="q-head cyan">
+        <div>
+          <div class="q-badge">પ્રશ્ન 1 · (b)</div>
+          <h2 class="font-bold text-base mt-0.5">(b) AND, OR, NOT Gateના Symbols દોરો અને Y = (<span class="overline">A</span> + B + C) · (D + <span class="overline">E</span> + F) ની સમતુલ્ય Logic Circuit દોરો.</h2>
+        </div>
+        <span class="marks-pill">[5 ગુણ]</span>
+      </div>
+      <div class="p-4 space-y-3">
+        <!-- SVG Figure 2: Basic AND, OR, NOT Gate Symbols -->
+        <figure class="svg-box">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <!-- AND Gate -->
+            <div class="svg-card">
+              <div class="svg-title">AND Gate (Y = A·B)</div>
+              <svg class="logic" viewBox="0 0 210 108" width="210" height="108" role="img" aria-label="AND Gate symbol">
+                <text class="lbl-in" x="20" y="40" text-anchor="middle">A</text>
+                <line class="wire" x1="30" y1="36" x2="60" y2="36" />
+                <text class="lbl-in" x="20" y="78" text-anchor="middle">B</text>
+                <line class="wire" x1="30" y1="74" x2="60" y2="74" />
+                <path class="gate-body" d="M 60,20 L 104,20 A 35,35 0 0 1 104,90 L 60,90 Z" />
+                <line class="wire" x1="139" y1="55" x2="174" y2="55" />
+                <text class="lbl-out" x="182" y="60" text-anchor="start">Y</text>
+              </svg>
+            </div>
+            <!-- OR Gate -->
+            <div class="svg-card">
+              <div class="svg-title">OR Gate (Y = A+B)</div>
+              <svg class="logic" viewBox="0 0 210 108" width="210" height="108" role="img" aria-label="OR Gate symbol">
+                <text class="lbl-in" x="20" y="40" text-anchor="middle">A</text>
+                <line class="wire" x1="30" y1="36" x2="69" y2="36" />
+                <text class="lbl-in" x="20" y="78" text-anchor="middle">B</text>
+                <line class="wire" x1="30" y1="74" x2="69" y2="74" />
+                <path class="gate-or" d="M 60,20 Q 108,20 144,55 Q 108,90 60,90 Q 82,55 60,20 Z" />
+                <line class="wire" x1="144" y1="55" x2="174" y2="55" />
+                <text class="lbl-out" x="182" y="60" text-anchor="start">Y</text>
+              </svg>
+            </div>
+            <!-- NOT Gate -->
+            <div class="svg-card">
+              <div class="svg-title">NOT Gate (Y = A')</div>
+              <svg class="logic" viewBox="0 0 210 108" width="210" height="108" role="img" aria-label="NOT Gate symbol">
+                <text class="lbl-in" x="24" y="60" text-anchor="middle">A</text>
+                <line class="wire" x1="34" y1="55" x2="72" y2="55" />
+                <polygon class="gate-not" points="72,30 120,55 72,80" />
+                <circle class="gate-bubble" cx="127" cy="55" r="7" />
+                <line class="wire" x1="134" y1="55" x2="172" y2="55" />
+                <text class="lbl-out" x="180" y="60" text-anchor="start">Y</text>
+              </svg>
+            </div>
+          </div>
+          <figcaption class="svg-caption">આકૃતિ 2 : મૂળભૂત AND, OR અને NOT Gate ના સંકેતો (Symbols)</figcaption>
+        </figure>
+
+        <p><strong>સમતુલ્ય લોજિક સર્કિટ:</strong> Y = (<span class="overline">A</span> + B + C) · (D + <span class="overline">E</span> + F) બનાવવા માટે <strong>2 NOT Gate</strong> (A અને E માટે), <strong>2 ત્રણ-ઇનપુટ OR Gate</strong> અને <strong>1 AND Gate</strong> જોડવામાં આવે છે.</p>
+
+        <!-- SVG Figure 3: Logic Circuit for Y = (A' + B + C)·(D + E' + F) -->
+        <figure class="svg-box">
+          <div style="min-width: 560px;">
+            <svg class="logic" viewBox="0 0 700 274" width="700" height="274" role="img" aria-label="Y = (Ā + B + C) · (D + Ē + F) ની સમતુલ્ય Logic Circuit">
+              <!-- Input Labels -->
+              <text class="lbl-in" x="20" y="45" text-anchor="middle">A</text>
+              <text class="lbl-in" x="20" y="79" text-anchor="middle">B</text>
+              <text class="lbl-in" x="20" y="113" text-anchor="middle">C</text>
+              <text class="lbl-in" x="20" y="175" text-anchor="middle">D</text>
+              <text class="lbl-in" x="20" y="209" text-anchor="middle">E</text>
+              <text class="lbl-in" x="20" y="243" text-anchor="middle">F</text>
+
+              <!-- Wires for OR1 inputs -->
+              <line class="wire" x1="34" y1="40" x2="82" y2="40" />
+              <polygon class="gate-not" points="82,24 114,40 82,56" />
+              <circle class="gate-bubble" cx="120" cy="40" r="6" />
+              <line class="wire" x1="126" y1="40" x2="220" y2="40" />
+              <text class="lbl-not" x="168" y="32" text-anchor="middle">A'</text>
+
+              <line class="wire" x1="34" y1="74" x2="226" y2="74" />
+              <line class="wire" x1="34" y1="108" x2="220" y2="108" />
+
+              <!-- OR1 Gate -->
+              <path class="gate-or" d="M 212,26 Q 268,26 306,74 Q 268,122 212,122 Q 238,74 212,26 Z" />
+              <text class="lbl-or" x="256" y="79" text-anchor="middle">OR₁</text>
+
+              <!-- Wires for OR2 inputs -->
+              <line class="wire" x1="34" y1="170" x2="220" y2="170" />
+
+              <line class="wire" x1="34" y1="204" x2="82" y2="204" />
+              <polygon class="gate-not" points="82,188 114,204 82,220" />
+              <circle class="gate-bubble" cx="120" cy="204" r="6" />
+              <line class="wire" x1="126" y1="204" x2="226" y2="204" />
+              <text class="lbl-not" x="168" y="196" text-anchor="middle">E'</text>
+
+              <line class="wire" x1="34" y1="238" x2="220" y2="238" />
+
+              <!-- OR2 Gate -->
+              <path class="gate-or" d="M 212,156 Q 268,156 306,204 Q 268,252 212,252 Q 238,204 212,156 Z" />
+              <text class="lbl-or" x="256" y="209" text-anchor="middle">OR₂</text>
+
+              <!-- Connections OR1 & OR2 to AND -->
+              <polyline class="wire" points="306,74 368,74 368,121 412,121" />
+              <text class="lbl-mid" x="342" y="65" text-anchor="middle">A'+B+C</text>
+
+              <polyline class="wire" points="306,204 368,204 368,157 412,157" />
+              <text class="lbl-mid" x="342" y="222" text-anchor="middle">D+E'+F</text>
+
+              <!-- AND Gate -->
+              <path class="gate-body" d="M 412,97 L 456,97 A 42,42 0 0 1 456,181 L 412,181 Z" />
+              <text class="lbl-gate" x="450" y="144" text-anchor="middle">AND</text>
+
+              <!-- Final Output -->
+              <line class="wire" x1="498" y1="139" x2="534" y2="139" />
+              <text class="lbl-out" x="541" y="144" text-anchor="start">Y = (A'+B+C)·(D+E'+F)</text>
+            </svg>
+          </div>
+          <figcaption class="svg-caption">આકૃતિ 3 : Y = (<span class="overline">A</span> + B + C) · (D + <span class="overline">E</span> + F) ની સમતુલ્ય Logic Circuit</figcaption>
+        </figure>
+      </div>
+    </article>
+
+    <!-- Q1(c) -->
+    <article id="q1c" class="unit-anchor q-card">
+      <div class="q-head">
+        <div>
+          <div class="q-badge">પ્રશ્ન 1 · (c)</div>
+          <h2 class="font-bold text-base mt-0.5">(c) De'Morganનો પ્રથમ પ્રમેય લખો અને સાબિત કરો.</h2>
+        </div>
+        <span class="marks-pill">[5 ગુણ]</span>
+      </div>
+      <div class="p-4 space-y-3">
+        <p><strong>પ્રથમ પ્રમેયનું વિધાન:</strong> કોઈપણ બે ચલો (A અને B) ના સરવાળાનો પૂરક (Complement of Sum) એ તેમના વ્યક્તિગત પૂરકોના ગુણાકાર (Product of Complements) બરાબર હોય છે.</p>
+
+        <div class="eq-box text-center">
+          <span class="overline">A + B</span> = <span class="overline">A</span> · <span class="overline">B</span> &nbsp;&nbsp; (અથવા NOR Gate ≡ Bubbled AND Gate)
+        </div>
+
+        <div class="sub-panel-title mb-1">સત્ય કોષ્ટક (Truth Table) દ્વારા સાબિતી</div>
+        <div class="tbl-wrap">
+          <table class="study-table truth-table">
+            <thead>
+              <tr>
+                <th>A</th>
+                <th>B</th>
+                <th>A + B</th>
+                <th>ડા.બા. (LHS):<br /><span class="overline">A + B</span></th>
+                <th><span class="overline">A</span></th>
+                <th><span class="overline">B</span></th>
+                <th>જ.બા. (RHS):<br /><span class="overline">A</span> · <span class="overline">B</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>0</td><td>0</td><td>0</td><td><strong>1</strong></td><td>1</td><td>1</td><td><strong>1</strong></td></tr>
+              <tr><td>0</td><td>1</td><td>1</td><td><strong>0</strong></td><td>1</td><td>0</td><td><strong>0</strong></td></tr>
+              <tr><td>1</td><td>0</td><td>1</td><td><strong>0</strong></td><td>0</td><td>1</td><td><strong>0</strong></td></tr>
+              <tr><td>1</td><td>1</td><td>1</td><td><strong>0</strong></td><td>0</td><td>0</td><td><strong>0</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p><strong>નિષ્કર્ષ:</strong> ઉપરના સત્ય કોષ્ટકમાં A અને B ની તમામ ચાર શક્ય કિંમતો માટે LHS (<span class="overline">A + B</span>) અને RHS (<span class="overline">A</span> · <span class="overline">B</span>) ના કૉલમ એકસરખા <strong>(1, 0, 0, 0)</strong> મળે છે. આથી De'Morganનો પ્રથમ પ્રમેય સાબિત થાય છે. <em>(નોંધ: બીજો પ્રમેય <span class="overline">A · B</span> = <span class="overline">A</span> + <span class="overline">B</span> છે.)</em></p>
+      </div>
+    </article>
+
+    <!-- Q1(d) -->
+    <article id="q1d" class="unit-anchor q-card">
+      <div class="q-head cyan">
+        <div>
+          <div class="q-badge">પ્રશ્ન 1 · (d)</div>
+          <h2 class="font-bold text-base mt-0.5">(d) Sum of Product (SOP) Method વર્ણવો.</h2>
+        </div>
+        <span class="marks-pill">[5 ગુણ]</span>
+      </div>
+      <div class="p-4 space-y-3">
+        <p><strong>Sum of Product (SOP) Method</strong> એ આપેલા Truth Table (સત્ય કોષ્ટક) પરથી બુલિયન સમીકરણ (Boolean Equation) મેળવવાની સૌથી સરળ અને પ્રમાણભૂત રીત છે. તેમાં ચલોના ગુણાકાર (AND terms / Minterms) નો સરવાળો (OR) કરવામાં આવે છે.</p>
+
+        <div>
+          <div class="sub-panel-title">SOP સમીકરણ મેળવવાના તબક્કાઓ</div>
+          <ol class="list-decimal pl-5 space-y-1.5">
+            <li>આપેલા સત્ય કોષ્ટકમાં માત્ર એ જ હરોળો (rows) પસંદ કરો જેમાં આઉટપુટ <strong>Y = 1</strong> હોય.</li>
+            <li>દરેક પસંદ કરેલી હરોળ માટે એક <strong>AND (Product)</strong> પદ બનાવો: જો ઇનપુટ ચલ <strong>1</strong> હોય તો મૂળ ચલ (દા.ત. A) લખો, અને જો <strong>0</strong> હોય તો તેનો પૂરક (દા.ત. <span class="overline">A</span>) લખો.</li>
+            <li>આ રીતે મળેલા બધા જ Product પદોને <strong>OR (+)</strong> ચિહ્ન થી જોડી દો.</li>
+            <li>ત્યારબાદ જરૂર મુજબ બુલિયન નિયમો અથવા K-Map વડે સમીકરણનું સાદું રૂપ આપી શકાય છે.</li>
+          </ol>
+        </div>
+
+        <div class="sub-panel space-y-3">
+          <div>
+            <div class="sub-panel-title mb-1">ઉદાહરણ</div>
+            <p class="text-sm">ધારો કે નીચેના સત્ય કોષ્ટકમાં બીજી અને ચોથી હરોળમાં <strong>Y = 1</strong> છે:</p>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 items-start">
+            <div class="tbl-wrap">
+              <table class="study-table truth-table">
+                <thead>
+                  <tr>
+                    <th>A</th>
+                    <th>B</th>
+                    <th>Y</th>
+                    <th class="left">Minterm (Product)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td>0</td><td>0</td><td>0</td><td class="left">—</td></tr>
+                  <tr><td>0</td><td>1</td><td><strong>1</strong></td><td class="left"><span class="overline">A</span> · B</td></tr>
+                  <tr><td>1</td><td>0</td><td>0</td><td class="left">—</td></tr>
+                  <tr><td>1</td><td>1</td><td><strong>1</strong></td><td class="left">A · B</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="space-y-2">
+              <div class="sub-panel-title mb-0">અંતિમ SOP સમીકરણ</div>
+              <div class="eq-box text-center" style="margin: 0;">
+                Y = <span class="overline">A</span>B + AB = B(<span class="overline">A</span> + A) = B
+              </div>
+              <p class="text-sm">આમ, SOP રીત વડે જટિલ ડિજિટલ સમસ્યાને AND, OR અને NOT ગેટની લોજિક સર્કિટમાં સરળતાથી રૂપાંતરિત કરી શકાય છે.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- QUESTION 2 BANNER -->
+    <div id="q2" class="unit-anchor sec-banner">
+      <span>પ્રશ્ન 2 : કોઈપણ બે પ્રશ્નોના સવિસ્તર જવાબ લખો</span>
+      <span class="sec-marks">કુલ 10 ગુણ (5 × 2)</span>
+    </div>
+
+    <!-- Q2(a) -->
+    <article id="q2a" class="unit-anchor q-card">
+      <div class="q-head">
+        <div>
+          <div class="q-badge">પ્રશ્ન 2 · (a)</div>
+          <h2 class="font-bold text-base mt-0.5">(a) Decimalમાંથી Binaryમાં ફેરવવાની રીત સમજાવો. Decimal 156.23ને Binaryમાં ફેરવો.</h2>
+        </div>
+        <span class="marks-pill">[5 ગુણ]</span>
+      </div>
+      <div class="p-4 space-y-3">
+        <p><strong>રીત:</strong> Decimal સંખ્યાના બે ભાગ પાડવામાં આવે છે — <strong>(1) પૂર્ણાંક ભાગને</strong> વારંવાર <strong>2 વડે ભાગી</strong> શેષ (remainder) ને <strong>નીચેથી ઉપર</strong> લખવી (Double-Dabble Method). <strong>(2) અપૂર્ણાંક ભાગને</strong> વારંવાર <strong>2 વડે ગુણી</strong> મળતા પૂર્ણાંક અંકને <strong>ઉપરથી નીચે</strong> લખવો.</p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <!-- Part 1: Integer -->
+          <div class="sub-panel space-y-2">
+            <div class="sub-panel-title mb-0">ભાગ 1 : પૂર્ણાંક ભાગ (156)<sub>10</sub></div>
+            <div class="tbl-wrap">
+              <table class="study-table truth-table">
+                <thead>
+                  <tr>
+                    <th>ભાગાકાર</th>
+                    <th>ભાગફળ</th>
+                    <th>શેષ</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td>156 ÷ 2</td><td>78</td><td><strong>0</strong> (LSB)</td></tr>
+                  <tr><td>78 ÷ 2</td><td>39</td><td><strong>0</strong></td></tr>
+                  <tr><td>39 ÷ 2</td><td>19</td><td><strong>1</strong></td></tr>
+                  <tr><td>19 ÷ 2</td><td>9</td><td><strong>1</strong></td></tr>
+                  <tr><td>9 ÷ 2</td><td>4</td><td><strong>1</strong></td></tr>
+                  <tr><td>4 ÷ 2</td><td>2</td><td><strong>0</strong></td></tr>
+                  <tr><td>2 ÷ 2</td><td>1</td><td><strong>0</strong></td></tr>
+                  <tr><td>1 ÷ 2</td><td>0</td><td><strong>1</strong> (MSB)</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="text-sm font-semibold">નીચેથી ઉપર વાંચતાં: <strong class="mono">(156)<sub>10</sub> = (10011100)<sub>2</sub></strong></p>
+          </div>
+
+          <!-- Part 2: Fractional -->
+          <div class="sub-panel space-y-2">
+            <div class="sub-panel-title mb-0">ભાગ 2 : અપૂર્ણાંક ભાગ (0.23)<sub>10</sub></div>
+            <div class="tbl-wrap">
+              <table class="study-table truth-table">
+                <thead>
+                  <tr>
+                    <th>ગુણાકાર</th>
+                    <th>પૂર્ણાંક</th>
+                    <th>બાકી</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td>0.23 × 2 = 0.46</td><td><strong>0</strong></td><td>0.46</td></tr>
+                  <tr><td>0.46 × 2 = 0.92</td><td><strong>0</strong></td><td>0.92</td></tr>
+                  <tr><td>0.92 × 2 = 1.84</td><td><strong>1</strong></td><td>0.84</td></tr>
+                  <tr><td>0.84 × 2 = 1.68</td><td><strong>1</strong></td><td>0.68</td></tr>
+                  <tr><td>0.68 × 2 = 1.36</td><td><strong>1</strong></td><td>0.36</td></tr>
+                  <tr><td>0.36 × 2 = 0.72</td><td><strong>0</strong></td><td>0.72</td></tr>
+                  <tr><td>0.72 × 2 = 1.44</td><td><strong>1</strong></td><td>0.44</td></tr>
+                  <tr><td>0.44 × 2 = 0.88</td><td><strong>0</strong></td><td>0.88</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="text-sm font-semibold">ઉપરથી નીચે વાંચતાં: <strong class="mono">(0.23)<sub>10</sub> ≈ (0.00111010)<sub>2</sub></strong></p>
+          </div>
+        </div>
+
+        <div class="ans-box">
+          અંતિમ જવાબ: &nbsp; <span class="mono">(156.23)<sub>10</sub> ≈ (10011100.00111010)<sub>2</sub></span>
+        </div>
+      </div>
+    </article>
+
+    <!-- Q2(b) -->
+    <article id="q2b" class="unit-anchor q-card">
+      <div class="q-head cyan">
+        <div>
+          <div class="q-badge">પ્રશ્ન 2 · (b)</div>
+          <h2 class="font-bold text-base mt-0.5">(b) Hexadecimal Number Systemનું format લખો. Decimalથી Hexadecimalમાં ફેરવવાની રીતનું નામ લખી 65,535ને ફેરવો.</h2>
+        </div>
+        <span class="marks-pill">[5 ગુણ]</span>
+      </div>
+      <div class="p-4 space-y-3">
+        <p><strong>Hexadecimal Number Systemનું Format:</strong> તેનો આધાર (Base/Radix) <strong>16</strong> છે. તેમાં કુલ 16 પ્રતીકો વપરાય છે: <strong>0 થી 9</strong> અંકો અને <strong>A થી F</strong> અક્ષરો (જ્યાં A=10, B=11, C=12, D=13, E=14, F=15). તેમાં દરેક અંકનું સ્થાન-મૂલ્ય 16 ના ઘાતમાં હોય છે (..., 16<sup>2</sup>, 16<sup>1</sup>, 16<sup>0</sup> . 16<sup>−1</sup>, 16<sup>−2</sup>, ...) અને દરેક Hex અંક બરાબર <strong>4 Binary Bits</strong> હોય છે.</p>
+
+        <p><strong>રીતનું નામ:</strong> <strong>Hex-Dabble Method</strong> (16 વડે વારંવાર ભાગાકાર કરવાની રીત / Repeated Division-by-16 Method).</p>
+
+        <div class="tbl-wrap">
+          <table class="study-table truth-table">
+            <thead>
+              <tr>
+                <th>ભાગાકાર</th>
+                <th>ભાગફળ</th>
+                <th>શેષ (Decimal)</th>
+                <th>Hex પ્રતીક</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>65535 ÷ 16</td><td>4095</td><td>15</td><td><strong>F</strong> (LSB)</td></tr>
+              <tr><td>4095 ÷ 16</td><td>255</td><td>15</td><td><strong>F</strong></td></tr>
+              <tr><td>255 ÷ 16</td><td>15</td><td>15</td><td><strong>F</strong></td></tr>
+              <tr><td>15 ÷ 16</td><td>0</td><td>15</td><td><strong>F</strong> (MSB)</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="ans-box">
+          શેષને નીચેથી ઉપર વાંચતાં: &nbsp; <span class="mono">(65,535)<sub>10</sub> = (FFFF)<sub>16</sub></span>
+        </div>
+      </div>
+    </article>
+
+    <!-- Q2(c) -->
+    <article id="q2c" class="unit-anchor q-card">
+      <div class="q-head">
+        <div>
+          <div class="q-badge">પ્રશ્ન 2 · (c)</div>
+          <h2 class="font-bold text-base mt-0.5">(c) (i) 378<sub>10</sub> = _____<sub>8</sub> &nbsp;|&nbsp; (ii) 34.63<sub>8</sub> = _____<sub>2</sub></h2>
+        </div>
+        <span class="marks-pill">[5 ગુણ]</span>
+      </div>
+      <div class="p-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <!-- (i) -->
+          <div class="sub-panel space-y-2.5">
+            <div class="sub-panel-title mb-0">(i) (378)<sub>10</sub> થી Octal (<sub>8</sub>)</div>
+            <div class="tbl-wrap">
+              <table class="study-table truth-table">
+                <thead>
+                  <tr>
+                    <th>ભાગાકાર</th>
+                    <th>ભાગફળ</th>
+                    <th>શેષ</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td>378 ÷ 8</td><td>47</td><td><strong>2</strong></td></tr>
+                  <tr><td>47 ÷ 8</td><td>5</td><td><strong>7</strong></td></tr>
+                  <tr><td>5 ÷ 8</td><td>0</td><td><strong>5</strong></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="ans-box text-center">
+              <span class="mono">(378)<sub>10</sub> = (572)<sub>8</sub></span>
+            </div>
+          </div>
+
+          <!-- (ii) -->
+          <div class="sub-panel space-y-2.5">
+            <div class="sub-panel-title mb-0">(ii) (34.63)<sub>8</sub> થી Binary (<sub>2</sub>)</div>
+            <p class="text-sm">દરેક Octal અંકને 3-bit Binary માં ફેરવો:</p>
+            <div class="tbl-wrap">
+              <table class="study-table group-table">
+                <thead>
+                  <tr>
+                    <th>3</th>
+                    <th>4</th>
+                    <th>.</th>
+                    <th>6</th>
+                    <th>3</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="mono font-bold">011</td>
+                    <td class="mono font-bold">100</td>
+                    <td class="mono font-bold">.</td>
+                    <td class="mono font-bold">110</td>
+                    <td class="mono font-bold">011</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="ans-box text-center">
+              <span class="mono">(34.63)<sub>8</sub> = (011100.110011)<sub>2</sub></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Q2(d) -->
+    <article id="q2d" class="unit-anchor q-card">
+      <div class="q-head cyan">
+        <div>
+          <div class="q-badge">પ્રશ્ન 2 · (d)</div>
+          <h2 class="font-bold text-base mt-0.5">(d) (i) 11101000.11010110<sub>2</sub> = _____<sub>16</sub> &nbsp;|&nbsp; (ii) 3E2.1A<sub>16</sub> = _____<sub>10</sub></h2>
+        </div>
+        <span class="marks-pill">[5 ગુણ]</span>
+      </div>
+      <div class="p-4 space-y-4">
+        <!-- (i) -->
+        <div class="space-y-2">
+          <div class="sub-panel-title mb-0">(i) (11101000.11010110)<sub>2</sub> થી Hexadecimal (<sub>16</sub>)</div>
+          <p class="text-sm">દશાંશ બિંદુની ડાબી અને જમણી બાજુએ 4-4 બિટના જૂથ બનાવો:</p>
+          <div class="tbl-wrap">
+            <table class="study-table group-table">
+              <thead>
+                <tr>
+                  <th class="mono">1110</th>
+                  <th class="mono">1000</th>
+                  <th>.</th>
+                  <th class="mono">1101</th>
+                  <th class="mono">0110</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>14 = E</strong></td>
+                  <td><strong>8</strong></td>
+                  <td><strong>.</strong></td>
+                  <td><strong>13 = D</strong></td>
+                  <td><strong>6</strong></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="ans-box">
+            <span class="mono">(11101000.11010110)<sub>2</sub> = (E8.D6)<sub>16</sub></span>
+          </div>
+        </div>
+
+        <!-- (ii) -->
+        <div class="space-y-2">
+          <div class="sub-panel-title mb-0">(ii) (3E2.1A)<sub>16</sub> થી Decimal (<sub>10</sub>)</div>
+          <p class="text-sm">જ્યાં <strong>E = 14</strong> અને <strong>A = 10</strong> છે. દરેક અંકને 16 ના સ્થાન-મૂલ્ય વડે ગુણો:</p>
+          <div class="calc-box">
+            <div class="mono">(3E2.1A)<sub>16</sub> = (3 × 16<sup>2</sup>) + (14 × 16<sup>1</sup>) + (2 × 16<sup>0</sup>) + (1 × 16<sup>−1</sup>) + (10 × 16<sup>−2</sup>)</div>
+            <div class="mono">= (3 × 256) + (14 × 16) + (2 × 1) + (1 / 16) + (10 / 256)</div>
+            <div class="mono">= 768 + 224 + 2 + 0.0625 + 0.0390625 = <strong>(994.1015625)<sub>10</sub></strong></div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- QUESTION 3 BANNER -->
+    <div id="q3" class="unit-anchor sec-banner" style="background: linear-gradient(90deg, #92400e 0%, #b45309 100%);">
+      <span>પ્રશ્ન 3 : નીચેના પ્રશ્નોના ટૂંકમાં જવાબ લખો (પરીક્ષામાં ગમે તે પાંચ)</span>
+      <span class="sec-marks">કુલ 5 ગુણ (1 × 5)</span>
+    </div>
+
+    <article class="q-card">
+      <div class="q-head short">
+        <div>
+          <div class="q-badge">પ્રશ્ન 3 · Short Questions</div>
+          <h2 class="font-bold text-base mt-0.5">ક્રમ 1 થી 6 — ટૂંકા અને સચોટ જવાબો</h2>
+        </div>
+        <span class="marks-pill">[1 ગુણ દરેક]</span>
+      </div>
+      <div class="p-3 sm:p-4">
+        <div class="tbl-wrap">
+          <table class="study-table">
+            <thead>
+              <tr>
+                <th style="width: 56px;">ક્રમ</th>
+                <th class="left" style="width: 42%;">પ્રશ્ન</th>
+                <th class="left">ટૂંકો અને સચોટ જવાબ (1 ગુણ)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>(1)</strong></td>
+                <td class="left">NAND Gateના સમતુલ્ય Gateનું નામ લખો.</td>
+                <td class="left"><strong>Bubbled OR Gate</strong> (Negative-OR Gate, De'Morgan મુજબ <span class="overline">A</span> + <span class="overline">B</span>).</td>
+              </tr>
+              <tr>
+                <td><strong>(2)</strong></td>
+                <td class="left">Nibble એટલે શું?</td>
+                <td class="left"><strong>4 Binary Bits</strong> ના સમૂહને એક <strong>Nibble</strong> કહેવામાં આવે છે (1 Nibble = ½ Byte).</td>
+              </tr>
+              <tr>
+                <td><strong>(3)</strong></td>
+                <td class="left">આઠ digitનાં Binary numberના બધા જ digits (1) હોય તો તેનું Decimal લખો.</td>
+                <td class="left"><span class="mono">(11111111)<sub>2</sub> = 2<sup>8</sup> − 1 = 256 − 1 = <strong>(255)<sub>10</sub></strong>.</span></td>
+              </tr>
+              <tr>
+                <td><strong>(4)</strong></td>
+                <td class="left">ASCII Codeનું આખું નામ લખો.</td>
+                <td class="left"><strong>American Standard Code for Information Interchange.</strong></td>
+              </tr>
+              <tr>
+                <td><strong>(5)</strong></td>
+                <td class="left">Hexadecimal Odometerમાં 00FFનો (પછીનો) number લખો.</td>
+                <td class="left"><strong class="mono">0100<sub>16</sub></strong> (00FF પછી આવતો ક્રમ; અને 00FF નું દશાંશ મૂલ્ય <strong>255<sub>10</sub></strong> છે).</td>
+              </tr>
+              <tr>
+                <td><strong>(6)</strong></td>
+                <td class="left">Grey Code 101011નો Binary Code લખો.</td>
+                <td class="left">
+                  <strong class="mono">(110010)<sub>2</sub></strong><br />
+                  <span class="mono text-xs">B<sub>5</sub>=1, B<sub>4</sub>=1⊕0=1, B<sub>3</sub>=1⊕1=0, B<sub>2</sub>=0⊕0=0, B<sub>1</sub>=0⊕1=1, B<sub>0</sub>=1⊕1=0</span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </article>
+
+    <!-- Footer -->
+    <footer class="text-center text-xs text-slate-500 dark:text-slate-400 pt-2">
+      BS23MD2PH1 : Digital Electronics (JA-442017-G) · B.Sc. Sem.-II Answer Key · Complete 5 Pages
+    </footer>
+  </main>
+
+  <script>
+    const THEME_KEY = 'daxesh_bsc_study_theme';
+    const FONT_KEY = 'daxesh_studyhub_note_font';
+    const isAndroidApp = typeof window.StudyHubAndroid === 'object' && window.StudyHubAndroid !== null;
+    function syncAndroidTheme(isDark) {
+      if (isAndroidApp && typeof window.StudyHubAndroid.setTheme === 'function') {
+        try { window.StudyHubAndroid.setTheme(!!isDark); } catch (e) {}
+      }
+    }
+    function initTheme() {
+      let isDark = false;
+      try {
+        if (localStorage.getItem(THEME_KEY) === 'dark') {
+          document.documentElement.classList.add('dark');
+          document.getElementById('themeIcon').textContent = '☀️';
+          isDark = true;
+        }
+      } catch (e) {}
+      syncAndroidTheme(isDark);
+    }
+    document.getElementById('themeBtn').addEventListener('click', () => {
+      const isDark = document.documentElement.classList.toggle('dark');
+      document.getElementById('themeIcon').textContent = isDark ? '☀️' : '🌙';
+      try { localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light'); } catch (e) {}
+      syncAndroidTheme(isDark);
+    });
+    let fontSize = 15;
+    try { const s = parseInt(localStorage.getItem(FONT_KEY) || '15', 10); if (s >= 12 && s <= 22) fontSize = s; } catch (e) {}
+    function applyFontSize() {
+      document.documentElement.style.setProperty('--note-scale', fontSize + 'px');
+      try { localStorage.setItem(FONT_KEY, String(fontSize)); } catch (e) {}
+    }
+    document.getElementById('fontMinusBtn').addEventListener('click', () => { fontSize = Math.max(12, fontSize - 1); applyFontSize(); });
+    document.getElementById('fontPlusBtn').addEventListener('click', () => { fontSize = Math.min(22, fontSize + 1); applyFontSize(); });
+    function goBack() { location.href = './index.html#sem2'; }
+    document.getElementById('backHomeBtn').addEventListener('click', goBack);
+    window.__studyHubHandleBack = function() { goBack(); return true; };
+    initTheme();
+    applyFontSize();
+  </script>
+</body>
+</html>

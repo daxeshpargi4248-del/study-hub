@@ -460,7 +460,6 @@
     let activeBlob = null;
     let activeBlobUrl = null;
     let activeBlobMeta = null;
-    let activeBuiltInPdf = null;
 
     function revokeActiveBlob() {
       if (activeBlobUrl) {
@@ -469,7 +468,6 @@
       }
       activeBlob = null;
       activeBlobMeta = null;
-      activeBuiltInPdf = null;
       const frame = document.getElementById('rPreviewFrame');
       const img = document.getElementById('rPreviewImg');
       if (frame) { frame.src = 'about:blank'; frame.classList.add('hidden'); }
@@ -528,18 +526,16 @@
         id: 's2-ak1', sem: 'sem2', type: 'Answer Key', subject: 'Digital Electronics',
         title: 'BS23MD2PH1 — Digital Electronics Answer Key (Gujarati)',
         url: '',
-        builtInPdf: './pdfs/BS23MD2PH1DigitalElectronicsAnswerKeyGujarati.pdf',
-        builtInPdfSize: 419507,
-        note: 'Paper Code: JA-442017-G | March 2026 | Time: 1 Hour | Total Marks: 25 | 5 Pages (Offline PDF)\n\nComplete Gujarati answer key with logic gate diagrams, truth tables, De’Morgan’s theorem, SOP method, number system conversions & short answers.',
+        builtInPage: './sem2_ak_digital_electronics.html',
+        note: 'Paper Code: JA-442017-G | March 2026 | Time: 1 Hour | Total Marks: 25\n\nBuilt-in full offline answer key (Gujarati) with logic gate SVGs, circuit diagram for Y = (Ā+B+C)·(D+Ē+F), De’Morgan proof, SOP method, number conversions & short answers.',
         done: false
       },
       {
         id: 's2-ak2', sem: 'sem2', type: 'Answer Key', subject: 'Instrumentation',
         title: 'BSC23SE201 — Instrumentation Answer Key (Gujarati)',
         url: '',
-        builtInPdf: './pdfs/BSC23SE201InstrumentationAnswerKeyGujarati.pdf',
-        builtInPdfSize: 414845,
-        note: 'Paper Code: JA-442020-G | April 2026 | Time: 1 Hour | Total Marks: 25 | 6 Pages (Offline PDF)\n\nComplete Gujarati answer key with labeled Vernier Callipers, Screw Gauge, Travelling Microscope & Spectrometer diagrams and short answers.',
+        builtInPage: './sem2_ak_instrumentation.html',
+        note: 'Paper Code: JA-442020-G | April 2026 | Time: 1 Hour | Total Marks: 25\n\nBuilt-in full offline answer key (Gujarati) with labeled Vernier Callipers, Screw Gauge, Travelling Microscope & Spectrometer SVGs, procedures, LC formulas & short answers.',
         done: false
       },
       // Sem 3
@@ -579,18 +575,16 @@
         id: 's3-ak1', sem: 'sem3', type: 'Answer Key', subject: 'Organic Chemistry',
         title: 'BS23MJ3CH1 — Organic Chemistry Answer Key (Gujarati)',
         url: '',
-        builtInPdf: './pdfs/BS23MJ3CH1OrganicChemistryAnswerKeyGujarati.pdf',
-        builtInPdfSize: 570278,
-        note: 'Paper Code: RD-443010-G | December 2025 | Time: 2 Hours | Total Marks: 50 | 7 Pages (Offline PDF)\n\nComplete Gujarati answer key covering Q1–Q4 (main & OR questions, chemical reactions & structures) and all 10 short questions in Q5.',
+        builtInPage: './sem3_ak_organic.html',
+        note: 'Paper Code: RD-443010-G | December 2025 | Time: 2 Hours | Total Marks: 50\n\nBuilt-in full offline answer key (Gujarati) covering Q1–Q4 (main & OR options, 25 inline chemical ring/reaction SVGs) and all 10 short questions in Q5.',
         done: false
       },
       {
         id: 's3-ak2', sem: 'sem3', type: 'Answer Key', subject: 'Physical Chemistry',
         title: 'BS23MJ3CH2 — Physical Chemistry Answer Key (Gujarati)',
         url: '',
-        builtInPdf: './pdfs/BS23MJ3CH2PhysicalChemistryAnswerKeyGujarati.pdf',
-        builtInPdfSize: 471305,
-        note: 'Paper Code: RD-443011-G | December 2025 | Time: 2 Hours | Total Marks: 50 | 5 Pages (Offline PDF)\n\nComplete Gujarati answer key covering Q1–Q4 (derivations, equations, diagrams & OR questions) and all 10 short questions in Q5.',
+        builtInPage: './sem3_ak_physical.html',
+        note: 'Paper Code: RD-443011-G | December 2025 | Time: 2 Hours | Total Marks: 50\n\nBuilt-in full offline answer key (Gujarati) covering Q1–Q4 (main & OR options, derivations, Langmuir isotherm & SHE SVGs) and all 10 short questions in Q5.',
         done: false
       },
       // Sem 4
@@ -622,9 +616,8 @@
         id: 's4-ak1', sem: 'sem4', type: 'Answer Key', subject: 'Analytical Chemistry',
         title: 'BS23MJ4CH2 — Analytical Chemistry Answer Key (Gujarati)',
         url: '',
-        builtInPdf: './pdfs/BS23MJ4CH2AnalyticalChemistryAnswerKeyGujarati.pdf',
-        builtInPdfSize: 651895,
-        note: 'Paper Code: JA-444004-G | March 2026 | Time: 2 Hours | Total Marks: 50 | 6 Pages (Offline PDF)\n\nComplete Gujarati answer key covering Q1–Q4 (main & OR questions, titration calculations & tests) and all 10 short questions in Q5.',
+        builtInPage: './sem4_ak_analytical.html',
+        note: 'Paper Code: JA-444004-G | March 2026 | Time: 2 Hours | Total Marks: 50\n\nBuilt-in full offline answer key (Gujarati) covering Q1–Q4 (main & OR options, titration curves, DMG structure & gravimetry flowchart SVGs) and all 10 short questions in Q5.',
         done: false
       },
       // Sem 6
@@ -713,9 +706,11 @@
                 parsed.push({ ...def });
               } else {
                 if (def.builtInPage && !existing.builtInPage) existing.builtInPage = def.builtInPage;
-                if (def.builtInPdf && !existing.builtInPdf) {
-                  existing.builtInPdf = def.builtInPdf;
-                  existing.builtInPdfSize = def.builtInPdfSize;
+                if (existing.builtInPdf && def.builtInPage) {
+                  delete existing.builtInPdf;
+                  delete existing.builtInPdfSize;
+                  existing.builtInPage = def.builtInPage;
+                  existing.note = def.note;
                 }
                 if (['s3-1', 's3-2', 's4-1'].includes(bid) && (!existing.note || existing.note.startsWith('Total Marks:'))) {
                   existing.note = def.note;
@@ -873,8 +868,7 @@
               <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${ts.cls}">${ts.emoji} ${esc(item.type)}</span>
               ${item.subject ? `<span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">${esc(item.subject)}</span>` : ''}
               ${showSemBadge && sem ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-900 text-white dark:bg-white dark:text-slate-900">${sem.code}</span>` : ''}
-              ${item.builtInPage ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-teal-100 text-teal-800 dark:bg-teal-950 dark:text-teal-300">${item.type === 'Question Paper' ? '📋 Offline Paper' : '📖 Full Notes'}</span>` : ''}
-              ${item.builtInPdf ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-cyan-100 text-cyan-800 dark:bg-cyan-950 dark:text-cyan-300">📎 Offline PDF</span>` : ''}
+              ${item.builtInPage ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${item.type === 'Answer Key' ? 'bg-cyan-100 text-cyan-800 dark:bg-cyan-950 dark:text-cyan-300' : 'bg-teal-100 text-teal-800 dark:bg-teal-950 dark:text-teal-300'}">${item.type === 'Question Paper' ? '📋 Offline Paper' : (item.type === 'Answer Key' ? '✅ Offline Key' : '📖 Full Notes')}</span>` : ''}
               ${item.fileMeta ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">📎 ${item.fileMeta.name.toLowerCase().endsWith('.pdf') ? 'PDF' : 'File'}</span>` : ''}
             </div>
           </div>
@@ -884,7 +878,7 @@
           </button>
           <div class="mt-auto pt-2.5 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2">
             <div class="flex items-center gap-2">
-              <button data-read-id="${item.id}" class="text-xs font-semibold text-emerald-700 dark:text-emerald-400 hover:underline">${item.builtInPage ? (item.type === 'Question Paper' ? 'Open Paper →' : 'Open Notes →') : (item.builtInPdf ? 'Open PDF →' : (item.fileMeta ? (item.fileMeta.name.toLowerCase().endsWith('.pdf') ? 'Open PDF' : 'Open File') : 'Open'))}</button>
+              <button data-read-id="${item.id}" class="text-xs font-semibold text-emerald-700 dark:text-emerald-400 hover:underline">${item.builtInPage ? (item.type === 'Question Paper' ? 'Open Paper →' : (item.type === 'Answer Key' ? 'Open Key →' : 'Open Notes →')) : (item.fileMeta ? (item.fileMeta.name.toLowerCase().endsWith('.pdf') ? 'Open PDF' : 'Open File') : 'Open')}</button>
               ${item.url ? `<a href="${esc(item.url)}" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline">Link ↗</a>` : ''}
             </div>
             <div class="flex items-center gap-2">
@@ -1111,21 +1105,7 @@
 
       document.getElementById('readModal').classList.remove('hidden');
 
-      if (item.builtInPdf) {
-        const pdfName = item.builtInPdf.split('/').pop() || 'answer-key.pdf';
-        activeBuiltInPdf = { path: item.builtInPdf, name: pdfName };
-        fileWrap.classList.remove('hidden');
-        document.getElementById('rFileName').textContent = pdfName;
-        document.getElementById('rFileSize').textContent = formatBytes(item.builtInPdfSize || 0);
-        const dl = document.getElementById('rDownloadFileBtn');
-        dl.href = item.builtInPdf;
-        dl.download = pdfName;
-        fileActions.classList.remove('hidden');
-        if (!isAndroidApp) {
-          previewToggleBtn.classList.remove('hidden');
-          previewToggleBtn.textContent = 'Preview PDF Here';
-        }
-      } else if (item.fileMeta) {
+      if (item.fileMeta) {
         fileWrap.classList.remove('hidden');
         document.getElementById('rFileName').textContent = item.fileMeta.name;
         document.getElementById('rFileSize').textContent = formatBytes(item.fileMeta.size);
@@ -1161,17 +1141,6 @@
     }
 
     document.getElementById('rOpenFileBtn').addEventListener('click', async () => {
-      if (activeBuiltInPdf) {
-        if (isAndroidApp && typeof window.StudyHubAndroid.openAssetPdf === 'function') {
-          window.StudyHubAndroid.openAssetPdf(activeBuiltInPdf.path, activeBuiltInPdf.name);
-          return;
-        }
-        const win = window.open(activeBuiltInPdf.path, '_blank', 'noopener,noreferrer');
-        if (!win) {
-          document.getElementById('rDownloadFileBtn').click();
-        }
-        return;
-      }
       if (isAndroidApp && activeBlob && activeBlobMeta) {
         try {
           const b64 = await blobToBase64(activeBlob);
@@ -1190,13 +1159,6 @@
     });
 
     document.getElementById('rDownloadFileBtn').addEventListener('click', async e => {
-      if (activeBuiltInPdf) {
-        if (isAndroidApp && typeof window.StudyHubAndroid.downloadAssetPdf === 'function') {
-          e.preventDefault();
-          window.StudyHubAndroid.downloadAssetPdf(activeBuiltInPdf.path, activeBuiltInPdf.name);
-        }
-        return;
-      }
       if (isAndroidApp && activeBlob && activeBlobMeta) {
         e.preventDefault();
         try {
@@ -1210,14 +1172,15 @@
     });
 
     document.getElementById('rPreviewToggleBtn').addEventListener('click', () => {
-      const targetUrl = activeBuiltInPdf ? activeBuiltInPdf.path : activeBlobUrl;
-      if (!targetUrl) return;
+      if (!activeBlobUrl || !activeBlobMeta) return;
       const wrap = document.getElementById('rPreviewWrap');
       const frame = document.getElementById('rPreviewFrame');
       const img = document.getElementById('rPreviewImg');
       const hint = document.getElementById('rPreviewHint');
       const btn = document.getElementById('rPreviewToggleBtn');
-      const isPdf = !!activeBuiltInPdf || (((activeBlobMeta?.type || '').toLowerCase().includes('pdf')) || ((activeBlobMeta?.name || '').toLowerCase().endsWith('.pdf')));
+      const mime = (activeBlobMeta.type || '').toLowerCase();
+      const nameLower = (activeBlobMeta.name || '').toLowerCase();
+      const isPdf = mime.includes('pdf') || nameLower.endsWith('.pdf');
 
       if (!wrap.classList.contains('hidden')) {
         wrap.classList.add('hidden');
@@ -1230,13 +1193,13 @@
       wrap.classList.remove('hidden');
       if (isPdf) {
         img.classList.add('hidden');
-        frame.src = targetUrl;
+        frame.src = activeBlobUrl;
         frame.classList.remove('hidden');
         hint.classList.remove('hidden');
         btn.textContent = 'Hide Preview';
       } else {
         frame.classList.add('hidden');
-        img.src = targetUrl;
+        img.src = activeBlobUrl;
         img.classList.remove('hidden');
         hint.classList.add('hidden');
         btn.textContent = 'Hide Preview';
@@ -1539,14 +1502,14 @@
 
       // Update version badge + hide APK-only GitHub manifest URL input on the web PWA
       const badge = document.getElementById('appVersionBadge');
-      if (badge) badge.textContent = 'Web v1.0.10';
+      if (badge) badge.textContent = 'Web v1.0.11';
       if (!isAndroidApk) {
         const updSec = document.getElementById('updateSection');
         if (updSec) {
           updSec.innerHTML =
             '<div class="flex items-center justify-between gap-2">' +
               '<h4 class="font-bold text-sm text-slate-900 dark:text-white">Offline Web App (PWA)</h4>' +
-              '<span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-300">v1.0.10</span>' +
+              '<span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-300">v1.0.11</span>' +
             '</div>' +
             '<p class="text-xs text-slate-600 dark:text-slate-400">All notes and question papers are cached automatically for offline use. Updates apply silently whenever you open Study Hub online.</p>' +
             '<div class="flex flex-wrap gap-2">' +
@@ -1566,7 +1529,7 @@
                     reg.waiting.postMessage({ type: 'SKIP_WAITING' });
                     st.textContent = 'Updating to latest version...';
                   } else {
-                    st.textContent = 'You are on the latest version (v1.0.10).';
+                    st.textContent = 'You are on the latest version (v1.0.11).';
                   }
                   return;
                 }

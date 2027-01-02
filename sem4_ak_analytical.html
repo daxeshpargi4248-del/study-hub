@@ -1,0 +1,1319 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BS23MJ4CH2 : Analytical Chemistry — Answer Key (March 2026)</title>
+  <meta name="theme-color" content="#047857" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Study Hub" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/png" href="./icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+  <link rel="stylesheet" href="./tailwind.css">
+  <style>
+    @font-face {
+      font-family: 'Inter';
+      font-style: normal;
+      font-weight: 400 800;
+      font-display: swap;
+      src: url('./inter-latin.woff2') format('woff2');
+    }
+    * { box-sizing: border-box; font-family: 'Inter', 'Noto Sans Gujarati', system-ui, -apple-system, sans-serif; }
+    html { scroll-behavior: smooth; }
+    html.dark { background-color: #0b1120; }
+    body { margin: 0; transition: background-color 0.2s ease, color 0.2s ease; -webkit-tap-highlight-color: transparent; overscroll-behavior-y: none; }
+    .dark body { background-color: #0b1120; color: #e2e8f0; }
+    .hide-scrollbar::-webkit-scrollbar { display: none; }
+    .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .note-prose { font-size: var(--note-scale, 15px); line-height: 1.72; }
+
+    .hero-violet {
+      background: linear-gradient(135deg, #6d28d9 0%, #6b21a8 52%, #0f172a 100%);
+    }
+
+    .sec-banner {
+      background: linear-gradient(90deg, #5b21b6 0%, #7c3aed 100%);
+      color: #fff;
+      border-radius: 14px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 2px 10px rgba(91, 33, 182, 0.16);
+    }
+    .sec-banner .sec-marks {
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 11px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .or-divider {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 6px 0;
+    }
+    .or-divider::before, .or-divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: #cbd5e1;
+    }
+    .dark .or-divider::before, .dark .or-divider::after {
+      background: #334155;
+    }
+    .or-pill {
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fcd34d;
+      border-radius: 999px;
+      padding: 3px 14px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+    }
+    .dark .or-pill {
+      background: rgba(120, 53, 15, 0.45);
+      color: #fde68a;
+      border-color: rgba(245, 158, 11, 0.45);
+    }
+
+    .q-card {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+    .dark .q-card { background: #0f172a; border-color: #1e293b; }
+    .q-head { background: #6d28d9; color: #fff; padding: 10px 14px; }
+    .q-head.or-head { background: #7e22ce; }
+    .q-head.short { background: #b45309; }
+    .q-badge { font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; opacity: 0.92; }
+
+    .note-box {
+      background: #f5f3ff;
+      border: 1px solid #ddd6fe;
+      border-left: 4px solid #7c3aed;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 0.9em;
+      color: #4c1d95;
+    }
+    .dark .note-box {
+      background: rgba(91, 33, 182, 0.22);
+      border-color: rgba(167, 139, 250, 0.35);
+      border-left-color: #a78bfa;
+      color: #ddd6fe;
+    }
+
+    .eq-box {
+      background: #f5f3ff;
+      border: 1px solid #c4b5fd;
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin: 8px 0;
+      color: #4c1d95;
+      font-weight: 700;
+      text-align: center;
+      overflow-x: auto;
+      font-size: 0.92em;
+      line-height: 1.6;
+    }
+    .dark .eq-box {
+      background: rgba(76, 29, 149, 0.32);
+      border-color: rgba(167, 139, 250, 0.4);
+      color: #ede9fe;
+    }
+
+    .calc-box {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-left: 4px solid #f59e0b;
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin: 8px 0;
+      font-size: 0.9em;
+      color: #78350f;
+      overflow-x: auto;
+      line-height: 1.6;
+    }
+    .dark .calc-box {
+      background: rgba(120, 53, 15, 0.3);
+      border-color: rgba(245, 158, 11, 0.42);
+      border-left-color: #fbbf24;
+      color: #fef3c7;
+    }
+
+    .info-box {
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      border-left: 4px solid #059669;
+      border-radius: 10px;
+      padding: 9px 12px;
+      margin: 8px 0;
+      font-size: 0.9em;
+      color: #064e3b;
+    }
+    .dark .info-box {
+      background: rgba(6, 78, 59, 0.28);
+      border-color: rgba(52, 211, 153, 0.35);
+      border-left-color: #34d399;
+      color: #d1fae5;
+    }
+
+    .sub-heading {
+      font-weight: 800;
+      color: #5b21b6;
+      font-size: 0.95em;
+      margin-top: 8px;
+      margin-bottom: 4px;
+    }
+    .dark .sub-heading { color: #c4b5fd; }
+
+    .diagram-box {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 12px 10px 10px;
+      margin: 10px 0;
+      overflow-x: auto;
+    }
+    .dark .diagram-box {
+      background: rgba(30, 41, 59, 0.55);
+      border-color: #334155;
+    }
+    .diagram-caption {
+      text-align: center;
+      font-size: 0.8em;
+      font-weight: 700;
+      color: #475569;
+      margin-top: 6px;
+    }
+    .dark .diagram-caption { color: #cbd5e1; }
+    .diagram-tag {
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #6d28d9;
+      margin-bottom: 6px;
+      text-align: center;
+    }
+    .dark .diagram-tag { color: #c4b5fd; }
+
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: 10px;
+      border: 1px solid #e2e8f0;
+      margin: 8px 0;
+    }
+    .dark .table-wrap { border-color: #334155; }
+    table.study-table { width: 100%; border-collapse: collapse; font-size: 0.88em; }
+    table.study-table th {
+      background: #5b21b6;
+      color: #fff;
+      text-align: left;
+      padding: 9px 10px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    table.study-table td {
+      padding: 8px 10px;
+      border-bottom: 1px solid #e2e8f0;
+      vertical-align: top;
+    }
+    .dark table.study-table td { border-bottom-color: #334155; }
+    table.study-table tr:nth-child(even) td { background: #f8fafc; }
+    .dark table.study-table tr:nth-child(even) td { background: rgba(30, 41, 59, 0.5); }
+    table.study-table tr:last-child td { border-bottom: none; }
+    table.study-table tr.row-hl td {
+      background: #f5f3ff !important;
+      font-weight: 700;
+      color: #4c1d95;
+    }
+    .dark table.study-table tr.row-hl td {
+      background: rgba(109, 40, 217, 0.25) !important;
+      color: #ede9fe;
+    }
+    table.study-table.q5-table th { background: #92400e; }
+
+    .unit-anchor { scroll-margin-top: 118px; }
+    .toc-chip {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      text-decoration: none;
+      color: inherit;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+    .toc-chip:hover { border-color: #7c3aed; }
+    .dark .toc-chip { background: rgba(30, 41, 59, 0.6); border-color: #334155; }
+    .dark .toc-chip:hover { border-color: #a78bfa; }
+
+    .pill-nav {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+      text-decoration: none;
+      background: #f1f5f9;
+      color: #334155;
+    }
+    .dark .pill-nav { background: #1e293b; color: #e2e8f0; }
+    .pill-nav.violet { background: #ede9fe; color: #5b21b6; }
+    .dark .pill-nav.violet { background: rgba(91, 33, 182, 0.45); color: #ddd6fe; }
+    .pill-nav.amber { background: #fef3c7; color: #92400e; }
+    .dark .pill-nav.amber { background: rgba(146, 64, 14, 0.4); color: #fde68a; }
+
+    /* Responsive SVG styling with light/dark mode tokens */
+    svg.diagram { display: block; width: 100%; height: auto; }
+    svg.diagram text { font-family: 'Inter', 'Noto Sans Gujarati', system-ui, sans-serif; }
+
+    svg.diagram .ax { stroke: #334155; stroke-width: 1.8; fill: none; }
+    svg.diagram .grid { stroke: #e2e8f0; stroke-width: 1; fill: none; }
+    svg.diagram .guide { stroke: #64748b; stroke-width: 1.3; stroke-dasharray: 5 4; fill: none; }
+    svg.diagram .lbl { fill: #0f172a; }
+    svg.diagram .lbl-muted { fill: #475569; }
+    svg.diagram .curve-main { stroke: #6d28d9; stroke-width: 3; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    svg.diagram .curve-redox { stroke: #0d9488; stroke-width: 3; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    svg.diagram .band-ph { fill: #fce7f3; opacity: 0.92; }
+    svg.diagram .band-ph-lbl { fill: #9d174d; }
+    svg.diagram .band-mo { fill: #fef3c7; opacity: 0.92; }
+    svg.diagram .band-mo-lbl { fill: #92400e; }
+    svg.diagram .eq-dot { fill: #ea580c; stroke: #ffffff; stroke-width: 2; }
+    svg.diagram .eq-lbl { fill: #c2410c; }
+    svg.diagram .node-v { fill: #f5f3ff; stroke: #7c3aed; stroke-width: 1.6; }
+    svg.diagram .node-a { fill: #fff7ed; stroke: #ea580c; stroke-width: 1.6; }
+    svg.diagram .node-t { fill: #ecfdf5; stroke: #059669; stroke-width: 1.6; }
+    svg.diagram .node-b { fill: #eff6ff; stroke: #2563eb; stroke-width: 1.6; }
+    svg.diagram .node-txt { fill: #1e293b; }
+    svg.diagram .node-txt-v { fill: #5b21b6; }
+    svg.diagram .node-txt-a { fill: #9a3412; }
+    svg.diagram .node-txt-t { fill: #065f46; }
+    svg.diagram .bond { stroke: #1e293b; stroke-width: 2; stroke-linecap: round; }
+    svg.diagram .atom-n { fill: #1d4ed8; }
+    svg.diagram .atom-o { fill: #dc2626; }
+    svg.diagram .atom-c { fill: #0f172a; }
+    svg.diagram .arrow-line { stroke: #6d28d9; stroke-width: 2; fill: none; }
+    svg.diagram .arrow-head { fill: #6d28d9; }
+
+    .dark svg.diagram .ax { stroke: #94a3b8; }
+    .dark svg.diagram .grid { stroke: #334155; }
+    .dark svg.diagram .guide { stroke: #94a3b8; }
+    .dark svg.diagram .lbl { fill: #f1f5f9; }
+    .dark svg.diagram .lbl-muted { fill: #cbd5e1; }
+    .dark svg.diagram .curve-main { stroke: #a78bfa; }
+    .dark svg.diagram .curve-redox { stroke: #2dd4bf; }
+    .dark svg.diagram .band-ph { fill: #831843; opacity: 0.42; }
+    .dark svg.diagram .band-ph-lbl { fill: #f9a8d4; }
+    .dark svg.diagram .band-mo { fill: #78350f; opacity: 0.45; }
+    .dark svg.diagram .band-mo-lbl { fill: #fcd34d; }
+    .dark svg.diagram .eq-dot { fill: #fb923c; stroke: #0f172a; }
+    .dark svg.diagram .eq-lbl { fill: #fdba74; }
+    .dark svg.diagram .node-v { fill: #2e1065; stroke: #a78bfa; }
+    .dark svg.diagram .node-a { fill: #431407; stroke: #fb923c; }
+    .dark svg.diagram .node-t { fill: #064e3b; stroke: #34d399; }
+    .dark svg.diagram .node-b { fill: #172554; stroke: #60a5fa; }
+    .dark svg.diagram .node-txt { fill: #f1f5f9; }
+    .dark svg.diagram .node-txt-v { fill: #ddd6fe; }
+    .dark svg.diagram .node-txt-a { fill: #fed7aa; }
+    .dark svg.diagram .node-txt-t { fill: #a7f3d0; }
+    .dark svg.diagram .bond { stroke: #cbd5e1; }
+    .dark svg.diagram .atom-n { fill: #60a5fa; }
+    .dark svg.diagram .atom-o { fill: #f87171; }
+    .dark svg.diagram .atom-c { fill: #f1f5f9; }
+    .dark svg.diagram .arrow-line { stroke: #a78bfa; }
+    .dark svg.diagram .arrow-head { fill: #a78bfa; }
+
+    .badge-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 22px;
+      height: 22px;
+      padding: 0 6px;
+      border-radius: 6px;
+      background: #ede9fe;
+      color: #5b21b6;
+      font-size: 12px;
+      font-weight: 800;
+      margin-right: 6px;
+      flex-shrink: 0;
+    }
+    .dark .badge-num { background: rgba(109, 40, 217, 0.38); color: #ddd6fe; }
+
+    .badge-num.amber { background: #fef3c7; color: #92400e; }
+    .dark .badge-num.amber { background: rgba(146, 64, 14, 0.42); color: #fde68a; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen antialiased">
+  <header class="sticky top-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-3xl mx-auto px-3 sm:px-5 h-14 flex items-center justify-between gap-2">
+      <button id="backHomeBtn" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-100 transition shrink-0">← Sem 4</button>
+      <div class="min-w-0 text-center">
+        <div class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white truncate">BS23MJ4CH2 · Analytical Chem</div>
+        <div class="text-[10px] text-slate-500 dark:text-slate-400 truncate">March 2026 Answer Key · Gujarati</div>
+      </div>
+      <div class="flex items-center gap-1 shrink-0">
+        <button id="fontMinusBtn" class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-bold" aria-label="Decrease font size">A-</button>
+        <button id="fontPlusBtn" class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-bold" aria-label="Increase font size">A+</button>
+        <button id="themeBtn" class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-sm flex items-center justify-center" aria-label="Toggle theme"><span id="themeIcon">🌙</span></button>
+      </div>
+    </div>
+    <div class="max-w-3xl mx-auto px-3 sm:px-5 pb-2 flex items-center gap-1.5 overflow-x-auto hide-scrollbar">
+      <a href="#toc" class="pill-nav">Overview</a>
+      <a href="#q1" class="pill-nav violet">Q1 · કદમાપક / CHO</a>
+      <a href="#q1or" class="pill-nav violet">Q1 OR · 3-B / NH₂</a>
+      <a href="#q2" class="pill-nav violet">Q2 · દ્રશ્ય / રેડોક્સ</a>
+      <a href="#q2or" class="pill-nav violet">Q2 OR · વક્ર / I₂</a>
+      <a href="#q3" class="pill-nav violet">Q3 · EBT / EDTA</a>
+      <a href="#q3or" class="pill-nav violet">Q3 OR · pH / પાણી</a>
+      <a href="#q4" class="pill-nav violet">Q4 · ભારમાપક</a>
+      <a href="#q4or" class="pill-nav violet">Q4 OR · કલિલ / DMG</a>
+      <a href="#q5" class="pill-nav amber">Q5 · 10 ટૂંકા</a>
+    </div>
+  </header>
+
+  <main class="max-w-3xl mx-auto px-4 sm:px-5 py-5 pb-16 space-y-5 note-prose">
+    <!-- Hero Banner -->
+    <section class="rounded-2xl p-5 sm:p-6 text-white shadow-sm bg-gradient-to-br from-violet-700 via-purple-800 to-slate-900 hero-violet">
+      <div class="text-[10px] sm:text-[11px] font-bold uppercase tracking-widest text-violet-100/90 mb-2">B.Sc. (Sem.-IV) Examination — March 2026 | JA-444004-G | New Course</div>
+      <h1 class="text-2xl sm:text-3xl font-extrabold leading-tight">BS23MJ4CH2 : Analytical Chemistry</h1>
+      <p class="text-xs sm:text-sm text-violet-50/95 mt-2 leading-relaxed">સંપૂર્ણ ઉત્તરવહી ગુજરાતીમાં — તમારા અસાઈનમેન્ટ આધારિત &nbsp;|&nbsp; સમય : 2 કલાક &nbsp;|&nbsp; કુલ ગુણ : 50</p>
+      <div class="mt-3 flex flex-wrap gap-2 text-[11px] font-bold">
+        <span class="px-2.5 py-1 rounded-full bg-white/15 border border-white/25">Q1–Q4 (Main + OR)</span>
+        <span class="px-2.5 py-1 rounded-full bg-white/15 border border-white/25">Q5 (10 Short Answers)</span>
+        <span class="px-2.5 py-1 rounded-full bg-white/15 border border-white/25">Inline SVG Graphs &amp; Diagrams</span>
+      </div>
+    </section>
+
+    <!-- Note Box -->
+    <div class="note-box">
+      <strong>નોંધ:</strong> પ્રશ્નપત્રના દરેક વિભાગમાં મુખ્ય તથા અથવા (OR) એમ બધા જ પ્રશ્નોના ગુણ મુજબ (5 ગુણ અને 1 ગુણ) મુદ્દાસર ઉત્તરો તમારા <strong>sem4 analyticalchem.pdf</strong> અસાઈનમેન્ટના આધારે તૈયાર કરવામાં આવ્યા છે.
+    </div>
+
+    <!-- Table of Contents / Overview -->
+    <section id="toc" class="unit-anchor bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4">
+      <div class="flex items-center justify-between gap-2 mb-3">
+        <h2 class="font-extrabold text-sm sm:text-base text-slate-900 dark:text-white">પ્રશ્નપત્ર અનુક્રમણિકા (Quick Jump)</h2>
+        <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-violet-100 dark:bg-violet-950/70 text-violet-800 dark:text-violet-300">કુલ 50 ગુણ</span>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs sm:text-[13px]">
+        <a href="#q1" class="toc-chip">
+          <span class="font-extrabold text-violet-700 dark:text-violet-300">પ્રશ્ન 1 (મુખ્ય) · 10 ગુણ</span>
+          <span class="text-slate-600 dark:text-slate-300">(a) કદમાપક પૃથક્કરણના પ્રકારો · (b) –CHO કસોટી &amp; પરિમાપન</span>
+        </a>
+        <a href="#q1or" class="toc-chip">
+          <span class="font-extrabold text-purple-700 dark:text-purple-300">પ્રશ્ન 1 (OR) · 10 ગુણ</span>
+          <span class="text-slate-600 dark:text-slate-300">(a) સમૂહ 3-B સલ્ફાઈડ અલગીકરણ · (b) 1° –NH₂ કસોટી &amp; પરિમાપન</span>
+        </a>
+        <a href="#q2" class="toc-chip">
+          <span class="font-extrabold text-violet-700 dark:text-violet-300">પ્રશ્ન 2 (મુખ્ય) · 10 ગુણ</span>
+          <span class="text-slate-600 dark:text-slate-300">(a) દ્રશ્ય સૂચક પદ્ધતિ · (b) રેડોક્સ પોટેન્શિયલ પદ્ધતિ</span>
+        </a>
+        <a href="#q2or" class="toc-chip">
+          <span class="font-extrabold text-purple-700 dark:text-purple-300">પ્રશ્ન 2 (OR) · 10 ગુણ</span>
+          <span class="text-slate-600 dark:text-slate-300">(a) પ્રબળ એસિડ-બેઈઝ વક્ર &amp; કોષ્ટક · (b) આયોડી/આયોડોમેટ્રી</span>
+        </a>
+        <a href="#q3" class="toc-chip">
+          <span class="font-extrabold text-violet-700 dark:text-violet-300">પ્રશ્ન 3 (મુખ્ય) · 10 ગુણ</span>
+          <span class="text-slate-600 dark:text-slate-300">(a) મેટલોક્રોમિક સૂચક &amp; pH · (b) EDTA વૃત્તિયતા (8 ઉપાયો)</span>
+        </a>
+        <a href="#q3or" class="toc-chip">
+          <span class="font-extrabold text-purple-700 dark:text-purple-300">પ્રશ્ન 3 (OR) · 10 ગુણ</span>
+          <span class="text-slate-600 dark:text-slate-300">(a) EDTA pH નિયંત્રણ · (b) પાણીની કઠિનતા નિર્ધારણ</span>
+        </a>
+        <a href="#q4" class="toc-chip">
+          <span class="font-extrabold text-violet-700 dark:text-violet-300">પ્રશ્ન 4 (મુખ્ય) · 10 ગુણ</span>
+          <span class="text-slate-600 dark:text-slate-300">(a) ભારમાપક 5 ક્રિયાઓ · (b) Ba, Pb, SO₄²⁻, Fe અવક્ષેપન</span>
+        </a>
+        <a href="#q4or" class="toc-chip">
+          <span class="font-extrabold text-purple-700 dark:text-purple-300">પ્રશ્ન 4 (OR) · 10 ગુણ</span>
+          <span class="text-slate-600 dark:text-slate-300">(a) કલિલ &amp; સ્થાયિતા પરિબળો · (b) DMG ના ઉપયોગો</span>
+        </a>
+        <a href="#q5" class="toc-chip sm:col-span-2">
+          <span class="font-extrabold text-amber-700 dark:text-amber-300">પ્રશ્ન 5 · ટૂંકા પ્રશ્નો · 10 ગુણ (1 × 10)</span>
+          <span class="text-slate-600 dark:text-slate-300">Ksp, સમાન આયન અસર, –COOH, ઓક્સિડેશન કર્તા, રેડોક્સ, pH વક્ર, માસ્કીંગ/ડિમાસ્કીંગ, ઋણાયનો, વોન વેઈમન ગુણોત્તર, પેપ્ટાઈઝેશન</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ==================== QUESTION 1 ==================== -->
+    <div id="q1" class="unit-anchor sec-banner">
+      <div class="font-extrabold text-sm sm:text-base">પ્રશ્ન 1 : (a) અને (b) અથવા OR (a) અને (b)</div>
+      <div class="sec-marks">કુલ 10 ગુણ (5 + 5)</div>
+    </div>
+
+    <!-- Q1(a) Main -->
+    <article class="q-card">
+      <div class="q-head">
+        <div class="flex items-center justify-between gap-2">
+          <span class="q-badge">પ્રશ્ન 1 (a) · મુખ્ય</span>
+          <span class="q-badge">[5 ગુણ]</span>
+        </div>
+        <h2 class="font-bold text-base mt-0.5">કદમાપક પૃથક્કરણના પ્રકારો વિવિધ ઉદાહરણ સહિત સમજાવો.</h2>
+      </div>
+      <div class="p-4 space-y-2.5">
+        <p><strong>કદમાપક પૃથક્કરણ (Volumetric Analysis / Titrimetry)</strong> એ જાણીતી સાંદ્રતાવાળા પ્રમાણિત દ્રાવણ (Titrant) નું અજ્ઞાત સાંદ્રતાવાળા દ્રાવણ (Analyte) સાથે અનુમાપન કરી તેનું કદ માપીને પદાર્થનું પ્રમાણ શોધવાની પદ્ધતિ છે. પ્રક્રિયાના પ્રકાર મુજબ તેના મુખ્ય <strong>4 પ્રકાર</strong> છે:</p>
+
+        <ol class="space-y-2.5 pl-0 list-none">
+          <li class="flex items-start">
+            <span class="badge-num">1</span>
+            <div>
+              <strong>એસિડ-બેઈઝ / તટસ્થીકરણ અનુમાપન (Acid-Base Titration):</strong> એસિડ અને બેઈઝ વચ્ચેની પ્રક્રિયાથી ક્ષાર અને પાણી બને છે.<br />
+              <em>ઉદાહરણ:</em> HCl વિરુદ્ધ NaOH નું અનુમાપન (ફીનોલ્ફથેલીન કે મિથાઈલ ઓરેન્જ સૂચક સાથે).
+              <div class="eq-box !my-1.5">HCl + NaOH → NaCl + H<sub>2</sub>O</div>
+            </div>
+          </li>
+          <li class="flex items-start">
+            <span class="badge-num">2</span>
+            <div>
+              <strong>રેડોક્સ / ઓક્સિડેશન-રિડક્શન અનુમાપન (Redox Titration):</strong> ઈલેક્ટ્રોનની આપ-લે પર આધારિત અનુમાપન.<br />
+              <em>ઉદાહરણ:</em> KMnO<sub>4</sub> અથવા K<sub>2</sub>Cr<sub>2</sub>O<sub>7</sub> વડે Fe<sup>2+</sup> (ફેરસ) આયનનું અનુમાપન; આયોડોમેટ્રી (Na<sub>2</sub>S<sub>2</sub>O<sub>3</sub> વિરુદ્ધ I<sub>2</sub>).
+            </div>
+          </li>
+          <li class="flex items-start">
+            <span class="badge-num">3</span>
+            <div>
+              <strong>અવક્ષેપન અનુમાપન (Precipitation Titration):</strong> પ્રક્રિયા દરમિયાન અદ્રાવ્ય અવક્ષેપ બને છે.<br />
+              <em>ઉદાહરણ:</em> AgNO<sub>3</sub> વડે NaCl નું અનુમાપન (મોહરની પદ્ધતિ, K<sub>2</sub>CrO<sub>4</sub> સૂચક).
+              <div class="eq-box !my-1.5">AgNO<sub>3</sub> + NaCl → AgCl↓ + NaNO<sub>3</sub></div>
+            </div>
+          </li>
+          <li class="flex items-start">
+            <span class="badge-num">4</span>
+            <div>
+              <strong>સંકીર્ણમિતીય અનુમાપન (Complexometric Titration):</strong> ધાતુ આયન અને લિગેન્ડ (જેમ કે EDTA) વચ્ચે સ્થાયી સંકીર્ણ બને છે.<br />
+              <em>ઉદાહરણ:</em> EDTA વડે પાણીની કુલ કઠિનતા (Ca<sup>2+</sup> અને Mg<sup>2+</sup>) નું નિર્ધારણ (EBT સૂચક).
+            </div>
+          </li>
+        </ol>
+      </div>
+    </article>
+
+    <!-- Q1(b) Main -->
+    <article class="q-card">
+      <div class="q-head">
+        <div class="flex items-center justify-between gap-2">
+          <span class="q-badge">પ્રશ્ન 1 (b) · મુખ્ય</span>
+          <span class="q-badge">[5 ગુણ]</span>
+        </div>
+        <h2 class="font-bold text-base mt-0.5">આલ્ડિહાઈડ (–CHO) સમૂહની બે નિર્ણાયક કસોટી લખો અને એના પરિમાપનની રીત ગણતરી સાથે લખો.</h2>
+      </div>
+      <div class="p-4 space-y-2.5">
+        <div class="sub-heading !mt-0">–CHO સમૂહની બે નિર્ણાયક કસોટી</div>
+        <ul class="space-y-1.5 pl-4 list-disc">
+          <li><strong>1. સ્કીફ પ્રક્રિયક કસોટી (Schiff’s Test):</strong> 1 ml આપેલા પદાર્થમાં 2 ml સ્કીફ પ્રક્રિયક ઉમેરતાં <strong>મેજેન્ટા (લાલ-જાંબલી)</strong> રંગ મળે છે.</li>
+          <li><strong>2. ટોલેન્સ કસોટી (Tollens’ Test):</strong> પદાર્થમાં ટોલેન્સ પ્રક્રિયક (એમોનિયાકલ AgNO<sub>3</sub>) ઉમેરી ગરમ કરતાં ટેસ્ટ ટ્યુબની દીવાલ પર <strong>રજતદર્પણ (Silver Mirror)</strong> અથવા કાળા અવક્ષેપ મળે છે. <em>(અન્ય: ફેહલિંગ A+B થી લાલ અવક્ષેપ, 2,4-DNP થી પીળા-નારંગી અવક્ષેપ.)</em></li>
+        </ul>
+
+        <div class="sub-heading">પરિમાપનની રીત (ફોર્માલ્ડિહાઈડ — સોડિયમ હાઈપોઆયોડાઈટ પદ્ધતિ)</div>
+        <p><strong>સિદ્ધાંત:</strong> આલ્કલાઈન માધ્યમમાં ફોર્માલ્ડિહાઈડનું ઓક્સિડેશન થઈ ફોર્મિક એસિડ (સોડિયમ ફોર્મેટ) બને છે. એસિડમય કર્યા બાદ મુક્ત થતા વધારાના આયોડિનનું 0.1N Na<sub>2</sub>S<sub>2</sub>O<sub>3</sub> વડે સ્ટાર્ચ સૂચકથી અનુમાપન કરવામાં આવે છે.</p>
+
+        <div class="eq-box">
+          I<sub>2</sub> + 2NaOH → NaOI + NaI + H<sub>2</sub>O &nbsp;|&nbsp; HCHO + NaOI → HCOONa + NaI + H<sub>2</sub>O<br />
+          કુલ પ્રક્રિયા: HCHO + 3NaOH + I<sub>2</sub> → HCOONa + 2NaI + 2H<sub>2</sub>O
+        </div>
+
+        <p><strong>પદ્ધતિ:</strong> (1) 2 g ફોર્મેલિનને 250 ml પાણીમાં ઓગાળી, તેમાંથી 25 ml લઈ 250 ml સુધી મંદ કરો. (2) મંદ દ્રાવણમાંથી 25 ml લઈ તેમાં 25 ml 1N NaOH અને 50 ml પ્રમાણિત 0.1N I<sub>2</sub> ઉમેરી 15 મિનિટ રાખી મૂકો. (3) 30 ml 1N HCl ઉમેરી સ્ટાર્ચ સૂચક સાથે 0.1N Na<sub>2</sub>S<sub>2</sub>O<sub>3</sub> વડે અનુમાપન કરો (બ્યુરેટ આંક = <strong>V<sub>1</sub></strong> ml). (4) પદાર્થ લીધા સિવાય તુલનાત્મક (blank) પ્રયોગ કરો (બ્યુરેટ આંક = <strong>V<sub>2</sub></strong> ml).</p>
+
+        <div class="calc-box">
+          <strong>ગણતરી:</strong> 2000 ml 1N Na<sub>2</sub>S<sub>2</sub>O<sub>3</sub> = 30 g HCHO ⇒ <strong>1 ml 0.1N Na<sub>2</sub>S<sub>2</sub>O<sub>3</sub> = 0.0015 g HCHO</strong><br />
+          <strong>HCHO નું ટકાવાર પ્રમાણ = [(V<sub>2</sub> − V<sub>1</sub>) × 10 × N × M × 100] / (W × 2000)</strong> (જ્યાં M = અણુભાર, W = પદાર્થનું વજન g માં)
+        </div>
+      </div>
+    </article>
+
+    <!-- Q1 OR Divider -->
+    <div id="q1or" class="unit-anchor or-divider"><span class="or-pill">અથવા (OR) — પ્રશ્ન 1</span></div>
+
+    <!-- Q1(a) OR -->
+    <article class="q-card">
+      <div class="q-head or-head">
+        <div class="flex items-center justify-between gap-2">
+          <span class="q-badge">પ્રશ્ન 1 (a) · અથવા (OR)</span>
+          <span class="q-badge">[5 ગુણ]</span>
+        </div>
+        <h2 class="font-bold text-base mt-0.5">સમૂહ 3-Bનાં ધનમૂલકોનાં નામ જણાવો અને ધાતુ આયનોનું સલ્ફાઈડ રૂપે અલગીકરણ સમજાવો.</h2>
+      </div>
+      <div class="p-4 space-y-2.5">
+        <p><strong>સમૂહ 3-B (અથવા સમૂહ IV) નાં ધનમૂલકો:</strong> કોબાલ્ટ (<strong>Co<sup>2+</sup></strong>), નિકલ (<strong>Ni<sup>2+</sup></strong>), મેંગેનીઝ (<strong>Mn<sup>2+</sup></strong>) અને ઝિંક (<strong>Zn<sup>2+</sup></strong>). <em>(સમૂહ પ્રક્રિયક: NH<sub>4</sub>OH ની હાજરીમાં H<sub>2</sub>S વાયુ.)</em></p>
+
+        <div class="sub-heading">સલ્ફાઈડ રૂપે અલગીકરણનો સિદ્ધાંત (pH નિયંત્રણ)</div>
+        <p>H<sub>2</sub>S નું જલીય દ્રાવણમાં બે તબક્કામાં આયનીકરણ થાય છે:</p>
+
+        <div class="eq-box">
+          H<sub>2</sub>S ⇌ H<sup>+</sup> + HS<sup>−</sup> (K<sub>1</sub> = 1 × 10<sup>−7</sup> M) &nbsp;|&nbsp; HS<sup>−</sup> ⇌ H<sup>+</sup> + S<sup>2−</sup> (K<sub>2</sub> = 1 × 10<sup>−14</sup> M)<br />
+          K<sub>1</sub> × K<sub>2</sub> = [H<sup>+</sup>]<sup>2</sup>[S<sup>2−</sup>] / [H<sub>2</sub>S] = 1 × 10<sup>−21</sup> ⇒ [S<sup>2−</sup>] ∝ 1 / [H<sup>+</sup>]<sup>2</sup>
+        </div>
+
+        <ul class="space-y-1.5 pl-4 list-disc">
+          <li><strong>એસિડિક માધ્યમ (સમૂહ 2):</strong> HCl ઉમેરતાં [H<sup>+</sup>] વધે છે, જેથી સમાન આયન અસરને કારણે S<sup>2−</sup> ની સાંદ્રતા ખૂબ ઘટે છે. આથી માત્ર ઓછા K<sub>sp</sub> ધરાવતા સમૂહ 2 ના સલ્ફાઈડ (CuS, PbS, CdS) જ અવક્ષેપિત થાય છે; સમૂહ 3-B ના આયનો દ્રાવણમાં રહે છે.</li>
+          <li><strong>આલ્કલાઈન માધ્યમ (સમૂહ 3-B):</strong> NH<sub>4</sub>OH અને NH<sub>4</sub>Cl ઉમેરી દ્રાવણને આલ્કલાઈન કરતાં OH<sup>−</sup> આયનો H<sup>+</sup> ને તટસ્થ કરે છે, જેથી H<sub>2</sub>S નું આયનીકરણ વધે છે અને [S<sup>2−</sup>] સાંદ્રતા ખૂબ વધે છે. પરિણામે વધુ K<sub>sp</sub> ધરાવતા <strong>CoS, NiS, MnS અને ZnS</strong> ના અવક્ષેપ મળે છે અને તેમને અલગ કરી શકાય છે.</li>
+        </ul>
+
+        <!-- SVG 1: Group 2 vs 3-B Sulfide Separation Schematic -->
+        <div class="diagram-box">
+          <div class="diagram-tag">સમજૂતી આકૃતિ · pH નિયંત્રણ દ્વારા સલ્ફાઈડ અલગીકરણ</div>
+          <svg class="diagram" viewBox="0 0 600 185" role="img" aria-label="H2S pH Control Sulfide Separation">
+            <rect x="190" y="8" width="220" height="44" rx="10" class="node-v" />
+            <text x="300" y="27" text-anchor="middle" font-size="12.5" font-weight="800" class="node-txt-v">H₂S જલીય દ્રાવણ</text>
+            <text x="300" y="43" text-anchor="middle" font-size="11" font-weight="700" class="lbl-muted">[S²⁻] ∝ 1 / [H⁺]²</text>
+
+            <path d="M240 52 L145 86" class="arrow-line" />
+            <polygon points="145,86 155,87 151,78" class="arrow-head" />
+            <path d="M360 52 L455 86" class="arrow-line" />
+            <polygon points="455,86 449,78 445,87" class="arrow-head" />
+
+            <text x="168" y="67" text-anchor="middle" font-size="10.5" font-weight="700" class="node-txt-a">+ HCl (એસિડિક)</text>
+            <text x="434" y="67" text-anchor="middle" font-size="10.5" font-weight="700" class="node-txt-t">+ NH₄OH / NH₄Cl</text>
+
+            <rect x="18" y="90" width="256" height="86" rx="12" class="node-a" />
+            <text x="146" y="111" text-anchor="middle" font-size="12" font-weight="800" class="node-txt-a">સમૂહ 2 · ઓછું Ksp</text>
+            <text x="146" y="130" text-anchor="middle" font-size="11" font-weight="600" class="node-txt">[H⁺] વધુ ⇒ [S²⁻] ખૂબ ઓછું</text>
+            <text x="146" y="150" text-anchor="middle" font-size="11.5" font-weight="800" class="node-txt">અવક્ષેપ: CuS, PbS, CdS ↓</text>
+            <text x="146" y="166" text-anchor="middle" font-size="10" class="lbl-muted">(સમૂહ 3-B દ્રાવણમાં રહે છે)</text>
+
+            <rect x="326" y="90" width="256" height="86" rx="12" class="node-t" />
+            <text x="454" y="111" text-anchor="middle" font-size="12" font-weight="800" class="node-txt-t">સમૂહ 3-B (IV) · વધુ Ksp</text>
+            <text x="454" y="130" text-anchor="middle" font-size="11" font-weight="600" class="node-txt">OH⁻ + H⁺ → H₂O ⇒ [S²⁻] ખૂબ વધુ</text>
+            <text x="454" y="150" text-anchor="middle" font-size="11.5" font-weight="800" class="node-txt">અવક્ષેપ: CoS, NiS, MnS, ZnS ↓</text>
+            <text x="454" y="166" text-anchor="middle" font-size="10" class="lbl-muted">(આલ્કલાઈન માધ્યમમાં અલગ પડે છે)</text>
+          </svg>
+        </div>
+      </div>
+    </article>
+
+    <!-- Q1(b) OR -->
+    <article class="q-card">
+      <div class="q-head or-head">
+        <div class="flex items-center justify-between gap-2">
+          <span class="q-badge">પ્રશ્ન 1 (b) · અથવા (OR)</span>
+          <span class="q-badge">[5 ગુણ]</span>
+        </div>
+        <h2 class="font-bold text-base mt-0.5">1° એમાઈન (–NH<sub>2</sub>) સમૂહની બે નિર્ણાયક કસોટી લખો અને એના પરિમાપનની રીત ગણતરી સાથે લખો.</h2>
+      </div>
+      <div class="p-4 space-y-2.5">
+        <div class="sub-heading !mt-0">1° એમાઈન (–NH<sub>2</sub>) સમૂહની બે નિર્ણાયક કસોટી</div>
+        <ul class="space-y-1.5 pl-4 list-disc">
+          <li><strong>1. કાર્બિલેમાઈન કસોટી (Carbylamine Test):</strong> પ્રાથમિક એમાઈનને ક્લોરોફોર્મ (CHCl<sub>3</sub>) અને આલ્કોહોલિક KOH સાથે ગરમ કરતાં તીવ્ર અપ્રિય વાસવાળો <strong>આઈસોસાયનાઈડ</strong> બને છે.</li>
+          <li><strong>2. ડાયએઝોટાઈઝેશન / એઝો-ડાઈ કસોટી (Azo-Dye Test):</strong> ઠંડા HCl માં NaNO<sub>2</sub> ઉમેરીને તેમાં આલ્કલાઈન β-નેપ્થોલ ઉમેરતાં <strong>નારંગી-લાલ રંગના અવક્ષેપ</strong> મળે છે.</li>
+        </ul>
+
+        <div class="sub-heading">પરિમાપનની રીત (એનિલીનનું બ્રોમિનેશન પદ્ધતિ વડે પરિમાપન)</div>
+        <p><strong>સિદ્ધાંત:</strong> બ્રોમિનેટિંગ દ્રાવણ (KBr + KBrO<sub>3</sub> + HCl) માંથી Br<sub>2</sub> મુક્ત થાય છે, જે એનિલીન સાથે પ્રક્રિયા કરી <strong>2,4,6-ટ્રાયબ્રોમો એનિલીન</strong> ના પીળા અવક્ષેપ બનાવે છે. વધારાના બ્રોમિનમાં KI ઉમેરતાં મુક્ત થતા આયોડિનનું 0.1N Na<sub>2</sub>S<sub>2</sub>O<sub>3</sub> વડે સ્ટાર્ચ સૂચકથી અનુમાપન થાય છે.</p>
+
+        <div class="eq-box">
+          KBrO<sub>3</sub> + 5KBr + 6HCl → 3Br<sub>2</sub> + 6KCl + 3H<sub>2</sub>O<br />
+          C<sub>6</sub>H<sub>5</sub>NH<sub>2</sub> + 3Br<sub>2</sub> → C<sub>6</sub>H<sub>2</sub>Br<sub>3</sub>NH<sub>2</sub>↓ + 3HBr &nbsp;|&nbsp; 3Br<sub>2</sub> + 6KI → 6KBr + 3I<sub>2</sub> &nbsp;|&nbsp; 3I<sub>2</sub> + 6Na<sub>2</sub>S<sub>2</sub>O<sub>3</sub> → 3Na<sub>2</sub>S<sub>4</sub>O<sub>6</sub> + 6NaI
+        </div>
+
+        <p><strong>પદ્ધતિ:</strong> (1) <em>તુલનાત્મક પ્રયોગ:</em> 25 ml બ્રોમિનેટિંગ દ્રાવણમાં 20 ml 10% KI અને 5 ml સાંદ્ર HCl ઉમેરી સ્ટાર્ચ સાથે 0.1N Na<sub>2</sub>S<sub>2</sub>O<sub>3</sub> વડે અનુમાપન કરો (બ્યુરેટ આંક = <strong>V<sub>1</sub></strong> ml). (2) <em>એનિલીન પરિમાપન:</em> 0.2–0.3 g એનિલીનને 2–3 ml સાંદ્ર HCl માં ઓગાળી 250 ml બનાવો. તેમાંથી 25 ml લઈ 50 ml પાણી, 5 ml સાંદ્ર HCl અને બ્રોમિનેટિંગ દ્રાવણ ઉમેરો; પછી 20 ml 10% KI ઉમેરી 0.1N Na<sub>2</sub>S<sub>2</sub>O<sub>3</sub> વડે અનુમાપન કરો (બ્યુરેટ આંક = <strong>V<sub>2</sub></strong> ml).</p>
+
+        <div class="calc-box">
+          <strong>ગણતરી:</strong> 6000 ml 1N Na<sub>2</sub>S<sub>2</sub>O<sub>3</sub> = 93 g Aniline ⇒ <strong>1 ml 0.1N Na<sub>2</sub>S<sub>2</sub>O<sub>3</sub> = 0.00155 g Aniline</strong><br />
+          <strong>એનિલીનનું ટકાવાર પ્રમાણ = [(V<sub>2</sub> − V<sub>1</sub>) × 10 × N × M × 100] / (W × 6000)</strong> (જ્યાં M = 93, W = વજન g માં)
+        </div>
+      </div>
+    </article>
+
+    <!-- ==================== QUESTION 2 ==================== -->
+    <div id="q2" class="unit-anchor sec-banner">
+      <div class="font-extrabold text-sm sm:text-base">પ્રશ્ન 2 : (a) અને (b) અથવા OR (a) અને (b)</div>
+      <div class="sec-marks">કુલ 10 ગુણ (5 + 5)</div>
+    </div>
+
+    <!-- Q2(a) Main -->
+    <article class="q-card">
+      <div class="q-head">
+        <div class="flex items-center justify-between gap-2">
+          <span class="q-badge">પ્રશ્ન 2 (a) · મુખ્ય</span>
+          <span class="q-badge">[5 ગુણ]</span>
+        </div>
+        <h2 class="font-bold text-base mt-0.5">એસિડ બેઈઝ અનુમાપનના અંતિમબિંદુ શોધવાની દ્રશ્ય પદ્ધતિ જણાવો.</h2>
+      </div>
+      <div class="p-4 space-y-2.5">
+        <p>એસિડ-બેઈઝ અનુમાપનમાં અંતિમબિંદુ (End Point) ઓળખવા માટે વપરાતી <strong>દ્રશ્ય પદ્ધતિ (Visual Indicator Method)</strong> માં નિર્બળ કાર્બનિક એસિડ અથવા બેઈઝ પ્રકારના સૂચકો વપરાય છે, જેમના અવિયોજિત અણુ અને આયનના રંગ અલગ-અલગ હોય છે.</p>
+
+        <div class="sub-heading">ઓસ્વાલ્ડનો સિદ્ધાંત (ઉદાહરણ: ફીનોલ્ફથેલીન — HIn / HPh):</div>
+        <div class="eq-box">
+          HIn (રંગવિહીન) ⇌ H<sup>+</sup> + In<sup>−</sup> (ગુલાબી રંગ) &nbsp;|&nbsp; K<sub>In</sub> = [H<sup>+</sup>][In<sup>−</sup>] / [HIn]
+        </div>
+
+        <ul class="space-y-1.5 pl-4 list-disc">
+          <li><strong>એસિડિક માધ્યમમાં:</strong> દ્રાવણમાં H<sup>+</sup> આયનોની વધુ સાંદ્રતા હોવાથી સમાન આયન અસર મુજબ HIn નું આયનીકરણ દબાય છે. તેથી અવિયોજિત સ્વરૂપ (HIn) પ્રબળ રહે છે અને દ્રાવણ <strong>રંગવિહીન</strong> દેખાય છે.</li>
+          <li><strong>બેઈઝ ઉમેરતી વખતે:</strong> ઉમેરેલા OH<sup>−</sup> આયનો એસિડના બધા H<sup>+</sup> ને તટસ્થ કરી H<sub>2</sub>O બનાવે છે. સમતુલ્ય બિંદુ પછી વધારાના OH<sup>−</sup> આયનો સૂચકના H<sup>+</sup> સાથે પ્રક્રિયા કરે છે, જેથી ગુલાબી રંગના In<sup>−</sup> આયનની સાંદ્રતા વધે છે અને દ્રાવણમાં <strong>આછો ગુલાબી રંગ</strong> દેખાય છે — આ જ અંતિમબિંદુ છે.</li>
+          <li><strong>અન્ય દ્રશ્ય સૂચક:</strong> મિથાઈલ ઓરેન્જ (pH 3.1–4.4: લાલ થી પીળો).</li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- Q2(b) Main -->
+    <article class="q-card">
+      <div class="q-head">
+        <div class="flex items-center justify-between gap-2">
+          <span class="q-badge">પ્રશ્ન 2 (b) · મુખ્ય</span>
+          <span class="q-badge">[5 ગુણ]</span>
+        </div>
+        <h2 class="font-bold text-base mt-0.5">ઈલેક્ટ્રોકેમિકલ પોટેન્શિયલ પદ્ધતિ દ્વારા રેડોક્સ અનુમાપન સમજાવો.</h2>
+      </div>
+      <div class="p-4 space-y-2.5">
+        <p>રેડોક્સ અનુમાપનમાં મોટાભાગના સૂચકો પ્રક્રિયકની સાંદ્રતા કરતાં દ્રાવણના <strong>ઈલેક્ટ્રોડ પોટેન્શિયલ (E)</strong> ના ફેરફાર પ્રત્યે સંવેદનશીલ હોય છે. તેથી પોટેન્શિયલ વિરુદ્ધ ઉમેરેલા અનુમાપકના કદનો આલેખ દોરવામાં આવે છે.</p>
+
+        <div class="calc-box">
+          <strong>ઉદાહરણ: Fe<sup>2+</sup> નું Ce<sup>4+</sup> વડે અનુમાપન:</strong> &nbsp; Fe<sup>2+</sup> + Ce<sup>4+</sup> ⇌ Fe<sup>3+</sup> + Ce<sup>3+</sup>
+        </div>
+
+        <ul class="space-y-1.5 pl-4 list-disc">
+          <li><strong>સંતુલન સ્થિતિ:</strong> દ્રાવણમાં Fe<sup>3+</sup>/Fe<sup>2+</sup> અને Ce<sup>4+</sup>/Ce<sup>3+</sup> બંને અર્ધ-પ્રક્રિયાઓ થાય છે. અનુમાપન દરમિયાન સંતુલન સ્થપાતાં બંને અર્ધ-પ્રક્રિયાના ઈલેક્ટ્રોડ પોટેન્શિયલ સમાન થાય છે: <strong>E<sub>Ce</sub> = E<sub>Fe</sub> = E<sub>દ્રાવણ</sub></strong>.</li>
+          <li><strong>સેલ રચના (Fe(II) અનુમાપન માટે):</strong> સંદર્ભ ઈલેક્ટ્રોડ &nbsp;||&nbsp; Ce<sup>4+</sup>, Ce<sup>3+</sup>, Fe<sup>3+</sup>, Fe<sup>2+</sup> &nbsp;|&nbsp; Pt</li>
+          <li><strong>સેલ વોલ્ટેજ:</strong> <strong>ΔE<sub>cell</sub> = E<sub>દ્રાવણ</sub> − E<sub>સંદર્ભ</sub></strong>.</li>
+          <li><strong>અંતિમબિંદુ:</strong> સમતુલ્ય બિંદુની આસપાસ દ્રાવણના પોટેન્શિયલ (E) માં <strong>એકદમ તીવ્ર ઉછાળો (ઝડપી ફેરફાર)</strong> જોવા મળે છે, જેના પરથી રેડોક્સ અનુમાપનનું અંતિમબિંદુ ચોકસાઈથી નક્કી થાય છે.</li>
+        </ul>
+
+        <!-- SVG 2: Potentiometric Redox Titration Curve -->
+        <div class="diagram-box">
+          <div class="diagram-tag">સમજૂતી આકૃતિ · રેડોક્સ પોટેન્શિયોમેટ્રિક અનુમાપન વક્ર (Fe²⁺ vs Ce⁴⁺)</div>
+          <svg class="diagram" viewBox="0 0 600 220" role="img" aria-label="Redox Potentiometric Titration Curve">
+            <!-- Horizontal grid -->
+            <line x1="66" y1="36" x2="560" y2="36" class="grid" />
+            <line x1="66" y1="106" x2="560" y2="106" class="grid" />
+            <line x1="66" y1="176" x2="560" y2="176" class="grid" />
+
+            <!-- Axes -->
+            <line x1="66" y1="18" x2="66" y2="180" class="ax" />
+            <line x1="66" y1="180" x2="572" y2="180" class="ax" />
+
+            <!-- Equivalence guide -->
+            <line x1="313" y1="26" x2="313" y2="180" class="guide" />
+            <line x1="66" y1="106" x2="313" y2="106" class="guide" />
+
+            <!-- Potential jump bracket -->
+            <line x1="336" y1="54" x2="336" y2="156" class="guide" />
+            <text x="344" y="101" font-size="10.5" font-weight="800" class="eq-lbl">તીવ્ર ઉછાળો (ΔE)</text>
+            <text x="344" y="116" font-size="10" font-weight="600" class="lbl-muted">સમતુલ્ય બિંદુ (End Point)</text>
+
+            <!-- S-curve -->
+            <path d="M 68 164 C 120 158, 220 156, 286 150 C 304 148, 309 144, 312 126 L 314 84 C 317 64, 323 58, 342 54 C 405 46, 485 44, 558 40" class="curve-redox" />
+
+            <!-- Equivalence dot -->
+            <circle cx="313" cy="106" r="5.5" class="eq-dot" />
+
+            <!-- Labels -->
+            <text x="20" y="104" text-anchor="middle" font-size="11.5" font-weight="800" class="lbl" transform="rotate(-90 20 104)">પોટેન્શિયલ E (V)</text>
+            <text x="58" y="168" text-anchor="end" font-size="10" font-weight="600" class="lbl-muted">E_Fe</text>
+            <text x="58" y="42" text-anchor="end" font-size="10" font-weight="600" class="lbl-muted">E_Ce</text>
+            <text x="313" y="198" text-anchor="middle" font-size="10.5" font-weight="700" class="lbl">સમતુલ્ય કદ</text>
+            <text x="313" y="213" text-anchor="middle" font-size="11" font-weight="800" class="lbl">ઉમેરેલ Ce⁴⁺ નું કદ (ml) →</text>
+            <text x="180" y="144" text-anchor="middle" font-size="10" class="lbl-muted">Fe³⁺ / Fe²⁺ પ્રણાલી</text>
+            <text x="455" y="34" text-anchor="middle" font-size="10" class="lbl-muted">Ce⁴⁺ / Ce³⁺ પ્રણાલી</text>
+          </svg>
+        </div>
+      </div>
+    </article>
+
+    <!-- Q2 OR Divider -->
+    <div id="q2or" class="unit-anchor or-divider"><span class="or-pill">અથવા (OR) — પ્રશ્ન 2</span></div>
+
+    <!-- Q2(a) OR -->
+    <article class="q-card">
+      <div class="q-head or-head">
+        <div class="flex items-center justify-between gap-2">
+          <span class="q-badge">પ્રશ્ન 2 (a) · અથવા (OR)</span>
+          <span class="q-badge">[5 ગુણ]</span>
+        </div>
+        <h2 class="font-bold text-base mt-0.5">પ્રબળ એસિડ અને પ્રબળ બેઈઝનું અનુમાપન કયો સૂચક વાપરી શકાય તે આલેખ સાથે સમજાવો.</h2>
+      </div>
+      <div class="p-4 space-y-2.5">
+        <p>100 ml 0.1N HCl વિરુદ્ધ 0.1N NaOH ના અનુમાપનમાં સમતુલ્ય બિંદુએ <strong>pH = 7.0</strong> મળે છે. સમતુલ્ય બિંદુની આસપાસ (99.9 ml થી 100.1 ml વચ્ચે) pH માં ખૂબ જ મોટો ઉછાળો (ΔpH) થાય છે:</p>
+
+        <div class="table-wrap">
+          <table class="study-table">
+            <thead>
+              <tr>
+                <th>ઉમેરેલ NaOH (ml)</th>
+                <th>1N (pH)</th>
+                <th>0.1N (pH)</th>
+                <th>0.01N (pH)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>0.0</td>
+                <td>0.0</td>
+                <td>1.0</td>
+                <td>2.0</td>
+              </tr>
+              <tr>
+                <td>99.9</td>
+                <td>3.3</td>
+                <td>4.3</td>
+                <td>5.3</td>
+              </tr>
+              <tr class="row-hl">
+                <td>100.0 (સ.તુ.)</td>
+                <td>7.0</td>
+                <td>7.0</td>
+                <td>7.0</td>
+              </tr>
+              <tr>
+                <td>100.1</td>
+                <td>10.7</td>
+                <td>9.7</td>
+                <td>8.7</td>
+              </tr>
+              <tr class="row-hl">
+                <td>કુલ ΔpH</td>
+                <td>7.4 એકમ</td>
+                <td>5.4 એકમ</td>
+                <td>3.4 એકમ</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- SVG 3: EXACT Recreation of PDF Page 3 Figure 1 -->
+        <div class="diagram-box">
+          <svg class="diagram" viewBox="0 0 640 310" role="img" aria-label="Strong Acid vs Strong Base Titration Curve">
+            <!-- Plot Area: x=65..595 (0..200 ml => 2.65 px/ml), y=26..250 (pH 14..0 => 16 px/pH) -->
+            <!-- Subtle Horizontal Grid Lines -->
+            <line x1="65" y1="26" x2="595" y2="26" class="grid" />
+            <line x1="65" y1="58" x2="595" y2="58" class="grid" />
+            <line x1="65" y1="90" x2="595" y2="90" class="grid" />
+            <line x1="65" y1="122" x2="595" y2="122" class="grid" />
+            <line x1="65" y1="154" x2="595" y2="154" class="grid" />
+            <line x1="65" y1="186" x2="595" y2="186" class="grid" />
+            <line x1="65" y1="218" x2="595" y2="218" class="grid" />
+
+            <!-- Phenolphthalein Band: pH 8.3 to 10.0 => y=117.2 to y=90 -->
+            <rect x="65" y="90" width="530" height="27.2" class="band-ph" />
+            <text x="585" y="107.5" text-anchor="end" font-size="11" font-weight="800" class="band-ph-lbl">ફીનોલ્ફથેલીન ગાળો (pH 8.3–10)</text>
+
+            <!-- Methyl Orange Band: pH 3.1 to 4.4 => y=200.4 to y=179.6 -->
+            <rect x="65" y="179.6" width="530" height="20.8" class="band-mo" />
+            <text x="585" y="193.5" text-anchor="end" font-size="11" font-weight="800" class="band-mo-lbl">મિથાઈલ ઓરેન્જ ગાળો (pH 3.1–4.4)</text>
+
+            <!-- Equivalence point guides -->
+            <line x1="330" y1="138" x2="330" y2="250" class="guide" />
+            <line x1="65" y1="138" x2="330" y2="138" class="guide" />
+
+            <!-- Axes -->
+            <line x1="65" y1="20" x2="65" y2="250" class="ax" />
+            <line x1="65" y1="250" x2="602" y2="250" class="ax" />
+
+            <!-- X Ticks -->
+            <line x1="65" y1="250" x2="65" y2="255" class="ax" />
+            <line x1="197.5" y1="250" x2="197.5" y2="255" class="ax" />
+            <line x1="330" y1="250" x2="330" y2="255" class="ax" />
+            <line x1="462.5" y1="250" x2="462.5" y2="255" class="ax" />
+            <line x1="595" y1="250" x2="595" y2="255" class="ax" />
+
+            <!-- Y Tick Labels -->
+            <text x="56" y="30" text-anchor="end" font-size="11" font-weight="600" class="lbl-muted">14</text>
+            <text x="56" y="62" text-anchor="end" font-size="11" font-weight="600" class="lbl-muted">12</text>
+            <text x="56" y="94" text-anchor="end" font-size="11" font-weight="600" class="lbl-muted">10</text>
+            <text x="56" y="126" text-anchor="end" font-size="11" font-weight="600" class="lbl-muted">8</text>
+            <text x="56" y="142" text-anchor="end" font-size="11" font-weight="800" class="eq-lbl">7</text>
+            <text x="56" y="158" text-anchor="end" font-size="11" font-weight="600" class="lbl-muted">6</text>
+            <text x="56" y="190" text-anchor="end" font-size="11" font-weight="600" class="lbl-muted">4</text>
+            <text x="56" y="222" text-anchor="end" font-size="11" font-weight="600" class="lbl-muted">2</text>
+            <text x="56" y="254" text-anchor="end" font-size="11" font-weight="600" class="lbl-muted">0</text>
+
+            <!-- X Tick Labels -->
+            <text x="65" y="270" text-anchor="middle" font-size="11" font-weight="600" class="lbl-muted">0</text>
+            <text x="197.5" y="270" text-anchor="middle" font-size="11" font-weight="600" class="lbl-muted">50</text>
+            <text x="330" y="270" text-anchor="middle" font-size="11" font-weight="800" class="lbl">100 ml</text>
+            <text x="462.5" y="270" text-anchor="middle" font-size="11" font-weight="600" class="lbl-muted">150</text>
+            <text x="595" y="270" text-anchor="middle" font-size="11" font-weight="600" class="lbl-muted">200</text>
+
+            <!-- Axis Titles -->
+            <text x="20" y="138" text-anchor="middle" font-size="13" font-weight="800" class="lbl" transform="rotate(-90 20 138)">pH</text>
+            <text x="330" y="294" text-anchor="middle" font-size="12" font-weight="800" class="lbl">ઉમેરેલ 0.1N NaOH નું કદ (ml)</text>
+
+            <!-- Calculated 0.1N HCl vs 0.1N NaOH Titration Curve -->
+            <polyline class="curve-main" points="
+              65.0,234.0 118.0,231.1 171.0,228.1 224.0,224.4 277.0,218.8
+              303.5,213.5 316.8,208.6 324.7,202.0 327.4,197.2 329.7,181.2
+              330.0,138.0
+              330.3,94.8 332.7,78.8 335.3,74.0 343.3,67.6 356.5,63.1
+              383.0,58.6 436.0,54.5 489.0,52.2 542.0,50.6 595.0,49.7" />
+
+            <!-- Equivalence Point Dot & Label -->
+            <circle cx="330" cy="138" r="6" class="eq-dot" />
+            <text x="342" y="142" font-size="11.5" font-weight="800" class="eq-lbl">સમતુલ્ય બિંદુ (pH 7.0)</text>
+          </svg>
+          <div class="diagram-caption">આકૃતિ 1 : પ્રબળ એસિડ (0.1N HCl) વિરુદ્ધ પ્રબળ બેઈઝ (0.1N NaOH) નો અનુમાપન વક્ર</div>
+        </div>
+
+        <div class="info-box">
+          <strong>સૂચકની પસંદગી:</strong> 1N અને 0.1N દ્રાવણ માટે pH નો સીધો ઉછાળો <strong>3.3 થી 10.7</strong> સુધીનો હોવાથી ફીનોલ્ફથેલીન (pH 8.3–10.0), બ્રોમોથાયમોલ બ્લુ અથવા મિથાઈલ ઓરેન્જ (pH 3.1–4.4) કોઈપણ સૂચક વાપરી શકાય છે. (અતિમંદ 0.01N દ્રાવણમાં બ્રોમોથાયમોલ બ્લુ કે ફીનોલ્ફથેલીન વધુ યોગ્ય રહે છે.)
+        </div>
+      </div>
+    </article>
+
+    <!-- Q2(b) OR -->
+    <article class="q-card">
+      <div class="q-head or-head">
+        <div class="flex items-center justify-between gap-2">
+          <span class="q-badge">પ્રશ્ન 2 (b) · અથવા (OR)</span>
+          <span class="q-badge">[5 ગુણ]</span>
+        </div>
+        <h2 class="font-bold text-base mt-0.5">આયોડોમેટ્રી અને આયોડીમેટ્રી અનુમાપન પર ટૂંક નોંધ લખો.</h2>
+      </div>
+      <div class="p-4 space-y-2.5">
+        <p>બંને આયોડિન-આધારિત રેડોક્સ અનુમાપન છે અને તેમાં <strong>સ્ટાર્ચ સૂચક (વાદળી રંગ → રંગવિહીન)</strong> વપરાય છે.</p>
+
+        <div class="table-wrap">
+          <table class="study-table">
+            <thead>
+              <tr>
+                <th>મુદ્દો</th>
+                <th>આયોડીમેટ્રી (Iodimetry)</th>
+                <th>આયોડોમેટ્રી (Iodometry)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>પદ્ધતિનો પ્રકાર</strong></td>
+                <td>પ્રત્યક્ષ (Direct) અનુમાપન.</td>
+                <td>પરોક્ષ (Indirect) અનુમાપન.</td>
+              </tr>
+              <tr>
+                <td><strong>સિદ્ધાંત</strong></td>
+                <td>પ્રમાણિત આયોડિન (I<sub>2</sub>) દ્રાવણ વડે રિડક્શન કર્તાનું સીધું અનુમાપન થાય છે.</td>
+                <td>ઓક્સિડેશન કર્તાની KI સાથે પ્રક્રિયા કરી મુક્ત થતા I<sub>2</sub> નું પ્રમાણિત Na<sub>2</sub>S<sub>2</sub>O<sub>3</sub> વડે અનુમાપન થાય છે.</td>
+              </tr>
+              <tr>
+                <td><strong>પ્રક્રિયા / ઉદાહરણ</strong></td>
+                <td>SO<sub>2</sub>, H<sub>2</sub>S, As<sup>3+</sup>, વિટામિન-C નું નિર્ધારણ.<br /><strong>I<sub>2</sub> + 2Na<sub>2</sub>S<sub>2</sub>O<sub>3</sub> → 2NaI + Na<sub>2</sub>S<sub>4</sub>O<sub>6</sub></strong></td>
+                <td>Cu<sup>2+</sup>, K<sub>2</sub>Cr<sub>2</sub>O<sub>7</sub>, KBrO<sub>3</sub>, H<sub>2</sub>O<sub>2</sub> નું નિર્ધારણ.<br /><strong>2Cu<sup>2+</sup> + 4I<sup>−</sup> → 2CuI↓ + I<sub>2</sub></strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </article>
+
+    <!-- ==================== QUESTION 3 ==================== -->
+    <div id="q3" class="unit-anchor sec-banner">
+      <div class="font-extrabold text-sm sm:text-base">પ્રશ્ન 3 : (a) અને (b) અથવા OR (a) અને (b)</div>
+      <div class="sec-marks">કુલ 10 ગુણ (5 + 5)</div>
+    </div>
+
+    <!-- Q3(a) Main -->
+    <article class="q-card">
+      <div class="q-head">
+        <div class="flex items-center justify-between gap-2">
+          <span class="q-badge">પ્રશ્ન 3 (a) · મુખ્ય</span>
+          <span class="q-badge">[5 ગુણ]</span>
+        </div>
+        <h2 class="font-bold text-base mt-0.5">મેટલોક્રોમિક સૂચક પદ સમજાવો. દ્રાવણનું pH મૂલ્ય શા માટે નિયંત્રિત કરવું પડે છે?</h2>
+      </div>
+      <div class="p-4 space-y-2.5">
+        <p><strong>મેટલોક્રોમિક સૂચક (Metalochromic Indicator):</strong> સંકીર્ણમિતીય (EDTA) અનુમાપનમાં વપરાતા એવા રંગદ્રવ્યો કે જે ધાતુ આયન સાથે રંગીન સંકીર્ણ (M-In) બનાવે છે અને મુક્ત સ્વરૂપમાં (In) તેમનો રંગ તદ્દન જુદો હોય છે, તેને મેટલોક્રોમિક સૂચક કહે છે. <em>ઉદાહરણ:</em> ઈરિયોક્રોમ બ્લેક-T (EBT), મ્યુરોક્સાઈડ, ઝાયલેનોલ ઓરેન્જ, કેલ્કોન.</p>
+
+        <div class="eq-box">
+          M-In (લાલ રંગ) + EDTA → M-EDTA (રંગવિહીન/સ્થાયી) + In (વાદળી-ભૂરો રંગ)
+        </div>
+
+        <div class="sub-heading">pH મૂલ્ય નિયંત્રિત કરવાના કારણો</div>
+        <ol class="space-y-2 pl-0 list-none">
+          <li class="flex items-start">
+            <span class="badge-num">1</span>
+            <div><strong>સૂચકનો રંગ pH આધારિત હોય છે:</strong> EBT જેવા સૂચકો નિર્બળ એસિડ હોય છે; માત્ર ચોક્કસ pH પર જ (EBT માટે <strong>pH = 10</strong>) મુક્ત સૂચક અને ધાતુ-સૂચક સંકીર્ણના રંગ વચ્ચે સ્પષ્ટ તફાવત દેખાય છે.</div>
+          </li>
+          <li class="flex items-start">
+            <span class="badge-num">2</span>
+            <div><strong>EDTA સંકીર્ણની સ્થાયિતા:</strong> M<sup>n+</sup> + H<sub>2</sub>Y<sup>2−</sup> ⇌ MY<sup>(n−4)+</sup> + 2H<sup>+</sup> પ્રક્રિયામાં H<sup>+</sup> મુક્ત થાય છે. જો pH ઘટે તો પ્રક્રિયા ઊંધી દિશામાં જાય અને સંકીર્ણ અસ્થાયી બને.</div>
+          </li>
+          <li class="flex items-start">
+            <span class="badge-num">3</span>
+            <div><strong>અવક્ષેપન અટકાવવા:</strong> બહુ ઊંચી pH પર ધાતુના હાઈડ્રોક્સાઈડ અવક્ષેપિત થઈ શકે છે, તેથી બફર દ્રાવણથી યોગ્ય pH જાળવવી જરૂરી છે.</div>
+          </li>
+        </ol>
+      </div>
+    </article>
+
+    <!-- Q3(b) Main -->
+    <article class="q-card">
+      <div class="q-head">
+        <div class="flex items-center justify-between gap-2">
+          <span class="q-badge">પ્રશ્ન 3 (b) · મુખ્ય</span>
+          <span class="q-badge">[5 ગુણ]</span>
+        </div>
+        <h2 class="font-bold text-base mt-0.5">EDTAની વૃત્તિયતા (Selectivity) વધારવા શું કરવું જોઈએ?</h2>
+      </div>
+      <div class="p-4 space-y-2.5">
+        <p>EDTA મોટાભાગના ધાતુ આયનો સાથે સંકીર્ણ બનાવે છે. તેની વૃત્તિયતા વધારવાના <strong>8 મુખ્ય ઉપાયો</strong> (અસાઈનમેન્ટ મુજબ):</p>
+        <ol class="space-y-2 pl-0 list-none">
+          <li class="flex items-start"><span class="badge-num">1</span><div><strong>દ્રાવણના pH નિયંત્રણથી:</strong> Bi<sup>3+</sup> (pH 2) અને Pb<sup>2+</sup> (pH 5–6) નું એક જ દ્રાવણમાં અલગ-અલગ અનુમાપન કરી શકાય છે.</div></li>
+          <li class="flex items-start"><span class="badge-num">2</span><div><strong>માસ્કીંગ (Masking) પ્રક્રિયાથી:</strong> બાધક આયનોને CN<sup>−</sup>, F<sup>−</sup> કે ટ્રાયઈથેનોલેમાઈન વડે સ્થાયી સંકીર્ણમાં ફેરવી નિષ્ક્રિય કરાય છે.</div></li>
+          <li class="flex items-start"><span class="badge-num">3</span><div><strong>ડિ-માસ્કીંગ (De-masking) પ્રક્રિયાથી:</strong> માસ્ક કરેલા આયનને (દા.ત. [Zn(CN)<sub>4</sub>]<sup>2−</sup>) ફોર્માલ્ડિહાઈડ કે ક્લોરલ હાઈડ્રેટથી ફરી મુક્ત કરી અનુમાપન થાય છે.</div></li>
+          <li class="flex items-start"><span class="badge-num">4</span><div><strong>પરંપરાગત અલગન (Classical Separation):</strong> અવક્ષેપન (દા.ત. CaC<sub>2</sub>O<sub>4</sub>, Ni(DMG)<sub>2</sub>) દ્વારા બાધક ધાતુ દૂર કરવી.</div></li>
+          <li class="flex items-start"><span class="badge-num">5</span><div><strong>દ્રાવક નિષ્કર્ષણ (Solvent Extraction):</strong> Zn-સંયોજનનું આઈસો-બ્યુટાઈલ કીટોનમાં નિષ્કર્ષણ કરી Cu, Pb થી અલગ કરવું.</div></li>
+          <li class="flex items-start"><span class="badge-num">6</span><div><strong>સૂચકની પસંદગી:</strong> યોગ્ય અને ત્વરિત પ્રક્રિયા આપતા સૂચકની પસંદગી કરવી.</div></li>
+          <li class="flex items-start"><span class="badge-num">7</span><div><strong>એનાયન વિનિમય રેઝિન (Ion Exchange):</strong> ફોસ્ફેટ જેવા બાધક એનાયનને રેઝિનથી દૂર કરવા.</div></li>
+          <li class="flex items-start"><span class="badge-num">8</span><div><strong>કાયનેટિક માસ્કીંગ (Kinetic Masking):</strong> Cr<sup>3+</sup> જેવા ધીમી પ્રક્રિયા આપતા આયનની હાજરીમાં Fe<sup>3+</sup> નું ઝડપી અનુમાપન કરવું.</div></li>
+        </ol>
+      </div>
+    </article>
+
+    <!-- Q3 OR Divider -->
+    <div id="q3or" class="unit-anchor or-divider"><span class="or-pill">અથવા (OR) — પ્રશ્ન 3</span></div>
+
+    <!-- Q3(a) OR -->
+    <article class="q-card">
+      <div class="q-head or-head">
+        <div class="flex items-center justify-between gap-2">
+          <span class="q-badge">પ્રશ્ન 3 (a) · અથવા (OR)</span>
+          <span class="q-badge">[5 ગુણ]</span>
+        </div>
+        <h2 class="font-bold text-base mt-0.5">EDTA અનુમાપનો માટે pH નિયંત્રણની અસર (ઉદાહરણ આપી ચર્ચો).</h2>
+      </div>
+      <div class="p-4 space-y-2.5">
+        <p>જુદા-જુદા [M-EDTA] સંકીર્ણોનો સ્થિરતા અચળાંક (K<sub>f</sub>) અલગ-અલગ હોવાથી pH નિયંત્રણ દ્વારા એક જ મિશ્રણમાંથી વિવિધ ધાતુ આયનોનું પસંદગીયુક્ત અનુમાપન થઈ શકે છે:</p>
+        <ul class="space-y-2 pl-4 list-disc">
+          <li><strong>ઉદાહરણ 1 (Bi<sup>3+</sup> અને Pb<sup>2+</sup> નું મિશ્રણ):</strong> પ્રથમ દ્રાવણની <strong>pH = 2</strong> રાખી ઝાયલેનોલ ઓરેન્જ સૂચક વડે Bi<sup>3+</sup> નું અનુમાપન થાય છે (આ pH પર Pb<sup>2+</sup> અવરોધ કરતું નથી). ત્યારબાદ હેક્ઝામાઈન ઉમેરી <strong>pH = 5–6</strong> ગોઠવી Pb<sup>2+</sup> નું અનુમાપન થાય છે.</li>
+          <li><strong>ઉદાહરણ 2 (Bi<sup>3+</sup> અને Th<sup>4+</sup>):</strong> પાયરોકેટેકોલ વાયોલેટ સૂચક વાપરી <strong>pH 2–3</strong> પર અનુમાપન કરી શકાય છે.</li>
+          <li><strong>ઉદાહરણ 3 (Fe<sup>3+</sup>):</strong> વેરિયામાઈન બ્લુ સૂચક સાથે નીચી pH પર અનુમાપન થાય છે; ત્યારે દ્વિ-સંયોજક આયનો અવરોધ કરતા નથી.</li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- Q3(b) OR -->
+    <article class="q-card">
+      <div class="q-head or-head">
+        <div class="flex items-center justify-between gap-2">
+          <span class="q-badge">પ્રશ્ન 3 (b) · અથવા (OR)</span>
+          <span class="q-badge">[5 ગુણ]</span>
+        </div>
+        <h2 class="font-bold text-base mt-0.5">પાણીની કઠિનતાનું નિર્ધારણનો પ્રયોગ વર્ણવો.</h2>
+      </div>
+      <div class="p-4 space-y-2.5">
+        <p>પાણીની કઠિનતા <strong>Ca<sup>2+</sup> અને Mg<sup>2+</sup></strong> આયનોને કારણે હોય છે (હંગામી: બાયકાર્બોનેટ; કાયમી: ક્લોરાઈડ અને સલ્ફેટ). તેનું નિર્ધારણ 0.01M EDTA વડે બે તબક્કામાં થાય છે:</p>
+
+        <ol class="space-y-2 pl-0 list-none">
+          <li class="flex items-start">
+            <span class="badge-num">1</span>
+            <div><strong>કુલ કઠિનતા (Ca<sup>2+</sup> + Mg<sup>2+</sup>):</strong> આપેલા પાણીના નિશ્ચિત કદમાં બફર દ્રાવણ ઉમેરી <strong>pH = 10</strong> ગોઠવો. 3–4 ટીપાં EBT સૂચક ઉમેરી 0.01M EDTA વડે અનુમાપન કરો. અંતિમબિંદુ: <strong>વાઈન-લાલ થી વાદળી-ભૂરો રંગ</strong> (બ્યુરેટ આંક = <strong>x ml</strong>).</div>
+          </li>
+          <li class="flex items-start">
+            <span class="badge-num">2</span>
+            <div><strong>માત્ર Ca<sup>2+</sup> નું પ્રમાણ:</strong> બીજા નમૂનામાં NaOH/મજબૂત બફર ઉમેરી <strong>pH = 12</strong> કરો, જેથી Mg<sup>2+</sup> એ Mg(OH)<sub>2</sub> રૂપે અવક્ષેપિત થઈ જાય. કેલ્કોન સૂચક ઉમેરી EDTA વડે અનુમાપન કરો (બ્યુરેટ આંક = <strong>y ml</strong>).</div>
+          </li>
+        </ol>
+
+        <div class="calc-box">
+          <strong>કુલ કઠિનતા (ppm) = (EDTA નું કદ × M<sub>EDTA</sub> × 100.09 × 1000) / (પાણીના નમૂનાનું કદ ml)</strong><br />
+          1 ml 0.01M EDTA = 0.4008 mg Ca<sup>2+</sup> = 0.243 mg Mg<sup>2+</sup> &nbsp;|&nbsp; <strong>Mg<sup>2+</sup> માટે કદ = (x − y) ml</strong>
+        </div>
+      </div>
+    </article>
+
+    <!-- ==================== QUESTION 4 ==================== -->
+    <div id="q4" class="unit-anchor sec-banner">
+      <div class="font-extrabold text-sm sm:text-base">પ્રશ્ન 4 : (a) અને (b) અથવા OR (a) અને (b)</div>
+      <div class="sec-marks">કુલ 10 ગુણ (5 + 5)</div>
+    </div>
+
+    <!-- Q4(a) Main -->
+    <article class="q-card">
+      <div class="q-head">
+        <div class="flex items-center justify-between gap-2">
+          <span class="q-badge">પ્રશ્ન 4 (a) · મુખ્ય</span>
+          <span class="q-badge">[5 ગુણ]</span>
+        </div>
+        <h2 class="font-bold text-base mt-0.5">ભારમાપક પૃથક્કરણમાં કરવામાં આવતી અગત્યની ક્રિયાઓ કારણ સાથે વર્ણવો.</h2>
+      </div>
+      <div class="p-4 space-y-2.5">
+        <p>ભારમાપક પૃથક્કરણ (Gravimetric Analysis) માં નીચે મુજબની <strong>5 મુખ્ય ક્રિયાઓ</strong> કરવામાં આવે છે:</p>
+
+        <!-- SVG 4: 5 Steps of Gravimetric Analysis Flowchart -->
+        <div class="diagram-box">
+          <div class="diagram-tag">સમજૂતી આકૃતિ · ભારમાપક પૃથક્કરણના 5 તબક્કા</div>
+          <svg class="diagram" viewBox="0 0 640 80" role="img" aria-label="5 Steps of Gravimetric Analysis">
+            <rect x="6" y="14" width="108" height="52" rx="10" class="node-v" />
+            <text x="60" y="36" text-anchor="middle" font-size="11.5" font-weight="800" class="node-txt-v">1. અવક્ષેપન</text>
+            <text x="60" y="53" text-anchor="middle" font-size="9.5" class="lbl-muted">Precipitation</text>
+
+            <path d="M114 40 L132 40" class="arrow-line" />
+            <polygon points="132,40 125,36 125,44" class="arrow-head" />
+
+            <rect x="135" y="14" width="108" height="52" rx="10" class="node-b" />
+            <text x="189" y="36" text-anchor="middle" font-size="11.5" font-weight="800" class="node-txt">2. ડાયજેશન</text>
+            <text x="189" y="53" text-anchor="middle" font-size="9.5" class="lbl-muted">Digestion</text>
+
+            <path d="M243 40 L261 40" class="arrow-line" />
+            <polygon points="261,40 254,36 254,44" class="arrow-head" />
+
+            <rect x="264" y="14" width="108" height="52" rx="10" class="node-t" />
+            <text x="318" y="36" text-anchor="middle" font-size="11.5" font-weight="800" class="node-txt-t">3. ગાળણ</text>
+            <text x="318" y="53" text-anchor="middle" font-size="9.5" class="lbl-muted">Filtration</text>
+
+            <path d="M372 40 L390 40" class="arrow-line" />
+            <polygon points="390,40 383,36 383,44" class="arrow-head" />
+
+            <rect x="393" y="14" width="108" height="52" rx="10" class="node-a" />
+            <text x="447" y="36" text-anchor="middle" font-size="11.5" font-weight="800" class="node-txt-a">4. ધોવાની ક્રિયા</text>
+            <text x="447" y="53" text-anchor="middle" font-size="9.5" class="lbl-muted">Washing</text>
+
+            <path d="M501 40 L519 40" class="arrow-line" />
+            <polygon points="519,40 512,36 512,44" class="arrow-head" />
+
+            <rect x="522" y="14" width="112" height="52" rx="10" class="node-v" />
+            <text x="578" y="36" text-anchor="middle" font-size="11" font-weight="800" class="node-txt-v">5. સૂકવવું/બાળવું</text>
+            <text x="578" y="53" text-anchor="middle" font-size="9.5" class="lbl-muted">Drying &amp; Ignition</text>
+          </svg>
+        </div>
+
+        <ol class="space-y-2.5 pl-0 list-none">
+          <li class="flex items-start"><span class="badge-num">1</span><div><strong>અવક્ષેપન (Precipitation):</strong> નમૂનાના ગરમ મંદ દ્રાવણમાં યોગ્ય અવક્ષેપકને સતત હલાવતા ધીમે-ધીમે ઉમેરવામાં આવે છે. <strong>કારણ:</strong> અતિસંતૃપ્તિ ઘટાડી મોટા, શુદ્ધ અને સરળતાથી ગાળી શકાય તેવા સ્ફટિકમય અવક્ષેપ મેળવવા (થોડો વધારાનો અવક્ષેપક સમાન આયન અસરથી સંપૂર્ણ અવક્ષેપનની ખાતરી આપે છે).</div></li>
+          <li class="flex items-start"><span class="badge-num">2</span><div><strong>ડાયજેશન (Digestion):</strong> મળેલા અવક્ષેપને મૂળ દ્રાવણમાં જ 2–4 કલાક અથવા જળ-ઉષ્મક પર ગરમ રાખવામાં આવે છે. <strong>કારણ:</strong> નાના સ્ફટિકો ઓગળી મોટા સ્ફટિકો પર જમા થાય છે, જેથી સહઅવક્ષેપન ઘટે છે અને ગાળણ સરળ બને છે.</div></li>
+          <li class="flex items-start"><span class="badge-num">3</span><div><strong>ગાળણ (Filtration):</strong> ફિલ્ટર પેપર અથવા ક્રુસિબલ વડે અવક્ષેપને અલગ કરવામાં આવે છે. <strong>કારણ:</strong> શુદ્ધ અવક્ષેપને મૂળ દ્રાવણમાંથી છૂટો પાડવા.</div></li>
+          <li class="flex items-start"><span class="badge-num">4</span><div><strong>ધોવાની ક્રિયા (Washing):</strong> ઓછા કદના યોગ્ય ધોવાના દ્રાવણ (દા.ત. મંદ NH<sub>4</sub>NO<sub>3</sub> કે H<sub>2</sub>S પાણી) ના નાના જથ્થાથી વારંવાર ધોવામાં આવે છે. <strong>કારણ:</strong> દ્રાવ્ય અશુદ્ધિઓ દૂર કરવા અને કલિલ/પેપ્ટાઈઝેશન અટકાવવા.</div></li>
+          <li class="flex items-start"><span class="badge-num">5</span><div><strong>સૂકવવું, તપાવવું અને બાળવું (Drying &amp; Ignition):</strong> અવક્ષેપને ઓવન અથવા બર્નર પર નિશ્ચિત તાપમાને સૂકવી/બાળીને સ્થાયી શુદ્ધ સ્વરૂપમાં ફેરવવામાં આવે છે. <strong>કારણ:</strong> ચોક્કસ અને અચળ વજન મેળવી નમૂનામાં તત્વનું પ્રમાણ ગણવા.</div></li>
+        </ol>
+      </div>
+    </article>
+
+    <!-- Q4(b) Main -->
+    <article class="q-card">
+      <div class="q-head">
+        <div class="flex items-center justify-between gap-2">
+          <span class="q-badge">પ્રશ્ન 4 (b) · મુખ્ય</span>
+          <span class="q-badge">[5 ગુણ]</span>
+        </div>
+        <h2 class="font-bold text-base mt-0.5">અકાર્બનિક પ્રક્રિયક (H<sub>2</sub>SO<sub>4</sub>, BaCl<sub>2</sub>, NH<sub>4</sub>OH) વડે Ba, Pb, SO<sub>4</sub><sup>2−</sup> અને Fe નું અવક્ષેપન સમજાવો.</h2>
+      </div>
+      <div class="p-4 space-y-2.5">
+        <ul class="space-y-2.5 pl-4 list-disc">
+          <li><strong>સલ્ફ્યુરિક એસિડ (H<sub>2</sub>SO<sub>4</sub>) વડે બેરિયમ (Ba<sup>2+</sup>) નું અવક્ષેપન:</strong> ગરમ મંદ H<sub>2</sub>SO<sub>4</sub> ઉમેરતાં સફેદ, ભારે સ્ફટિકમય BaSO<sub>4</sub> ના અવક્ષેપ મળે છે.<br /><span class="font-bold text-violet-800 dark:text-violet-300">Ba<sup>2+</sup> + SO<sub>4</sub><sup>2−</sup> → BaSO<sub>4</sub>↓</span></li>
+          <li><strong>સલ્ફ્યુરિક એસિડ (H<sub>2</sub>SO<sub>4</sub>) વડે સીસું (Pb<sup>2+</sup>) નું અવક્ષેપન:</strong> મંદ H<sub>2</sub>SO<sub>4</sub> ઉમેરતાં સફેદ PbSO<sub>4</sub> ના અવક્ષેપ મળે છે. (આલ્કોહોલ ઉમેરવાથી તેની દ્રાવ્યતા વધુ ઘટે છે.)<br /><span class="font-bold text-violet-800 dark:text-violet-300">Pb<sup>2+</sup> + SO<sub>4</sub><sup>2−</sup> → PbSO<sub>4</sub>↓</span></li>
+          <li><strong>બેરિયમ ક્લોરાઈડ (BaCl<sub>2</sub>) વડે સલ્ફેટ (SO<sub>4</sub><sup>2−</sup>) નું અવક્ષેપન:</strong> મંદ HCl ના એસિડિક માધ્યમમાં ગરમ દ્રાવણમાં 5% BaCl<sub>2</sub> ઉમેરતાં સફેદ સ્ફટિકમય BaSO<sub>4</sub> મળે છે. (HCl કાર્બોનેટ/ફોસ્ફેટનું સહઅવક્ષેપન અટકાવે છે.)<br /><span class="font-bold text-violet-800 dark:text-violet-300">SO<sub>4</sub><sup>2−</sup> + Ba<sup>2+</sup> → BaSO<sub>4</sub>↓</span></li>
+          <li><strong>એમોનિયમ હાઈડ્રોક્સાઈડ (NH<sub>4</sub>OH) વડે આયર્ન (Fe<sup>3+</sup>) નું અવક્ષેપન:</strong> NH<sub>4</sub>Cl ની હાજરીમાં NH<sub>4</sub>OH ઉમેરતાં લાલાશ-કથ્થઈ રંગના જિલેટીનસ Fe(OH)<sub>3</sub> ના અવક્ષેપ મળે છે, જેને તપાવતાં Fe<sub>2</sub>O<sub>3</sub> મળે છે.<br /><span class="font-bold text-violet-800 dark:text-violet-300">Fe<sup>3+</sup> + 3OH<sup>−</sup> → Fe(OH)<sub>3</sub>↓ → Fe<sub>2</sub>O<sub>3</sub></span></li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- Q4 OR Divider -->
+    <div id="q4or" class="unit-anchor or-divider"><span class="or-pill">અથવા (OR) — પ્રશ્ન 4</span></div>
+
+    <!-- Q4(a) OR -->
+    <article class="q-card">
+      <div class="q-head or-head">
+        <div class="flex items-center justify-between gap-2">
+          <span class="q-badge">પ્રશ્ન 4 (a) · અથવા (OR)</span>
+          <span class="q-badge">[5 ગુણ]</span>
+        </div>
+        <h2 class="font-bold text-base mt-0.5">કલિલ એટલે શું? કલિલની સ્થાયિતા પર અસર કરતા પરિબળો સમજાવો.</h2>
+      </div>
+      <div class="p-4 space-y-2.5">
+        <p><strong>કલિલ (Colloid):</strong> જે દ્રાવણમાં કણોનું કદ <strong>1 nm થી 1000 nm</strong> ની વચ્ચે હોય અને જે સામાન્ય ફિલ્ટર પેપરમાંથી પસાર થઈ જાય છે, તેને કલિલ કહે છે. ભારમાપક પૃથક્કરણમાં AgCl જેવા અવક્ષેપો શરૂઆતમાં કલિલ સ્વરૂપે મળે છે.</p>
+
+        <div class="sub-heading">કલિલની સ્થાયિતા પર અસર કરતા પરિબળો</div>
+        <ul class="space-y-2 pl-4 list-disc">
+          <li><strong>વિદ્યુતભાર (Surface Charge):</strong> કલિલ કણોની સપાટી પર સમાન (ધન અથવા ઋણ) વિદ્યુતભાર હોવાથી તેઓ એકબીજાને અપાકર્ષી સ્થાયી રહે છે.</li>
+          <li><strong>વિદ્યુત વિભાજ્યનું ઉમેરણ (Electrolytes):</strong> વિરુદ્ધ વિદ્યુતભારવાળા આયનો ઉમેરતાં કલિલનું સ્કંદન (Coagulation) થઈ અવક્ષેપ નીચે બેસે છે.</li>
+          <li><strong>તાપમાન:</strong> દ્રાવણને ગરમ કરવાથી કણોની ગતિશીલતા વધે છે અને અથડામણથી કલિલની સ્થાયિતા ઘટે છે.</li>
+          <li><strong>સાંદ્રતા અને pH:</strong> અતિસંદ્રતા અથવા pH ફેરફારથી કણોનું વિદ્યુતભાર સંતુલન બદલાતાં કલિલ અસ્થાયી બને છે.</li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- Q4(b) OR -->
+    <article class="q-card">
+      <div class="q-head or-head">
+        <div class="flex items-center justify-between gap-2">
+          <span class="q-badge">પ્રશ્ન 4 (b) · અથવા (OR)</span>
+          <span class="q-badge">[5 ગુણ]</span>
+        </div>
+        <h2 class="font-bold text-base mt-0.5">ડાયમિથાઈલ ગ્લાયઓક્સાઈમ (DMG) નો કાર્બનિક અવક્ષેપક તરીકે ઉપયોગો જણાવો.</h2>
+      </div>
+      <div class="p-4 space-y-2.5">
+        <p><strong>DMG</strong> એ ખાસ કરીને <strong>Ni<sup>2+</sup> અને Pd<sup>2+</sup></strong> આયનો માટે અત્યંત વિશિષ્ટ (Specific) કાર્બનિક અવક્ષેપક છે. તેનું બંધારણ: <strong>CH<sub>3</sub>–C(=NOH)–C(=NOH)–CH<sub>3</sub></strong>.</p>
+
+        <!-- SVG 5: DMG Chemical Structure -->
+        <div class="diagram-box">
+          <div class="diagram-tag">બંધારણ · ડાયમિથાઈલ ગ્લાયઓક્સાઈમ (DMG)</div>
+          <svg class="diagram" viewBox="0 0 420 112" role="img" aria-label="Dimethylglyoxime chemical structure" style="max-width: 420px; margin: 0 auto;">
+            <!-- Left CH3 - C -->
+            <text x="64" y="34" text-anchor="end" font-size="14.5" font-weight="800" class="atom-c">CH₃</text>
+            <line x1="72" y1="29" x2="128" y2="29" class="bond" />
+            <text x="140" y="34" text-anchor="middle" font-size="15" font-weight="800" class="atom-c">C</text>
+
+            <!-- Central C - C -->
+            <line x1="154" y1="29" x2="266" y2="29" class="bond" />
+
+            <!-- Right C - CH3 -->
+            <text x="280" y="34" text-anchor="middle" font-size="15" font-weight="800" class="atom-c">C</text>
+            <line x1="292" y1="29" x2="348" y2="29" class="bond" />
+            <text x="356" y="34" text-anchor="start" font-size="14.5" font-weight="800" class="atom-c">CH₃</text>
+
+            <!-- Left C = N - OH -->
+            <line x1="137" y1="40" x2="137" y2="70" class="bond" />
+            <line x1="143" y1="40" x2="143" y2="70" class="bond" />
+            <text x="140" y="88" text-anchor="middle" font-size="15" font-weight="800" class="atom-n">N</text>
+            <line x1="127" y1="88" x2="104" y2="98" class="bond" />
+            <text x="98" y="103" text-anchor="end" font-size="14" font-weight="800" class="atom-o">HO</text>
+
+            <!-- Right C = N - OH -->
+            <line x1="277" y1="40" x2="277" y2="70" class="bond" />
+            <line x1="283" y1="40" x2="283" y2="70" class="bond" />
+            <text x="280" y="88" text-anchor="middle" font-size="15" font-weight="800" class="atom-n">N</text>
+            <line x1="293" y1="88" x2="316" y2="98" class="bond" />
+            <text x="322" y="103" text-anchor="start" font-size="14" font-weight="800" class="atom-o">OH</text>
+          </svg>
+        </div>
+
+        <ul class="space-y-2 pl-4 list-disc">
+          <li><strong>નિકલ (Ni<sup>2+</sup>) નું અવક્ષેપન:</strong> pH 5 થી 10 વચ્ચે (NH<sub>4</sub>OH ની હાજરીમાં) 1% આલ્કોહોલિક DMG ઉમેરતાં <strong>લાલ રંગના Ni(DMG)<sub>2</sub></strong> ના અવક્ષેપ મળે છે, જેને <strong>110–120°C</strong> પર સૂકવી વજન કરાય છે.</li>
+          <li><strong>બાધક આયનોનું નિયંત્રણ:</strong> Fe<sup>3+</sup>, Cr<sup>3+</sup>, Al<sup>3+</sup> ની હાજરીમાં K-ટાર્ટરેટ/Na-સાયટ્રેટ ઉમેરી માસ્ક કરાય છે. Co, Zn, Mn માટે Na-એસિટેટ બફર વપરાય છે.</li>
+          <li><strong>પેલેડિયમ (Pd<sup>2+</sup>):</strong> એસિડિક માધ્યમમાં DMG સાથે <strong>પીળા રંગના Pd(DMG)<sub>2</sub></strong> ના અવક્ષેપ આપે છે.</li>
+          <li><strong>બિસ્મથ (Bi<sup>3+</sup>):</strong> EDTA ની હાજરીમાં <strong>pH 11–11.5</strong> પર DMG સાથે પીળા અવક્ષેપ આપે છે.</li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- ==================== QUESTION 5 ==================== -->
+    <div id="q5" class="unit-anchor sec-banner" style="background: linear-gradient(90deg, #92400e 0%, #d97706 100%);">
+      <div class="font-extrabold text-sm sm:text-base">પ્રશ્ન 5 : નીચેના પ્રશ્નોના ટૂંકમાં જવાબ આપો</div>
+      <div class="sec-marks">કુલ 10 ગુણ (1 × 10)</div>
+    </div>
+
+    <article class="q-card">
+      <div class="q-head short">
+        <div class="flex items-center justify-between gap-2">
+          <span class="q-badge">પ્રશ્ન 5 · ટૂંકા અને સચોટ જવાબો</span>
+          <span class="q-badge">[1 ગુણ દરેક]</span>
+        </div>
+        <h2 class="font-bold text-base mt-0.5">બધા જ 10 પ્રશ્નોના 1 ગુણ મુજબના જવાબો</h2>
+      </div>
+      <div class="p-3 sm:p-4">
+        <div class="table-wrap !m-0">
+          <table class="study-table q5-table">
+            <thead>
+              <tr>
+                <th style="width: 48px;">ક્રમ</th>
+                <th style="width: 40%;">પ્રશ્ન</th>
+                <th>ટૂંકો અને સચોટ જવાબ (1 ગુણ)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="badge-num amber !mr-0">(1)</span></td>
+                <td>અલ્પ દ્રાવ્ય ક્ષાર AB (1:1) માટે K<sub>sp</sub> નું સૂત્ર લખો.</td>
+                <td>AB(s) ⇌ A<sup>+</sup> + B<sup>−</sup> ⇒ <strong>K<sub>sp</sub> = [A<sup>+</sup>][B<sup>−</sup>] = x<sup>2</sup></strong> (જ્યાં x = દ્રાવ્યતા).</td>
+              </tr>
+              <tr>
+                <td><span class="badge-num amber !mr-0">(2)</span></td>
+                <td>સમાન આયન અસર એટલે શું?</td>
+                <td>વિયોજન સંતુલનમાં રહેલા નિર્બળ વિદ્યુતવિભાજ્યના દ્રાવણમાં સમાન આયન ધરાવતો પ્રબળ વિદ્યુતવિભાજ્ય ઉમેરતાં સંતુલન પાછળની દિશામાં ખસે છે અને દ્રાવ્યતા/આયનીકરણ ઘટે છે.</td>
+              </tr>
+              <tr>
+                <td><span class="badge-num amber !mr-0">(3)</span></td>
+                <td>કાર્બોક્ઝિલિક એસિડ (–COOH) સમૂહની બે નિર્ણાયક કસોટી લખો.</td>
+                <td>(i) સંતૃપ્ત NaHCO<sub>3</sub> ઉમેરતાં <strong>CO<sub>2</sub> ના ઊભરા</strong> આવે છે. (ii) આલ્કોહોલ + સાંદ્ર H<sub>2</sub>SO<sub>4</sub> સાથે ગરમ કરતાં <strong>એસ્ટરની મીઠી વાસ</strong> આવે છે.</td>
+              </tr>
+              <tr>
+                <td><span class="badge-num amber !mr-0">(4)</span></td>
+                <td>ઓક્સિડેશન કર્તાની વ્યાખ્યા અને ઉદાહરણ આપો.</td>
+                <td>જે પદાર્થ અન્ય પદાર્થનું ઓક્સિડેશન કરી પોતે <strong>રિડક્શન પામે</strong> (ઈલેક્ટ્રોન મેળવે) તેને ઓક્સિડેશન કર્તા કહે છે. <em>ઉદા.:</em> <strong>KMnO<sub>4</sub>, K<sub>2</sub>Cr<sub>2</sub>O<sub>7</sub>, I<sub>2</sub></strong>.</td>
+              </tr>
+              <tr>
+                <td><span class="badge-num amber !mr-0">(5)</span></td>
+                <td>રેડોક્સ અનુમાપનનો પ્રકાર જણાવો.</td>
+                <td>પરમેંગેનોમેટ્રી (KMnO<sub>4</sub>), ડાયક્રોમેટોમેટ્રી (K<sub>2</sub>Cr<sub>2</sub>O<sub>7</sub>), આયોડોમેટ્રી / આયોડીમેટ્રી અને સેરીમેટ્રી (Ce<sup>4+</sup>).</td>
+              </tr>
+              <tr>
+                <td><span class="badge-num amber !mr-0">(6)</span></td>
+                <td>pH વક્ર પર અસર કરતા પરિબળો ચર્ચો.</td>
+                <td>એસિડ અને બેઈઝની <strong>પ્રબળતા</strong> (પ્રબળ/નિર્બળ), દ્રાવણની <strong>સાંદ્રતા</strong> (સાંદ્રતા ઘટતાં ΔpH ઉછાળો નાનો થાય છે) અને <strong>તાપમાન</strong>.</td>
+              </tr>
+              <tr>
+                <td><span class="badge-num amber !mr-0">(7)</span></td>
+                <td>EDTA અનુમાપનો માટે માસ્કીંગ, ડિમાસ્કીંગ સમજાવો.</td>
+                <td><strong>માસ્કીંગ:</strong> બાધક આયનને સંકીર્ણ બનાવી નિષ્ક્રિય કરવો (દા.ત. CN<sup>−</sup> વડે). <strong>ડિમાસ્કીંગ:</strong> માસ્ક થયેલા આયનને ફરી મુક્ત કરવો (દા.ત. ફોર્માલ્ડિહાઈડ વડે).</td>
+              </tr>
+              <tr>
+                <td><span class="badge-num amber !mr-0">(8)</span></td>
+                <td>ઋણાયનો anion (acid radicals) કોને કહેવાય? ઉદાહરણ આપો.</td>
+                <td>એસિડ અથવા ક્ષારમાંથી મળતા <strong>ઋણ વિદ્યુતભારિત આયનો</strong> ને ઋણાયનો (acid radicals) કહે છે. <em>ઉદા.:</em> <strong>Cl<sup>−</sup>, SO<sub>4</sub><sup>2−</sup>, NO<sub>3</sub><sup>−</sup>, CO<sub>3</sub><sup>2−</sup></strong>.</td>
+              </tr>
+              <tr>
+                <td><span class="badge-num amber !mr-0">(9)</span></td>
+                <td>વોન વેઈમન ગુણોત્તર લખો.</td>
+                <td><strong>સાપેક્ષ અતિસંતૃપ્તિ (વેગ) = (Q − S) / S</strong> (જ્યાં Q = વાસ્તવિક સાંદ્રતા, S = સંતૃપ્ત દ્રાવણની દ્રાવ્યતા).</td>
+              </tr>
+              <tr>
+                <td><span class="badge-num amber !mr-0">(10)</span></td>
+                <td>પેપ્ટાઈઝેશન એટલે શું?</td>
+                <td>તાજા બનેલા અવક્ષેપને શુદ્ધ પાણી વડે ધોવાથી તે ફરીથી <strong>કલિલ દ્રાવણ</strong> માં રૂપાંતરિત થઈ જાય તે ક્રિયાને પેપ્ટાઈઝેશન કહે છે.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </article>
+
+    <footer class="text-center text-xs text-slate-500 dark:text-slate-400 pt-2">
+      BS23MJ4CH2 : Analytical Chemistry (JA-444004-G) · B.Sc. Sem 4 · March 2026 Answer Key (Gujarati)
+    </footer>
+  </main>
+
+  <script>
+    const THEME_KEY = 'daxesh_bsc_study_theme';
+    const FONT_KEY = 'daxesh_studyhub_note_font';
+    const isAndroidApp = typeof window.StudyHubAndroid === 'object' && window.StudyHubAndroid !== null;
+    function syncAndroidTheme(isDark) {
+      if (isAndroidApp && typeof window.StudyHubAndroid.setTheme === 'function') {
+        try { window.StudyHubAndroid.setTheme(!!isDark); } catch (e) {}
+      }
+    }
+    function initTheme() {
+      let isDark = false;
+      try {
+        if (localStorage.getItem(THEME_KEY) === 'dark') {
+          document.documentElement.classList.add('dark');
+          document.getElementById('themeIcon').textContent = '☀️';
+          isDark = true;
+        }
+      } catch (e) {}
+      syncAndroidTheme(isDark);
+    }
+    document.getElementById('themeBtn').addEventListener('click', () => {
+      const isDark = document.documentElement.classList.toggle('dark');
+      document.getElementById('themeIcon').textContent = isDark ? '☀️' : '🌙';
+      try { localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light'); } catch (e) {}
+      syncAndroidTheme(isDark);
+    });
+    let fontSize = 15;
+    try { const s = parseInt(localStorage.getItem(FONT_KEY) || '15', 10); if (s >= 12 && s <= 22) fontSize = s; } catch (e) {}
+    function applyFontSize() {
+      document.documentElement.style.setProperty('--note-scale', fontSize + 'px');
+      try { localStorage.setItem(FONT_KEY, String(fontSize)); } catch (e) {}
+    }
+    document.getElementById('fontMinusBtn').addEventListener('click', () => { fontSize = Math.max(12, fontSize - 1); applyFontSize(); });
+    document.getElementById('fontPlusBtn').addEventListener('click', () => { fontSize = Math.min(22, fontSize + 1); applyFontSize(); });
+    function goBack() { location.href = './index.html#sem4'; }
+    document.getElementById('backHomeBtn').addEventListener('click', goBack);
+    window.__studyHubHandleBack = function() { goBack(); return true; };
+    initTheme();
+    applyFontSize();
+  </script>
+</body>
+</html>
